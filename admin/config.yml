@@ -1,7 +1,7 @@
 # Decap CMS settings. Edit the three lines marked CHANGE only if your setup changes.
 backend:
   name: github
-  repo: amarfaiq/portfolio-test-2   # CHANGE if you move to another repository
+  repo: amarfaiq/portfolio   # CHANGE if you move to another repository
   branch: main                                     # CHANGE if your Pages branch is not main
   base_url: https://amarfaiq-login.amarfaiq-co.workers.dev       # CHANGE to your Cloudflare Worker address (SETUP.md step 3)
   auth_endpoint: auth
