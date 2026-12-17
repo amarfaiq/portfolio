@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Amar Faiq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FEFDFA;--card:#fff;--ink:#252A42;--muted:#5B616B;--line:rgba(37,42,66,.14);--soft:#F4F5F7;--red:#CF0425;--ok:#1E7B4B;--font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--font);min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px))}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#171B34}
+.btn.danger{color:var(--red);border-color:rgba(207,4,37,.35)}
+.btn.danger:hover{border-color:var(--red)}
+.btn.small{padding:5px 11px;font-size:14px}
+.btn.icon{padding:5px 9px;min-width:34px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(254,253,250,.97);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1040px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.brand span{color:var(--red)}
+.chip{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip.dirty{background:#FFF3CD;color:#6B5200}
+.chip.clean{background:#E3F4EA;color:var(--ok)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 24px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:15px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+
+/* login and message screens */
+.center{max-width:420px;margin:12vh auto 0;padding:0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.field{margin-bottom:14px}
+.field label,.lbl{display:block;font-weight:500;font-size:14px;margin-bottom:5px}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+input[type=text],input[type=email],input[type=password],input[type=url],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.msg{font-size:14px;margin-top:10px}
+.msg.err{color:#9E2712}
+
+/* lists */
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.item.hidden{opacity:.65;background:var(--soft)}
+.thumb{width:64px;height:64px;border-radius:8px;background:var(--soft);object-fit:contain;display:block}
+.thumb.ph{display:grid;place-items:center;color:var(--muted);font-size:12px}
+.item .t{font-weight:600}
+.item .m{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:6px;vertical-align:1px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media(max-width:700px){.item{grid-template-columns:56px 1fr}.item .actions{grid-column:1/-1;justify-content:flex-start}.thumb{width:56px;height:56px}}
+
+/* editor */
+.sect{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:400;font-size:15px;margin:0}
+.checks label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.checks input{accent-color:var(--ink)}
+.gal{display:grid;gap:10px;margin-top:10px}
+.gi{display:grid;grid-template-columns:92px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.gi img{width:92px;height:92px;object-fit:contain;background:var(--soft);border-radius:8px}
+.gi .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gi .ctl select{width:auto;padding:5px 8px;font-size:14px}
+.gi.is-thumb{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;background:var(--soft)}
+.drop.over{border-color:var(--ink);color:var(--ink)}
+.staged{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px;background:#fff;position:relative}
+.st img{width:100%;height:110px;object-fit:contain;background:var(--soft);border-radius:6px;display:block;margin-bottom:6px}
+.st button{position:absolute;top:6px;right:6px}
+.savebar{position:sticky;bottom:0;background:rgba(254,253,250,.97);border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(37,42,66,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:#fff;border-radius:16px;padding:22px;max-width:460px;width:100%}
+.modal h2{margin-bottom:8px}
+.modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:30;max-width:92vw;text-align:center}
+.toast.err{background:#9E2712}
+.banner{background:#E3F4EA;color:#14532D;border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.banner button{background:none;border:0;cursor:pointer;font-size:20px;line-height:1}
+.cat-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cat-row .nm{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cat-row input{max-width:280px}
+@media(max-width:600px){.cat-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.SITE_CONFIG || {};
+  var BUCKET = 'portfolio';
+  var MAX_EDGE = 2200, KEEP_BELOW = 600 * 1024;
+  var sb = null;
+  var S = { session: null, draft: null, published: null, tab: 'projects', editing: null, staged: [], banner: '', busy: false, noContent: false };
+
+  var root = document.getElementById('app');
+
+  /* ---------------- small helpers ---------------- */
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else if (k === 'value') e.value = v;
+      else if (k === 'checked' || k === 'disabled' || k === 'selected' || k === 'hidden') { if (v) e[k] = true; }
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(e, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) c.forEach(function (x) { add(e, x); });
+    else e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function uid(p) { return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function slug(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'category'; }
+  function kb(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function forLive(d) { var c = clone(d); c.projects = c.projects.filter(function (p) { return !p.hidden; }); return c; }
+  function dirty() { return !S.published || JSON.stringify(forLive(S.draft)) !== JSON.stringify(S.published); }
+  function toast(msg, err) {
+    var t = h('div', { class: 'toast' + (err ? ' err' : ''), role: 'status', text: msg });
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, err ? 6000 : 2600);
+  }
+  function confirmBox(o) {
+    return new Promise(function (res) {
+      var m = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' },
+        h('div', { class: 'box' },
+          h('h2', { text: o.title }), h('p', { class: 'sub', text: o.body }),
+          h('div', { class: 'btns' },
+            h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: function () { m.remove(); res(false); } }),
+            h('button', { class: 'btn ' + (o.danger ? 'danger' : 'primary'), type: 'button', text: o.ok, onclick: function () { m.remove(); res(true); } }))));
+      document.body.appendChild(m); m.querySelector('.btn').focus();
+    });
+  }
+  function projectName(p) { return p.name || p.title || 'Untitled'; }
+  function catName(id) { var c = S.draft.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : id; }
+  function thumbOf(p) { var i = (p.images || []).filter(function (x) { return x.id === p.thumb; })[0]; return i || (p.svg && !p.thumb ? null : (p.images || [])[0]) || null; }
+
+  /* ---------------- data ---------------- */
+  function emptyContent() {
+    return { version: 1, settings: { headline: '', support: '', credentials: '', aboutIntro: '', aboutBody: '', contactLabel: 'Have something in mind?', email: '', threads: '', youtube: '', footer: '', ctaText: 'Tell me what you need' }, categories: [], projects: [] };
+  }
+  function loadContent() {
+    return sb.from('site_content').select('id,data,updated_at').then(function (r) {
+      if (r.error) throw r.error;
+      var rows = {}; (r.data || []).forEach(function (x) { rows[x.id] = x.data; });
+      if (!rows.draft && !rows.published) { S.noContent = true; return; }
+      S.noContent = false;
+      S.published = rows.published ? clone(rows.published) : null;
+      S.draft = clone(rows.draft || rows.published);
+    });
+  }
+  function saveDraft() {
+    S.busy = true;
+    return sb.from('site_content').upsert({ id: 'draft', data: S.draft, updated_at: new Date().toISOString() }).then(function (r) {
+      S.busy = false;
+      if (r.error) { toast('Could not save: ' + r.error.message, true); throw r.error; }
+      return true;
+    });
+  }
+  function publish() {
+    return sb.from('site_content').upsert({ id: 'published', data: forLive(S.draft), updated_at: new Date().toISOString() }).then(function (r) {
+      if (r.error) { toast('Could not publish: ' + r.error.message, true); throw r.error; }
+      S.published = forLive(S.draft);
+    });
+  }
+  function commit(msg) { return saveDraft().then(function () { if (msg) toast(msg); render(); }, function () { render(); }); }
+
+  /* ---------------- images ---------------- */
+  function loadBitmap(file) {
+    if (window.createImageBitmap) return createImageBitmap(file);
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { res(im); }; im.onerror = rej; im.src = u;
+    });
+  }
+  function optimise(file) {
+    var okType = /^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
+    if (!okType) return Promise.reject(new Error(file.name + ' is not a PNG, JPG or WebP file.'));
+    return loadBitmap(file).then(function (bm) {
+      var w = bm.width, hgt = bm.height, long = Math.max(w, hgt);
+      var isJpeg = /jpe?g/i.test(file.type || file.name);
+      var keep = function () {
+        return { blob: file, ext: isJpeg ? 'jpg' : (/webp/i.test(file.type || file.name) ? 'webp' : 'png'), type: file.type || (isJpeg ? 'image/jpeg' : 'image/png'), w: w, h: hgt, orig: file.size, size: file.size };
+      };
+      if (long <= MAX_EDGE && file.size <= KEEP_BELOW) return keep();
+      var sc = Math.min(1, MAX_EDGE / long), cw = Math.round(w * sc), ch = Math.round(hgt * sc);
+      var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+      var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(bm, 0, 0, cw, ch);
+      var mime = isJpeg ? 'image/jpeg' : 'image/webp', q = isJpeg ? 0.88 : 0.9;
+      return new Promise(function (res) {
+        cv.toBlob(function (b) {
+          if (!b || (sc === 1 && b.size >= file.size)) return res(keep());
+          res({ blob: b, ext: isJpeg ? 'jpg' : 'webp', type: mime, w: cw, h: ch, orig: file.size, size: b.size });
+        }, mime, q);
+      });
+    });
+  }
+  function uploadBlob(blob, type, path) {
+    return sb.storage.from(BUCKET).upload(path, blob, { contentType: type, cacheControl: '31536000', upsert: false }).then(function (r) {
+      if (r.error) throw r.error;
+      return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    });
+  }
+
+  /* ---------------- screens ---------------- */
+  function render() {
+    root.textContent = '';
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return root.appendChild(screenMsg('Not connected yet', 'Open config.js in your website files and add your Supabase URL and anon key (SETUP.md, step 4). Then reload this page.'));
+    if (!S.session) return root.appendChild(loginScreen());
+    if (S.noContent) return root.appendChild(setupScreen());
+    root.appendChild(topBar());
+    var w = h('main', { class: 'wrap' });
+    if (S.banner) w.appendChild(h('div', { class: 'banner', role: 'status' }, h('span', { text: S.banner }), h('button', { type: 'button', 'aria-label': 'Dismiss', text: '×', onclick: function () { S.banner = ''; render(); } })));
+    if (S.editing) w.appendChild(editorScreen());
+    else {
+      w.appendChild(h('div', { class: 'tabs', role: 'tablist' }, ['projects', 'categories', 'site'].map(function (t) {
+        return h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': S.tab === t ? 'true' : 'false', text: { projects: 'Projects', categories: 'Categories', site: 'Site text' }[t], onclick: function () { S.tab = t; render(); } });
+      })));
+      w.appendChild(S.tab === 'projects' ? projectsTab() : S.tab === 'categories' ? categoriesTab() : siteTab());
+    }
+    root.appendChild(w);
+  }
+  function screenMsg(t, b) { return h('div', { class: 'center' }, h('div', { class: 'panel' }, h('h1', { text: t }), h('p', { class: 'sub', text: b }))); }
+
+  function loginScreen() {
+    var err = h('p', { class: 'msg err', role: 'alert' });
+    var em = h('input', { type: 'email', id: 'em', autocomplete: 'username', required: true });
+    var pw = h('input', { type: 'password', id: 'pw', autocomplete: 'current-password', required: true });
+    var btn = h('button', { class: 'btn primary', type: 'submit', text: 'Log in' });
+    var f = h('form', { onsubmit: function (e) {
+      e.preventDefault(); err.textContent = ''; btn.disabled = true;
+      sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value }).then(function (r) {
+        if (r.error) { err.textContent = 'Email or password is not right.'; btn.disabled = false; return; }
+        S.session = r.data.session; start();
+      });
+    } },
+      h('div', { class: 'field' }, h('label', { for: 'em', text: 'Email' }), em),
+      h('div', { class: 'field' }, h('label', { for: 'pw', text: 'Password' }), pw), btn, err);
+    return h('div', { class: 'center' }, h('div', { class: 'panel' }, h('h1', { text: 'Admin' }), h('p', { class: 'sub', style: 'margin-bottom:16px', text: 'Log in to manage your portfolio.' }), f));
+  }
+
+  function topBar() {
+    var d = dirty();
+    return h('header', { class: 'bar' }, h('div', { class: 'in' },
+      h('div', { class: 'brand' }, 'amarfaiq', h('span', { text: '.' }), ' admin'),
+      h('span', { class: 'chip ' + (d ? 'dirty' : 'clean'), text: d ? 'Unpublished changes' : 'All changes published' }),
+      h('a', { class: 'btn', href: '../?preview=1', target: '_blank', rel: 'noopener', text: 'Preview' }),
+      h('button', { class: 'btn primary', type: 'button', text: 'Publish changes', disabled: !d || !!S.editing, title: S.editing ? 'Save or close the project first' : '', onclick: doPublish }),
+      h('button', { class: 'btn', type: 'button', text: 'Log out', onclick: function () { sb.auth.signOut().then(function () { S.session = null; S.draft = null; render(); }); } })));
+  }
+  function doPublish() {
+    confirmBox({ title: 'Publish changes?', body: 'Everything you have saved will go live on your website straight away. Hidden projects stay private.', ok: 'Publish now' }).then(function (ok) {
+      if (!ok) return;
+      publish().then(function () { S.banner = 'Published. Your live website now shows these changes. Refresh it to see them.'; render(); window.scrollTo(0, 0); }, function () {});
+    });
+  }
+
+  /* ---------- first-time import of the existing portfolio ---------- */
+  function setupScreen() {
+    var out = h('p', { class: 'msg', role: 'status' }), btn;
+    btn = h('button', { class: 'btn primary', type: 'button', text: 'Import my existing portfolio', onclick: function () { btn.disabled = true; importSeed(out).then(function () { return start(); }, function (e) { out.className = 'msg err'; out.textContent = 'Import stopped: ' + (e.message || e) + ' Nothing was lost. You can run it again.'; btn.disabled = false; }); } });
+    return h('div', { class: 'center' }, h('div', { class: 'panel' }, h('h1', { text: 'Set up your content' }),
+      h('p', { class: 'sub', style: 'margin-bottom:16px', text: 'Your database is empty. This copies your current projects, images, categories and page text into it. Your website keeps working while this runs.' }), btn, out));
+  }
+  function importSeed(out) {
+    function say(t) { out.textContent = t; }
+    say('Reading your existing content…');
+    return fetch('../assets/migrate/seed.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('seed.json not found (' + r.status + ').'); return r.json(); }).then(function (seed) {
+      var jobs = []; seed.projects.forEach(function (p) { (p.images || []).forEach(function (im) { jobs.push(im); }); });
+      var done = 0, uploaded = {};
+      function next() {
+        if (!jobs.length) return Promise.resolve();
+        var im = jobs.shift();
+        if (uploaded[im.url]) { im.url = uploaded[im.url]; return next(); }
+        var src = '../' + im.url, ext = im.url.split('.').pop().toLowerCase();
+        var type = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' }[ext];
+        return fetch(src).then(function (r) { if (!r.ok) throw new Error('Missing file ' + src); return r.blob(); }).then(function (b) {
+          var path = 'projects/migrated/' + im.id + '.' + ext;
+          return sb.storage.from(BUCKET).upload(path, b, { contentType: type, cacheControl: '31536000', upsert: true }).then(function (u) {
+            if (u.error) throw u.error;
+            var url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+            uploaded[im.url] = url; im.url = url; im.path = path; done++; say('Uploaded ' + done + ' images…');
+          });
+        }).then(next);
+      }
+      return next().then(function () {
+        say('Saving your content…');
+        var now = new Date().toISOString();
+        return sb.from('site_content').upsert([{ id: 'draft', data: seed, updated_at: now }, { id: 'published', data: seed, updated_at: now }]).then(function (r) {
+          if (r.error) throw r.error;
+          S.banner = 'Imported ' + seed.projects.length + ' projects, ' + done + ' images and ' + seed.categories.length + ' categories. Open your live site and check that everything looks right.';
+        });
+      });
+    });
+  }
+
+  /* ---------- projects tab ---------- */
+  function projectsTab() {
+    var ps = S.draft.projects, box = h('div');
+    box.appendChild(h('div', { class: 'head' }, h('div', {}, h('h1', { text: 'Projects' }), h('p', { class: 'sub', text: 'The order here is the order on your homepage.' })),
+      h('button', { class: 'btn primary', type: 'button', text: '+ Add project', onclick: function () {
+        S.editing = { isNew: true, p: { id: uid('p'), title: '', name: '', tag: '', year: '', categories: [], stage: 's7', meta: '', caseTitle: '', brief: '', approach: '', result: '', hidden: false, concept: false, images: [], thumb: '' } }; S.staged = []; render(); window.scrollTo(0, 0);
+      } })));
+    if (!ps.length) box.appendChild(h('div', { class: 'panel' }, h('p', { class: 'sub', text: 'No projects yet. Click “Add project” to create your first.' })));
+    var list = h('div', { class: 'list' });
+    ps.forEach(function (p, i) {
+      var t = thumbOf(p);
+      list.appendChild(h('div', { class: 'item' + (p.hidden ? ' hidden' : '') },
+        t ? h('img', { class: 'thumb', src: t.url, alt: '' }) : h('div', { class: 'thumb ph', text: p.svg ? 'Artwork' : 'No image' }),
+        h('div', {}, h('div', { class: 't' }, projectName(p), p.hidden ? h('span', { class: 'badge', text: 'Hidden' }) : null),
+          h('div', { class: 'm', text: [(p.categories || []).map(catName).join(', ') || 'No category', p.year].filter(Boolean).join(' · ') })),
+        h('div', { class: 'actions' },
+          h('button', { class: 'btn small icon', type: 'button', text: '↑', 'aria-label': 'Move ' + projectName(p) + ' up', disabled: i === 0, onclick: function () { move(ps, i, -1); } }),
+          h('button', { class: 'btn small icon', type: 'button', text: '↓', 'aria-label': 'Move ' + projectName(p) + ' down', disabled: i === ps.length - 1, onclick: function () { move(ps, i, 1); } }),
+          h('button', { class: 'btn small', type: 'button', text: p.hidden ? 'Show' : 'Hide', onclick: function () { p.hidden = !p.hidden; commit(p.hidden ? 'Hidden (not deleted). Publish to apply.' : 'Visible again. Publish to apply.'); } }),
+          h('button', { class: 'btn small', type: 'button', text: 'Edit', onclick: function () { S.editing = { isNew: false, p: clone(p) }; S.staged = []; render(); window.scrollTo(0, 0); } }),
+          h('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: function () { deleteProject(i); } }))));
+    });
+    box.appendChild(list);
+    return box;
+  }
+  function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; commit('Order saved. Publish to apply.'); }
+  function deleteProject(i) {
+    var p = S.draft.projects[i];
+    confirmBox({ title: 'Delete “' + projectName(p) + '”?', body: 'This removes the project and its text from your draft. If you only want it off the website for now, use Hide instead. Your images stay in storage.', ok: 'Delete project', danger: true }).then(function (ok) {
+      if (!ok) return; S.draft.projects.splice(i, 1); commit('Project deleted. Publish to apply.');
+    });
+  }
+
+  /* ---------- project editor ---------- */
+  var TYPES = [['light', 'Logo on white'], ['dark', 'Logo on black'], ['photo', 'Photo, fills the frame'], ['photo fit', 'Photo, not cropped']];
+  function editorScreen() {
+    var ed = S.editing, p = ed.p, wrap = h('div');
+    var err = h('p', { class: 'msg err', role: 'alert' });
+    function field(label, id, el, hint) { return h('div', { class: 'field' }, h('label', { for: id, text: label }), el, hint ? h('p', { class: 'hint', text: hint }) : null); }
+    function inp(id, key, ph) { return h('input', { type: 'text', id: id, value: p[key] || '', placeholder: ph || '', oninput: function (e) { p[key] = e.target.value; } }); }
+    function area(id, key, rows) { return h('textarea', { id: id, rows: rows || 4, value: p[key] || '', oninput: function (e) { p[key] = e.target.value; } }); }
+
+    wrap.appendChild(h('div', { class: 'head' }, h('div', {}, h('button', { class: 'btn small', type: 'button', text: '← All projects', onclick: back }), h('h1', { style: 'margin-top:12px', text: ed.isNew ? 'New project' : 'Edit project' }))));
+
+    // basics
+    var cats = h('div', { class: 'checks', role: 'group', 'aria-label': 'Categories' });
+    S.draft.categories.forEach(function (c) {
+      cats.appendChild(h('label', {}, h('input', { type: 'checkbox', checked: p.categories.indexOf(c.id) > -1, onchange: function (e) { var i = p.categories.indexOf(c.id); if (e.target.checked && i < 0) p.categories.push(c.id); if (!e.target.checked && i > -1) p.categories.splice(i, 1); } }), c.name));
+    });
+    if (!S.draft.categories.length) cats.appendChild(h('span', { class: 'sub', text: 'No categories yet. Add some in the Categories tab.' }));
+    wrap.appendChild(h('section', { class: 'sect' }, h('h2', { text: 'Basics' }), h('p', { class: 'sub', style: 'margin-bottom:14px', text: 'What visitors see on the card and at the top of the project.' }),
+      h('div', { class: 'row2' }, field('Project title', 'f-title', inp('f-title', 'title'), 'Full name, shown in the project pop-up.'), field('Short name on the card', 'f-name', inp('f-name', 'name'), 'Shown under the card. Leave empty to use the title.')),
+      h('div', { class: 'row2' }, field('Year', 'f-year', inp('f-year', 'year', '2026')), field('Card label', 'f-tag', inp('f-tag', 'tag', 'e.g. 2026 or Automotive'), 'Shown next to the card number. Leave empty to use the year.')),
+      h('div', { class: 'field' }, h('span', { class: 'lbl', text: 'Categories' }), cats, h('p', { class: 'hint', text: 'Tick as many as fit. The project appears under each one on the homepage filter.' })),
+      field('Details line', 'f-meta', inp('f-meta', 'meta', 'e.g. Government · Competition winner · 2026'), 'A short line under the title in the pop-up.'),
+      h('div', { class: 'checks' }, h('label', {}, h('input', { type: 'checkbox', checked: !!p.hidden, onchange: function (e) { p.hidden = e.target.checked; } }), 'Hide this project from the website'),
+        h('label', {}, h('input', { type: 'checkbox', checked: !!p.concept, onchange: function (e) { p.concept = e.target.checked; } }), 'Mark as a concept project'))));
+
+    // text
+    wrap.appendChild(h('section', { class: 'sect' }, h('h2', { text: 'The story' }), h('p', { class: 'sub', style: 'margin-bottom:14px', text: 'Empty sections are left out.' }),
+      field('The brief', 'f-brief', area('f-brief', 'brief', 3)), field('The approach', 'f-approach', area('f-approach', 'approach', 4)), field('The result', 'f-result', area('f-result', 'result', 3))));
+
+    // images
+    var gal = h('div', { class: 'gal' });
+    function drawGallery() {
+      gal.textContent = '';
+      if (!p.images.length) gal.appendChild(h('p', { class: 'sub', text: 'No images yet.' }));
+      p.images.forEach(function (im, i) {
+        var isThumb = p.thumb === im.id;
+        var sel = h('select', { 'aria-label': 'Display style', onchange: function (e) { im.type = e.target.value; } });
+        var known = TYPES.some(function (t) { return t[0] === im.type; });
+        TYPES.concat(known ? [] : [[im.type, 'Custom (as imported)']]).forEach(function (t) { sel.appendChild(h('option', { value: t[0], text: t[1], selected: t[0] === im.type })); });
+        gal.appendChild(h('div', { class: 'gi' + (isThumb ? ' is-thumb' : '') },
+          h('img', { src: im.url, alt: im.alt || '' }),
+          h('div', {}, h('input', { type: 'text', value: im.alt || '', placeholder: 'Describe the image (for screen readers)', 'aria-label': 'Image description', oninput: function (e) { im.alt = e.target.value; } }),
+            h('div', { class: 'ctl' }, sel,
+              h('button', { class: 'btn small' + (isThumb ? ' primary' : ''), type: 'button', text: isThumb ? '✓ Homepage card' : 'Use on homepage card', onclick: function () { p.thumb = im.id; drawGallery(); } }),
+              h('button', { class: 'btn small icon', type: 'button', text: '↑', 'aria-label': 'Move image up', disabled: i === 0, onclick: function () { var t = p.images[i]; p.images[i] = p.images[i - 1]; p.images[i - 1] = t; drawGallery(); } }),
+              h('button', { class: 'btn small icon', type: 'button', text: '↓', 'aria-label': 'Move image down', disabled: i === p.images.length - 1, onclick: function () { var t = p.images[i]; p.images[i] = p.images[i + 1]; p.images[i + 1] = t; drawGallery(); } }),
+              h('button', { class: 'btn small danger', type: 'button', text: 'Remove', onclick: function () { p.images.splice(i, 1); if (p.thumb === im.id) p.thumb = p.images[0] ? p.images[0].id : ''; drawGallery(); } })))));
+      });
+    }
+    drawGallery();
+    var stagedBox = h('div'), fileIn = h('input', { type: 'file', id: 'f-files', accept: 'image/png,image/jpeg,image/webp', multiple: true, hidden: true, onchange: function (e) { stage(e.target.files); e.target.value = ''; } });
+    var drop = h('div', { class: 'drop', tabindex: '0', role: 'button', onclick: function () { fileIn.click(); }, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } },
+      ondragover: function (e) { e.preventDefault(); drop.classList.add('over'); }, ondragleave: function () { drop.classList.remove('over'); }, ondrop: function (e) { e.preventDefault(); drop.classList.remove('over'); stage(e.dataTransfer.files); } },
+      'Drop images here, or tap to choose from your computer or phone', h('br'), h('span', { class: 'hint', text: 'PNG, JPG or WebP. Large files are resized and compressed for you.' }));
+    function drawStaged() {
+      stagedBox.textContent = '';
+      if (!S.staged.length) return;
+      var grid = h('div', { class: 'staged' });
+      S.staged.forEach(function (s, i) {
+        grid.appendChild(h('div', { class: 'st' }, h('img', { src: s.preview, alt: '' }), h('div', { text: s.name }),
+          h('div', { class: 'hint', text: s.w + '×' + s.h + ' · ' + (s.size < s.orig ? kb(s.orig) + ' → ' + kb(s.size) : kb(s.size)) }),
+          h('button', { class: 'btn small icon', type: 'button', text: '×', 'aria-label': 'Remove ' + s.name, onclick: function () { URL.revokeObjectURL(s.preview); S.staged.splice(i, 1); drawStaged(); } })));
+      });
+      var go = h('button', { class: 'btn primary', type: 'button', text: 'Upload ' + S.staged.length + ' image' + (S.staged.length > 1 ? 's' : '') + ' to this project', onclick: function () { upload(go); } });
+      stagedBox.appendChild(h('p', { class: 'lbl', text: 'Preview. Nothing is uploaded until you confirm.' })); stagedBox.appendChild(grid); stagedBox.appendChild(go);
+    }
+    function stage(files) {
+      var arr = Array.prototype.slice.call(files || []);
+      arr.reduce(function (pr, f) {
+        return pr.then(function () { return optimise(f).then(function (r) { r.name = f.name; r.preview = URL.createObjectURL(r.blob); S.staged.push(r); drawStaged(); }, function (e) { toast(e.message || 'Could not read ' + f.name, true); }); });
+      }, Promise.resolve());
+    }
+    function upload(btn) {
+      btn.disabled = true; btn.textContent = 'Uploading…';
+      var list = S.staged.slice(), n = 0;
+      list.reduce(function (pr, s) {
+        return pr.then(function () {
+          var path = 'projects/' + p.id + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.' + s.ext;
+          return uploadBlob(s.blob, s.type, path).then(function (url) {
+            var id = uid('img');
+            p.images.push({ id: id, url: url, path: path, alt: p.title || '', type: p.images.length ? 'photo' : 'light' });
+            if (!p.thumb) p.thumb = id;
+            URL.revokeObjectURL(s.preview); n++;
+          });
+        });
+      }, Promise.resolve()).then(function () { S.staged = []; drawStaged(); drawGallery(); toast(n + ' image' + (n > 1 ? 's' : '') + ' uploaded. Remember to save the project.'); },
+        function (e) { toast('Upload failed: ' + (e.message || e), true); btn.disabled = false; btn.textContent = 'Try again'; });
+    }
+    var cardStyle = h('select', { id: 'f-stage', onchange: function (e) { p.stage = e.target.value; } });
+    [['s7', 'Logo card (white background)'], ['bleed', 'Poster card (soft shadow)']].forEach(function (o) { cardStyle.appendChild(h('option', { value: o[0], text: o[1], selected: p.stage === o[0] })); });
+    var svgNote = p.svg && !p.thumb ? h('p', { class: 'hint', text: 'This card currently shows built-in artwork. Choose “Use on homepage card” on an image to replace it.' }) : null;
+    if (p.svg && p.thumb) { /* an uploaded card image replaces the built-in artwork */ }
+    wrap.appendChild(h('section', { class: 'sect' }, h('h2', { text: 'Images' }), h('p', { class: 'sub', style: 'margin-bottom:12px', text: 'The gallery in the pop-up, in this order. Pick one image for the homepage card.' }),
+      p.svg && !['s7', 'bleed'].includes(p.stage) ? null : field('Card style', 'f-stage', cardStyle), svgNote, gal, h('div', { style: 'margin-top:14px' }, drop, fileIn, stagedBox)));
+
+    function back() {
+      var go = function () { S.staged.forEach(function (s) { URL.revokeObjectURL(s.preview); }); S.staged = []; S.editing = null; render(); };
+      confirmBox({ title: 'Leave without saving?', body: 'Changes to this project since you last saved will be lost.', ok: 'Leave', danger: true }).then(function (ok) { if (ok) go(); });
+    }
+    function save() {
+      err.textContent = '';
+      if (!p.title.trim()) { err.textContent = 'Please add a project title.'; document.getElementById('f-title').focus(); return; }
+      if (!p.name.trim()) p.name = p.title;
+      if (!p.tag.trim()) p.tag = p.year || '';
+      if (!p.caseTitle || p.caseTitle === ed.origTitle) p.caseTitle = p.title;
+      if (!p.meta.trim()) p.meta = [(p.categories || []).map(catName).join(' · '), p.year].filter(Boolean).join(' · ');
+      if (p.thumb && p.svg) { /* image wins over built-in artwork */ }
+      if (ed.isNew) S.draft.projects.push(p);
+      else { var i = S.draft.projects.map(function (x) { return x.id; }).indexOf(p.id); if (i > -1) S.draft.projects[i] = p; }
+      S.staged = []; S.editing = null;
+      commit('Project saved to your draft. Publish to make it live.'); window.scrollTo(0, 0);
+    }
+    ed.origTitle = p.title;
+    wrap.appendChild(h('div', { class: 'savebar' }, h('div', {}, err), h('div', { class: 'actions' },
+      h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: back }),
+      h('button', { class: 'btn primary', type: 'button', text: 'Save project', onclick: save }))));
+    return wrap;
+  }
+
+  /* ---------- categories tab ---------- */
+  function categoriesTab() {
+    var cs = S.draft.categories, box = h('div');
+    function usage(id) { return S.draft.projects.filter(function (p) { return (p.categories || []).indexOf(id) > -1; }).length; }
+    box.appendChild(h('div', { class: 'head' }, h('div', {}, h('h1', { text: 'Categories' }), h('p', { class: 'sub', text: 'These become the filter buttons on your homepage (a category appears once it has a visible project).' }))));
+    var list = h('div', { class: 'list' });
+    cs.forEach(function (c, i) {
+      var n = usage(c.id), nm = h('input', { type: 'text', value: c.name, 'aria-label': 'Category name' });
+      list.appendChild(h('div', { class: 'cat-row' },
+        h('div', { class: 'nm' }, nm, h('button', { class: 'btn small', type: 'button', text: 'Rename', onclick: function () { var v = nm.value.trim(); if (!v) { toast('Name cannot be empty.', true); return; } c.name = v; commit('Category renamed. Publish to apply.'); } }), h('span', { class: 'sub', text: n + ' project' + (n === 1 ? '' : 's') })),
+        h('div', { class: 'actions' },
+          h('button', { class: 'btn small icon', type: 'button', text: '↑', 'aria-label': 'Move up', disabled: i === 0, onclick: function () { move(cs, i, -1); } }),
+          h('button', { class: 'btn small icon', type: 'button', text: '↓', 'aria-label': 'Move down', disabled: i === cs.length - 1, onclick: function () { move(cs, i, 1); } }),
+          h('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: function () {
+            confirmBox({ title: 'Delete “' + c.name + '”?', body: n ? n + ' project' + (n === 1 ? ' uses' : 's use') + ' this category. They will be kept, but they will no longer be filed under it.' : 'No projects use this category.', ok: 'Delete category', danger: true }).then(function (ok) {
+              if (!ok) return; S.draft.projects.forEach(function (p) { p.categories = (p.categories || []).filter(function (x) { return x !== c.id; }); }); cs.splice(i, 1); commit('Category deleted. Publish to apply.');
+            });
+          } }))));
+    });
+    box.appendChild(list);
+    var nn = h('input', { type: 'text', id: 'newcat', placeholder: 'e.g. Illustration, Packaging, Editorial' });
+    box.appendChild(h('div', { class: 'sect', style: 'margin-top:18px' }, h('h2', { text: 'Add a category' }), h('div', { class: 'row2', style: 'align-items:end;margin-top:10px' }, h('div', { class: 'field', style: 'margin:0' }, h('label', { for: 'newcat', text: 'Name' }), nn),
+      h('div', {}, h('button', { class: 'btn primary', type: 'button', text: 'Add category', onclick: function () {
+        var v = nn.value.trim(); if (!v) return; var id = slug(v), base = id, k = 2;
+        while (cs.some(function (c) { return c.id === id; })) id = base + '-' + (k++);
+        cs.push({ id: id, name: v }); commit('Category added. Tick it on a project, then publish.');
+      } })))));
+    return box;
+  }
+
+  /* ---------- site text tab ---------- */
+  var SITE_FIELDS = [
+    ['Homepage', [['headline', 'Headline', 'text'], ['support', 'Supporting text', 'area', 2], ['credentials', 'Credentials line', 'area', 2, 'Leave empty to hide it.']]],
+    ['About page', [['aboutIntro', 'Introduction', 'area', 2], ['aboutBody', 'About text', 'area', 8, 'Leave a blank line between paragraphs.']]],
+    ['Contact', [['contactLabel', 'Line above your email', 'text'], ['email', 'Email address', 'text'], ['threads', 'Threads link', 'url', 0, 'Full link starting with https://. Leave empty to hide it.'], ['youtube', 'YouTube link', 'url', 0, 'Full link starting with https://. Leave empty to hide it.']]],
+    ['Buttons and footer', [['ctaText', 'Contact button text', 'text'], ['footer', 'Footer text', 'text']]]
+  ];
+  function siteTab() {
+    var st = clone(S.draft.settings), box = h('div'), err = h('p', { class: 'msg err', role: 'alert' });
+    box.appendChild(h('div', { class: 'head' }, h('div', {}, h('h1', { text: 'Site text' }), h('p', { class: 'sub', text: 'Edit the words on your website. Save, preview, then publish.' }))));
+    SITE_FIELDS.forEach(function (g) {
+      var sec = h('section', { class: 'sect' }, h('h2', { style: 'margin-bottom:12px', text: g[0] }));
+      g[1].forEach(function (f) {
+        var id = 's-' + f[0], el = f[2] === 'area' ? h('textarea', { id: id, rows: f[3] || 3, value: st[f[0]] || '' }) : h('input', { type: f[2] === 'url' ? 'url' : 'text', id: id, value: st[f[0]] || '' });
+        el.addEventListener('input', function () { st[f[0]] = el.value; });
+        sec.appendChild(h('div', { class: 'field' }, h('label', { for: id, text: f[1] }), el, f[4] ? h('p', { class: 'hint', text: f[4] }) : null));
+      });
+      box.appendChild(sec);
+    });
+    box.appendChild(h('div', { class: 'savebar' }, h('div', {}, err), h('div', { class: 'actions' },
+      h('button', { class: 'btn primary', type: 'button', text: 'Save site text', onclick: function () {
+        err.textContent = '';
+        if (st.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email.trim())) { err.textContent = 'That email address does not look right.'; return; }
+        for (var k of ['threads', 'youtube']) if (st[k] && !/^https?:\/\//i.test(st[k].trim())) { err.textContent = 'Links must start with https://'; return; }
+        Object.keys(st).forEach(function (k) { if (typeof st[k] === 'string') st[k] = st[k].trim(); });
+        S.draft.settings = st; commit('Site text saved to your draft. Publish to make it live.');
+      } }))));
+    return box;
+  }
+
+  /* ---------------- start ---------------- */
+  function start() {
+    return loadContent().then(function () { render(); }, function (e) { root.textContent = ''; root.appendChild(screenMsg('Could not load your content', (e && e.message) || 'Check your connection and that setup.sql has been run.')); });
+  }
+  function init() {
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return render();
+    if (!window.supabase) return root.appendChild(screenMsg('Could not load', 'The login library did not load. Check your connection and reload.'));
+    sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { storageKey: 'af-admin-auth', persistSession: true, autoRefreshToken: true } });
+    sb.auth.getSession().then(function (r) { S.session = r.data && r.data.session; if (S.session) start(); else render(); });
+    sb.auth.onAuthStateChange(function (ev, session) { if (ev === 'SIGNED_OUT') { S.session = null; render(); } });
+  }
+  window.addEventListener('beforeunload', function (e) { if (S.editing) { e.preventDefault(); e.returnValue = ''; } });
+  init();
+})();
+</script>
+</body>
+</html>
