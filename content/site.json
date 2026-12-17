@@ -1,283 +1,283 @@
 {
- "version": 1,
- "settings": {
-  "headline": "Logos and visual identities, made with purpose.",
-  "support": "I create logos, visual identities and graphic design for businesses, brands and creators.",
-  "credentials": "Recognised for my design work on the Brunei–Korea 40th Anniversary and Brunei National Day 2025.",
-  "aboutIntro": "I'm Amar Faiq, an independent designer based in Brunei.",
-  "aboutBody": "I work on logos, visual identities and graphic design for businesses, brands and creators.\n\nI like to understand what a project needs before jumping into the design. That means getting to know the business, the people it's for and the idea behind it. From there, I work out how best to bring it to life, whether it's a logo, poster or something else.",
-  "contactLabel": "Have something in mind?",
-  "email": "amarfaiq.co@gmail.com",
-  "threads": "https://www.threads.com/@_amarfaiq",
-  "youtube": "https://www.youtube.com/@amarfaiqofficial",
-  "footer": "© 2026 Amar Faiq. Independent designer based in Brunei.",
-  "ctaText": "Tell me what you need"
- },
- "categories": [
-  {
-   "id": "logos",
-   "name": "Logos"
-  },
-  {
-   "id": "posters",
-   "name": "Posters"
-  },
-  {
-   "id": "concepts",
-   "name": "Concepts"
+  "version": 1,
+  "projects": [
+    {
+      "meta": "Government · Competition winner · 2024",
+      "caseTitle": "Brunei · Korea: 40 Years",
+      "concept": false,
+      "approach": "I turned the number 40 into a story of two countries. The “4” is built from Brunei’s RIPAS Bridge, and the “0” is a Korean taegeuk circle in red and blue with a traditional Korean palace roof on top.",
+      "hidden": false,
+      "name": "Brunei · Korea",
+      "thumbAlt": "Brunei Korea 40 Years of Diplomatic Relations logo",
+      "thumb": "bk40",
+      "title": "Brunei Korea 40 Years",
+      "images": [
+        {
+          "id": "bk40",
+          "url": "assets/migrate/bk40.png",
+          "alt": "Brunei Korea 40 Years of Diplomatic Relations logo",
+          "type": "light",
+          "path": ""
+        }
+      ],
+      "brief": "The Embassy of Korea in Brunei held a logo competition to mark 40 years of diplomatic relations between Brunei and South Korea.",
+      "tag": "2024",
+      "id": "p_brunei_korea_40_years",
+      "categories": [
+        "logos"
+      ],
+      "result": "My design was chosen as the winning logo for the anniversary.",
+      "year": "2024",
+      "stage": "s7"
+    },
+    {
+      "meta": "Government · Competition winner · 2025",
+      "caseTitle": "41st National Day of Brunei Darussalam",
+      "concept": false,
+      "approach": "A flowing ribbon in the national colours of green and gold folds into the number 4, shaped like a dastar, the traditional Bruneian headwear, with the Arabic numeral ٤١ beside it. The national crest sits at the top, and the theme is written in both Jawi and Rumi below.",
+      "hidden": false,
+      "name": "Brunei's National Day",
+      "thumbAlt": "41st National Day of Brunei Darussalam logo",
+      "thumb": "bn41",
+      "title": "41st National Day of Brunei Darussalam",
+      "images": [
+        {
+          "id": "bn41",
+          "url": "assets/migrate/bn41.png",
+          "alt": "41st National Day of Brunei Darussalam logo",
+          "type": "light",
+          "path": ""
+        },
+        {
+          "id": "bn41-aerial",
+          "url": "assets/migrate/bn41-aerial.jpg",
+          "alt": "Aerial view of the National Day ceremony field, where the logo is formed at a huge scale that can be seen from the air",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:50% 50%"
+        },
+        {
+          "id": "bn41-news",
+          "url": "assets/migrate/bn41-news.jpg",
+          "alt": "Newspaper clipping announcing the winner of the logo competition for the 41st National Day, with the logo printed beside the article",
+          "type": "photo fit news",
+          "path": "",
+          "wide": true
+        },
+        {
+          "id": "bn41-photo1",
+          "url": "assets/migrate/bn41-photo1.jpg",
+          "alt": "The logo on the large banner at the National Day celebration, with marching contingents carrying flags",
+          "type": "photo",
+          "path": ""
+        },
+        {
+          "id": "bn41-photo2",
+          "url": "assets/migrate/bn41-photo2.jpg",
+          "alt": "The logo and theme lettering on the giant banner at the celebration venue",
+          "type": "photo",
+          "path": ""
+        }
+      ],
+      "brief": "A logo for the 41st National Day of Brunei Darussalam, celebrated under the theme “Bersatu Mencapai Cita Negara” (United in Achieving the Nation’s Aspirations).",
+      "tag": "2025",
+      "id": "p_41st_national_day_of_brunei_darussalam",
+      "categories": [
+        "logos"
+      ],
+      "result": "My design was chosen as the winning logo for the national celebration. At the ceremony it was recreated on the field at the largest scale, clearly visible from the air, and it reached people across the country. The logo has also become part of the country’s history, as the mark of Brunei Darussalam’s 41st National Day.",
+      "year": "2025",
+      "stage": "s7"
+    },
+    {
+      "meta": "Automotive · Logo design",
+      "caseTitle": "Toyota Raize",
+      "concept": false,
+      "approach": "The lettering is inspired by Japanese philosophy, and a rising sun sits as the dot of the “i” to carry the idea of a fresh start.",
+      "hidden": false,
+      "name": "Toyota Raize",
+      "thumbAlt": "Raize logo",
+      "thumb": "raize-black",
+      "title": "Toyota Raize",
+      "images": [
+        {
+          "id": "raize-black",
+          "url": "assets/migrate/raize-black.png",
+          "alt": "Raize logo, black on white",
+          "type": "light",
+          "path": ""
+        },
+        {
+          "id": "raize-white",
+          "url": "assets/migrate/raize-white.png",
+          "alt": "Raize logo, white on black",
+          "type": "dark",
+          "path": ""
+        },
+        {
+          "id": "raize-car",
+          "url": "assets/migrate/raize-car.jpg",
+          "alt": "The Raize logo shown on the front of a Toyota Raize",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:50% 62%"
+        }
+      ],
+      "brief": "For the release of the Toyota Raize into the Bruneian market, NBT Brunei needed a logo that felt warm, optimistic and easy to recognise, especially for their younger, youth market.",
+      "tag": "Automotive",
+      "id": "p_toyota_raize",
+      "categories": [
+        "logos"
+      ],
+      "result": "A bold wordmark with a simple sun symbol, ready to use in black on white and in white on black.",
+      "year": "2022",
+      "stage": "s7"
+    },
+    {
+      "meta": "Digital illustration · 29.7 × 42 cm · 2024",
+      "caseTitle": "Saving the Unemployed",
+      "concept": false,
+      "approach": "Under the title “Saving the Unemployed”, a lifebuoy takes the place of the letter “O” in WORK, while the other letters float and sink in dark, textured water.",
+      "hidden": false,
+      "name": "Saving the Unemployed",
+      "thumbAlt": "Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water",
+      "thumb": "work24",
+      "title": "Saving the Unemployed",
+      "images": [
+        {
+          "id": "work24",
+          "url": "assets/migrate/work24.jpg",
+          "alt": "Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water",
+          "type": "photo fit",
+          "path": ""
+        },
+        {
+          "id": "ex-framed",
+          "url": "assets/migrate/ex-framed.jpg",
+          "alt": "The framed print hanging on the gallery wall at the exhibition",
+          "type": "photo",
+          "path": ""
+        },
+        {
+          "id": "ex-label",
+          "url": "assets/migrate/ex-label.jpg",
+          "alt": "Exhibition label: Brunei, Amar Faiq, Saving the Unemployed, digital illustration, 29.7 by 42 cm, 2024",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:50% 62%"
+        },
+        {
+          "id": "ex-wall1",
+          "url": "assets/migrate/ex-wall1.jpg",
+          "alt": "The framed print on the wall above another artwork",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:50% 18%"
+        },
+        {
+          "id": "ex-wall2",
+          "url": "assets/migrate/ex-wall2.jpg",
+          "alt": "A gallery wall of framed prints, with the WORK poster at the right",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:96% 50%"
+        },
+        {
+          "id": "ex-hall",
+          "url": "assets/migrate/ex-hall.jpg",
+          "alt": "Visitors looking at artworks in the exhibition hall",
+          "type": "photo",
+          "path": "",
+          "style": "object-position:45% 50%"
+        },
+        {
+          "id": "ex-museum",
+          "url": "assets/migrate/ex-museum.jpg",
+          "alt": "The Hải Phòng Museum with ASEAN Graphic Arts 2024 banners and a red carpet at the entrance",
+          "type": "photo",
+          "path": ""
+        }
+      ],
+      "brief": "An artwork entered in the 4th ASEAN Graphic Arts Competition and Exhibition, a regional event held every four years for artists from the ten ASEAN countries.",
+      "tag": "Poster",
+      "id": "p_saving_the_unemployed",
+      "categories": [
+        "posters"
+      ],
+      "result": "The artwork was selected for the exhibition at the Hải Phòng Museum in Vietnam in December 2024, one of about 150 works chosen from 530 entries across ASEAN.",
+      "year": "2024",
+      "stage": "bleed"
+    },
+    {
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"currentColor\" role=\"img\" aria-label=\"Lumen Books logo\"><path d=\"M6 80a44 44 0 0 1 88 0z\"/><path d=\"M22 80a28 28 0 0 1 56 0z\" fill=\"var(--sun)\"/><rect x=\"6\" y=\"86\" width=\"88\" height=\"8\"/></svg>",
+      "meta": "Publisher · Brand identity",
+      "caseTitle": "Lumen Books",
+      "concept": true,
+      "approach": "I layered semicircles like a rising sun over an open book.",
+      "hidden": false,
+      "name": "Lumen Books",
+      "thumbAlt": "",
+      "thumb": "",
+      "title": "Lumen Books",
+      "images": [],
+      "brief": "An independent publisher needed a mark that suggested light and reading.",
+      "tag": "Publisher",
+      "id": "p_lumen_books",
+      "categories": [
+        "concepts"
+      ],
+      "result": "A warm, simple logo for book spines and covers.",
+      "year": "-",
+      "stage": "s6"
+    },
+    {
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"currentColor\" role=\"img\" aria-label=\"Oba Studio logo\"><path d=\"M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 24a22 22 0 1 1 0 44 22 22 0 0 1 0-44z\" fill-rule=\"evenodd\"/><rect x=\"54\" y=\"54\" width=\"42\" height=\"42\"/></svg>",
+      "meta": "Architecture · Brand identity",
+      "caseTitle": "Oba Studio",
+      "concept": true,
+      "approach": "I paired a circle and a square to express openness and structure working together.",
+      "hidden": false,
+      "name": "Oba Studio",
+      "thumbAlt": "",
+      "thumb": "",
+      "title": "Oba Studio",
+      "images": [],
+      "brief": "An architecture studio wanted a precise, modern mark that suggested structure.",
+      "tag": "Architecture",
+      "id": "p_oba_studio",
+      "categories": [
+        "concepts"
+      ],
+      "result": "A clean mark for plans, signage and stationery.",
+      "year": "-",
+      "stage": "s4"
+    }
+  ],
+  "categories": [
+    {
+      "id": "logos",
+      "name": "Logos"
+    },
+    {
+      "id": "posters",
+      "name": "Posters"
+    },
+    {
+      "id": "concepts",
+      "name": "Concepts"
+    }
+  ],
+  "settings": {
+    "youtube": "https://www.youtube.com/@amarfaiqofficial",
+    "threads": "https://www.threads.com/@_amarfaiq",
+    "aboutBody": "I work on logos, visual identities and graphic design for businesses, brands and creators.\n\nI like to understand what a project needs before jumping into the design. That means getting to know the business, the people it's for and the idea behind it. From there, I work out how best to bring it to life, whether it's a logo, poster or something else.",
+    "support": "I create logos, visual identities and graphic design for businesses, brands and creators.",
+    "headline": "Logos and visual identities, made with purpose.",
+    "contactLabel": "Have something in mind?",
+    "footer": "© 2026 Amar Faiq. Independent designer based in Brunei.",
+    "credentials": "Recognised for my design work on the Brunei–Korea 40th Anniversary and Brunei National Day 2025.",
+    "email": "amarfaiq.co@gmail.com",
+    "ctaText": "Tell me what you need",
+    "aboutIntro": "I'm Amar Faiq, an independent designer based in Brunei."
   }
- ],
- "projects": [
-  {
-   "id": "p_brunei_korea_40_years",
-   "title": "Brunei Korea 40 Years",
-   "name": "Brunei · Korea",
-   "tag": "2024",
-   "year": "2024",
-   "categories": [
-    "logos"
-   ],
-   "stage": "s7",
-   "meta": "Government · Competition winner · 2024",
-   "caseTitle": "Brunei · Korea: 40 Years",
-   "brief": "The Embassy of Korea in Brunei held a logo competition to mark 40 years of diplomatic relations between Brunei and South Korea.",
-   "approach": "I turned the number 40 into a story of two countries. The “4” is built from Brunei’s RIPAS Bridge, and the “0” is a Korean taegeuk circle in red and blue with a traditional Korean palace roof on top.",
-   "result": "My design was chosen as the winning logo for the anniversary.",
-   "hidden": false,
-   "concept": false,
-   "images": [
-    {
-     "id": "bk40",
-     "url": "assets/migrate/bk40.png",
-     "alt": "Brunei Korea 40 Years of Diplomatic Relations logo",
-     "type": "light",
-     "path": ""
-    }
-   ],
-   "thumb": "bk40",
-   "thumbAlt": "Brunei Korea 40 Years of Diplomatic Relations logo"
-  },
-  {
-   "id": "p_41st_national_day_of_brunei_darussalam",
-   "title": "41st National Day of Brunei Darussalam",
-   "name": "National Day",
-   "tag": "2025",
-   "year": "2025",
-   "categories": [
-    "logos"
-   ],
-   "stage": "s7",
-   "meta": "Government · Competition winner · 2025",
-   "caseTitle": "41st National Day of Brunei Darussalam",
-   "brief": "A logo for the 41st National Day of Brunei Darussalam, celebrated under the theme “Bersatu Mencapai Cita Negara” (United in Achieving the Nation’s Aspirations).",
-   "approach": "A flowing ribbon in the national colours of green and gold folds into the number 4, shaped like a dastar, the traditional Bruneian headwear, with the Arabic numeral ٤١ beside it. The national crest sits at the top, and the theme is written in both Jawi and Rumi below.",
-   "result": "My design was chosen as the winning logo for the national celebration. At the ceremony it was recreated on the field at the largest scale, clearly visible from the air, and it reached people across the country. The logo has also become part of the country’s history, as the mark of Brunei Darussalam’s 41st National Day.",
-   "hidden": false,
-   "concept": false,
-   "images": [
-    {
-     "id": "bn41",
-     "url": "assets/migrate/bn41.png",
-     "alt": "41st National Day of Brunei Darussalam logo",
-     "type": "light",
-     "path": ""
-    },
-    {
-     "id": "bn41-aerial",
-     "url": "assets/migrate/bn41-aerial.jpg",
-     "alt": "Aerial view of the National Day ceremony field, where the logo is formed at a huge scale that can be seen from the air",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:50% 50%"
-    },
-    {
-     "id": "bn41-news",
-     "url": "assets/migrate/bn41-news.jpg",
-     "alt": "Newspaper clipping announcing the winner of the logo competition for the 41st National Day, with the logo printed beside the article",
-     "type": "photo fit news",
-     "path": "",
-     "wide": true
-    },
-    {
-     "id": "bn41-photo1",
-     "url": "assets/migrate/bn41-photo1.jpg",
-     "alt": "The logo on the large banner at the National Day celebration, with marching contingents carrying flags",
-     "type": "photo",
-     "path": ""
-    },
-    {
-     "id": "bn41-photo2",
-     "url": "assets/migrate/bn41-photo2.jpg",
-     "alt": "The logo and theme lettering on the giant banner at the celebration venue",
-     "type": "photo",
-     "path": ""
-    }
-   ],
-   "thumb": "bn41",
-   "thumbAlt": "41st National Day of Brunei Darussalam logo"
-  },
-  {
-   "id": "p_toyota_raize",
-   "title": "Toyota Raize",
-   "name": "Toyota Raize",
-   "tag": "Automotive",
-   "year": "",
-   "categories": [
-    "logos"
-   ],
-   "stage": "s7",
-   "meta": "Automotive · Logo design",
-   "caseTitle": "Toyota Raize",
-   "brief": "For the release of the Toyota Raize into the Bruneian market, NBT Brunei needed a logo that felt warm, optimistic and easy to recognise, especially for their younger, youth market.",
-   "approach": "The lettering is inspired by Japanese philosophy, and a rising sun sits as the dot of the “i” to carry the idea of a fresh start.",
-   "result": "A bold wordmark with a simple sun symbol, ready to use in black on white and in white on black.",
-   "hidden": false,
-   "concept": false,
-   "images": [
-    {
-     "id": "raize-black",
-     "url": "assets/migrate/raize-black.png",
-     "alt": "Raize logo, black on white",
-     "type": "light",
-     "path": ""
-    },
-    {
-     "id": "raize-white",
-     "url": "assets/migrate/raize-white.png",
-     "alt": "Raize logo, white on black",
-     "type": "dark",
-     "path": ""
-    },
-    {
-     "id": "raize-car",
-     "url": "assets/migrate/raize-car.jpg",
-     "alt": "The Raize logo shown on the front of a Toyota Raize",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:50% 62%"
-    }
-   ],
-   "thumb": "raize-black",
-   "thumbAlt": "Raize logo"
-  },
-  {
-   "id": "p_saving_the_unemployed",
-   "title": "Saving the Unemployed",
-   "name": "Saving the Unemployed",
-   "tag": "Poster",
-   "year": "2024",
-   "categories": [
-    "posters"
-   ],
-   "stage": "bleed",
-   "meta": "Digital illustration · 29.7 × 42 cm · 2024",
-   "caseTitle": "Saving the Unemployed",
-   "brief": "An artwork entered in the 4th ASEAN Graphic Arts Competition and Exhibition, a regional event held every four years for artists from the ten ASEAN countries.",
-   "approach": "Under the title “Saving the Unemployed”, a lifebuoy takes the place of the letter “O” in WORK, while the other letters float and sink in dark, textured water.",
-   "result": "The artwork was selected for the exhibition at the Hải Phòng Museum in Vietnam in December 2024, one of about 150 works chosen from 530 entries across ASEAN.",
-   "hidden": false,
-   "concept": false,
-   "images": [
-    {
-     "id": "work24",
-     "url": "assets/migrate/work24.jpg",
-     "alt": "Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water",
-     "type": "photo fit",
-     "path": ""
-    },
-    {
-     "id": "ex-framed",
-     "url": "assets/migrate/ex-framed.jpg",
-     "alt": "The framed print hanging on the gallery wall at the exhibition",
-     "type": "photo",
-     "path": ""
-    },
-    {
-     "id": "ex-label",
-     "url": "assets/migrate/ex-label.jpg",
-     "alt": "Exhibition label: Brunei, Amar Faiq, Saving the Unemployed, digital illustration, 29.7 by 42 cm, 2024",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:50% 62%"
-    },
-    {
-     "id": "ex-wall1",
-     "url": "assets/migrate/ex-wall1.jpg",
-     "alt": "The framed print on the wall above another artwork",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:50% 18%"
-    },
-    {
-     "id": "ex-wall2",
-     "url": "assets/migrate/ex-wall2.jpg",
-     "alt": "A gallery wall of framed prints, with the WORK poster at the right",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:96% 50%"
-    },
-    {
-     "id": "ex-hall",
-     "url": "assets/migrate/ex-hall.jpg",
-     "alt": "Visitors looking at artworks in the exhibition hall",
-     "type": "photo",
-     "path": "",
-     "style": "object-position:45% 50%"
-    },
-    {
-     "id": "ex-museum",
-     "url": "assets/migrate/ex-museum.jpg",
-     "alt": "The Hải Phòng Museum with ASEAN Graphic Arts 2024 banners and a red carpet at the entrance",
-     "type": "photo",
-     "path": ""
-    }
-   ],
-   "thumb": "work24",
-   "thumbAlt": "Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water"
-  },
-  {
-   "id": "p_oba_studio",
-   "title": "Oba Studio",
-   "name": "Oba Studio",
-   "tag": "Architecture",
-   "year": "",
-   "categories": [
-    "concepts"
-   ],
-   "stage": "s4",
-   "meta": "Architecture · Brand identity",
-   "caseTitle": "Oba Studio",
-   "brief": "An architecture studio wanted a precise, modern mark that suggested structure.",
-   "approach": "I paired a circle and a square to express openness and structure working together.",
-   "result": "A clean mark for plans, signage and stationery.",
-   "hidden": false,
-   "concept": true,
-   "images": [],
-   "thumb": "",
-   "thumbAlt": "",
-   "svg": "<svg viewBox=\"0 0 100 100\" fill=\"currentColor\" role=\"img\" aria-label=\"Oba Studio logo\"><path d=\"M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 24a22 22 0 1 1 0 44 22 22 0 0 1 0-44z\" fill-rule=\"evenodd\"/><rect x=\"54\" y=\"54\" width=\"42\" height=\"42\"/></svg>"
-  },
-  {
-   "id": "p_lumen_books",
-   "title": "Lumen Books",
-   "name": "Lumen Books",
-   "tag": "Publisher",
-   "year": "",
-   "categories": [
-    "concepts"
-   ],
-   "stage": "s6",
-   "meta": "Publisher · Brand identity",
-   "caseTitle": "Lumen Books",
-   "brief": "An independent publisher needed a mark that suggested light and reading.",
-   "approach": "I layered semicircles like a rising sun over an open book.",
-   "result": "A warm, simple logo for book spines and covers.",
-   "hidden": false,
-   "concept": true,
-   "images": [],
-   "thumb": "",
-   "thumbAlt": "",
-   "svg": "<svg viewBox=\"0 0 100 100\" fill=\"currentColor\" role=\"img\" aria-label=\"Lumen Books logo\"><path d=\"M6 80a44 44 0 0 1 88 0z\"/><path d=\"M22 80a28 28 0 0 1 56 0z\" fill=\"var(--sun)\"/><rect x=\"6\" y=\"86\" width=\"88\" height=\"8\"/></svg>"
-  }
- ]
 }
