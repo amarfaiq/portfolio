@@ -1,0 +1,130 @@
+# Decap CMS settings. Edit the three lines marked CHANGE only if your setup changes.
+backend:
+  name: github
+  repo: amarfaiqco-logodesigner/portfolio-test-2   # CHANGE if you move to another repository
+  branch: main                                     # CHANGE if your Pages branch is not main
+  base_url: https://YOUR-WORKER.workers.dev        # CHANGE to your Cloudflare Worker address (SETUP.md step 3)
+  auth_endpoint: auth
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+# Saving publishes straight to your site (GitHub Pages redeploys in 1 to 2 minutes).
+# To keep a project off the website, tick "Hide this project" on it.
+publish_mode: simple
+locale: en
+site_url: /
+display_url: /
+media_folder: assets/uploads        # where uploaded images are stored in the repository
+public_folder: assets/uploads       # how the website refers to them (relative to the site root)
+slug: { encoding: ascii, clean_accents: true }
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: site
+        label: Projects, categories and site text
+        file: content/site.json
+        format: json
+        fields:
+          - { name: version, widget: hidden, default: 1 }
+
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.name}} {{fields.year}}"
+            collapsed: true
+            hint: "Drag projects to change their order. The order here is the order on your homepage."
+            fields:
+              - { name: id, label: ID, widget: uuid, required: false }
+              - { name: title, label: Project title, widget: string, hint: "Full name, shown in the project pop-up." }
+              - { name: name, label: Short name on the card, widget: string, required: false, hint: "Leave empty to use the title." }
+              - { name: year, label: Year, widget: string }
+              - { name: tag, label: "Card label (optional)", widget: string, required: false, hint: "Shown next to the card number. Leave empty to use the year." }
+              - name: categories
+                label: Categories
+                widget: relation
+                collection: portfolio
+                file: site
+                multiple: true
+                search_fields: ["categories.*.name"]
+                value_field: "categories.*.id"
+                display_fields: ["categories.*.name"]
+                hint: "Create new categories in the Categories section first. Tick as many as fit."
+              - { name: meta, label: Details line, widget: string, required: false, hint: "A short line under the title in the pop-up, e.g. Government · Competition winner · 2026" }
+              - { name: caseTitle, label: Pop-up heading, widget: string, required: false, hint: "Leave empty to use the project title." }
+              - { name: brief, label: The brief, widget: text, required: false }
+              - { name: approach, label: The approach, widget: text, required: false }
+              - { name: result, label: The result, widget: text, required: false }
+              - name: images
+                label: Gallery images
+                label_singular: Image
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.alt}}"
+                hint: "Upload images here. Drag to reorder the pop-up gallery. PNG, JPG or WebP."
+                fields:
+                  - { name: id, label: ID, widget: uuid, required: false }
+                  - { name: url, label: Image, widget: image, choose_url: false }
+                  - { name: alt, label: Describe the image, widget: string, required: false }
+                  - name: type
+                    label: How to show it
+                    widget: select
+                    default: light
+                    options:
+                      - { label: Logo on white, value: light }
+                      - { label: Logo on black, value: dark }
+                      - { label: Photo that fills the frame, value: photo }
+                      - { label: Photo, not cropped, value: photo fit }
+                      - { label: Photo, not cropped (news style), value: photo fit news }
+                  - { name: wide, label: Show wide, widget: boolean, required: false, default: false }
+                  - { name: style, widget: hidden, required: false }
+                  - { name: path, widget: hidden, required: false }
+              - { name: cardImage, label: Homepage card image (optional), widget: image, required: false, choose_url: false, hint: "Leave empty to use the first gallery image." }
+              - name: stage
+                label: Card style
+                widget: select
+                default: s7
+                options:
+                  - { label: Logo card (white background), value: s7 }
+                  - { label: Poster card (soft shadow), value: bleed }
+                  - { label: Concept artwork A (built in), value: s4 }
+                  - { label: Concept artwork B (built in), value: s6 }
+              - { name: concept, label: Mark as a concept project, widget: boolean, required: false, default: false }
+              - { name: hidden, label: Hide this project from the website, widget: boolean, required: false, default: false }
+              - { name: thumb, widget: hidden, required: false }
+              - { name: thumbAlt, widget: hidden, required: false }
+              - { name: svg, widget: hidden, required: false }
+
+          - name: categories
+            label: Categories
+            label_singular: Category
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "These become the filter buttons on the homepage. A category shows once it has a visible project. Drag to reorder."
+            fields:
+              - { name: id, label: ID, widget: uuid }
+              - { name: name, label: Name, widget: string }
+
+          - name: settings
+            label: Site text
+            widget: object
+            collapsed: true
+            fields:
+              - { name: headline, label: Homepage headline, widget: string }
+              - { name: support, label: Supporting text, widget: text }
+              - { name: credentials, label: Credentials line (leave empty to hide), widget: text, required: false }
+              - { name: aboutIntro, label: "About: introduction", widget: text }
+              - { name: aboutBody, label: About text (blank line between paragraphs), widget: text }
+              - { name: contactLabel, label: Line above your email, widget: string }
+              - { name: email, label: Email address, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter a valid email address"] }
+              - { name: threads, label: Threads link (leave empty to hide), widget: string, required: false, pattern: ['^https?://', "Start with https://"] }
+              - { name: youtube, label: YouTube link (leave empty to hide), widget: string, required: false, pattern: ['^https?://', "Start with https://"] }
+              - { name: ctaText, label: Contact button text, widget: string }
+              - { name: footer, label: Footer text, widget: string }

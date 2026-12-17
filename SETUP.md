@@ -1,56 +1,62 @@
-# Setting up your portfolio admin
+# Setting up your portfolio admin (Decap CMS)
 
-You will do this once. It takes about 30 minutes. Nothing here needs coding.
+One-time setup, about 30 to 40 minutes. No coding. Your repository is `amarfaiqco-logodesigner/portfolio-test-2`.
 
-## What you have
-- `index.html` is your public site. It looks exactly like your current one.
-- `admin/` is your private dashboard at www.amarfaiq.com/admin
-- `supabase/setup.sql` creates the database and the image storage.
-- `config.js` is where you paste your Supabase address and public key.
+## What you get
+- Your site, unchanged in look and behaviour.
+- A private admin page at `/admin/` where you log in with GitHub, add or edit projects, upload images from a computer or phone, manage categories, drag projects into order and edit site text.
+- Every save is committed to your repository and GitHub Pages redeploys by itself (1 to 2 minutes).
+- No token or secret is in any website file. The GitHub secret lives only inside Cloudflare.
 
-Until `config.js` is filled in, the site shows your built-in portfolio, so nothing breaks.
+## 1. Upload the files to GitHub
+1. Open your repository on GitHub, click **Add file → Upload files**.
+2. Unzip this package and drag in everything inside the `amarfaiq-site` folder (the folders `admin`, `assets`, `content`, `oauth-worker` and the files `index.html`, `robots.txt`, `.nojekyll`).
+3. Click **Commit changes**. Do not delete your existing files unless you have checked that they are replaced by these.
 
-## 1. Create a Supabase project
-1. Go to supabase.com and create a free account, then a new project (any name, pick a region near Brunei such as Singapore). Save the database password somewhere safe.
-2. Open **SQL Editor**, click **New query**, paste the whole of `supabase/setup.sql` and click **Run**.
-   If your admin email is not amarfaiq.co@gmail.com, change it in the file first (it appears in the `is_admin()` function).
-3. Open **Authentication → Sign In / Providers → Email** and turn **off** "Allow new users to sign up".
-4. Open **Authentication → Users → Add user → Create new user**. Use your admin email and a strong password. Tick "Auto Confirm User".
+## 2. Turn on GitHub Pages
+Repository **Settings → Pages**. Source: **Deploy from a branch**, branch `main`, folder `/ (root)`. When it finishes, your site is at `https://amarfaiqco-logodesigner.github.io/portfolio-test-2/`. Open it and check your six projects look right.
 
-## 2. Connect the site to Supabase
-1. In Supabase open **Project Settings → API**.
-2. Copy the **Project URL** and the **anon public** key into `config.js`.
-3. Never paste the `service_role` key anywhere. The site does not need it.
+## 3. Create the login helper on Cloudflare (free)
+1. Sign up at cloudflare.com. Choose the **Free** plan if asked for a plan.
+2. Go to **Workers & Pages → Create → Create Worker**. Name it `amarfaiq-login`, click **Deploy**.
+3. Click **Edit code**, delete everything, paste in the whole of `oauth-worker/worker.js`, click **Deploy**.
+4. Copy the Worker address, like `https://amarfaiq-login.YOUR-NAME.workers.dev`.
 
-## 3. Put the site on GitHub
-1. Create a GitHub account if needed, then a new **public** repository, e.g. `amarfaiq-site`.
-2. Upload everything in this folder (drag the files into the repo page, or use GitHub Desktop). Include the hidden `.github` folder and `.nojekyll`.
-3. In the repo go to **Settings → Pages**. Set Source to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Under **Custom domain** enter `www.amarfaiq.com`, save, and tick **Enforce HTTPS** once it becomes available.
+## 4. Register a GitHub OAuth app
+1. On GitHub: your profile picture → **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Application name: `Amar Faiq admin`. Homepage URL: your site address. **Authorization callback URL**: your Worker address followed by `/callback`.
+3. Register, then click **Generate a new client secret**. Keep the Client ID and the secret open.
 
-## 4. Point your domain at GitHub
-At the company where you bought amarfaiq.com, open DNS settings and add:
-- A **CNAME** record: name `www`, value `YOUR-GITHUB-USERNAME.github.io`
-- To make plain `amarfaiq.com` forward to www, add four **A** records on the root (`@`) pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-Please check these against GitHub's current page "Managing a custom domain for your GitHub Pages site" before saving. DNS can take up to a day to start working.
+## 5. Give the Worker its settings
+In Cloudflare, open your Worker → **Settings → Variables and Secrets** and add:
+- `GITHUB_CLIENT_ID`: the Client ID (type Text)
+- `GITHUB_CLIENT_SECRET`: the secret (type **Secret**)
+- `ALLOWED_USER`: `amarfaiqco-logodesigner`
+- `ALLOWED_ORIGIN`: `https://amarfaiqco-logodesigner.github.io` (just the domain, no `/portfolio-test-2`, no trailing slash). When you move to your own domain, change this to `https://www.amarfaiq.com`.
+Deploy again after saving.
 
-## 5. Move your existing portfolio into the dashboard
-1. Go to www.amarfaiq.com/admin and log in.
-2. Click **Import my existing portfolio**. It copies your 6 projects, 16 images, categories and page text into Supabase.
-3. Open your live site and check each project. Your built-in content stays in the files as a backup.
+## 6. Tell the admin about the Worker
+On GitHub open `admin/config.yml`, click the pencil, replace `https://YOUR-WORKER.workers.dev` with your Worker address, and commit.
 
-## 6. Everyday use
-- Edit anything. Changes save to a **draft** and are not public.
-- Click **Preview** to see the draft on your real site.
-- Click **Publish changes** and confirm. The site updates straight away, with no redeploy.
-- **Hide** takes a project off the site without deleting it. Hidden projects are not sent to the public database at all.
+## 7. Log in
+Go to `https://amarfaiqco-logodesigner.github.io/portfolio-test-2/admin/` and click **Login with GitHub**. If a pop-up is blocked, allow it for this site.
 
-## 7. Keep the free plan awake (recommended)
-Supabase Free pauses after a week without activity. In GitHub go to **Settings → Secrets and variables → Actions** and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The included workflow then pings Supabase twice a week. GitHub may disable scheduled workflows after 60 days without repository activity, so check the Actions tab now and then. Supabase Pro ($25/month) avoids pausing entirely.
+## Everyday use
+- **Portfolio → Projects, categories and site text** holds everything.
+- Add a project: Projects → **Add Project**. Upload images under Gallery images. Drag items to reorder.
+- New category: open the Categories list, **Add Category**, save, then tick it on a project.
+- Hide a project: tick **Hide this project from the website**.
+- Click **Publish** (or Save). Wait 1 to 2 minutes, then refresh your site.
+- Delete: use the delete button on the list item. To be safe, Hide it first.
 
-## 8. Good to know
-- Enquiry form: it uses FormSubmit. The first enquiry sends an activation email to your inbox. Click the link in it once.
-- Images are stored in a public bucket. An unpublished image can be opened by someone who knows its exact long address. Do not upload anything secret.
-- Deleting a project or replacing an image does not delete the file from storage. It uses little space, and you can clear files in Supabase → Storage.
-- Safe to share publicly: the Project URL and anon key. Only your admin login can change content, because database rules check it.
-- If you forget your password: Supabase → Authentication → Users.
+## Your own domain later
+Buy amarfaiq.com at any registrar (about US$10 to 15 a year, you pay the registrar, nothing to Cloudflare or GitHub). Then in Pages Settings enter `www.amarfaiq.com`, and at the registrar add a **CNAME** record `www` → `amarfaiqco-logodesigner.github.io`. Confirm against GitHub's current "custom domain for GitHub Pages" page. Then change `ALLOWED_ORIGIN` in the Worker to `https://www.amarfaiq.com` and add your new address as another OAuth app or update its homepage URL.
+
+## Good to know
+- Free plan: the repository must be public. Anyone can read content files, including hidden projects. Do not put private material in them.
+- Cloudflare Workers Free allows 100,000 requests a day. Logging in uses a few.
+- Only the GitHub account `amarfaiqco-logodesigner` can log in: the Worker refuses anyone else, and nobody else can write to your repository anyway.
+- The enquiry form uses FormSubmit. The first enquiry sends an activation email to your inbox. Click its link once.
+- Deleting a project or swapping an image does not delete the old image file from `assets/uploads`. It is harmless.
+- Existing images stay in `assets/migrate`. Do not delete that folder.
+- Not tested in this build: the real GitHub and Cloudflare login. Tell me the exact message if something fails.

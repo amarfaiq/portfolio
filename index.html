@@ -1050,13 +1050,10 @@ html body .ap-contact .copy-mail .addr{font-weight:600 !important}
  }
 }
 </script>
-<script src="config.js"></script>
 <script>
-// Content loader. If config.js is filled in, the published content comes from Supabase before the page is drawn.
-// If it is empty, or Supabase cannot be reached, the built-in content in the "site-content" block above is used.
+// Content loader. The published content comes from content/site.json before the page is drawn.
+// If that file cannot be read, the built-in content in the "site-content" block above is used.
 (function(){
-  var cfg = window.SITE_CONFIG || {};
-  var preview = /[?&]preview=1/.test(location.search);
   function $(id){ return document.getElementById(id); }
   function boot(){
     Array.prototype.slice.call(document.querySelectorAll('script[data-boot]')).forEach(function(o){
@@ -1071,10 +1068,11 @@ html body .ap-contact .copy-mail .addr{font-weight:600 !important}
     var images = {}, projects = [];
     (d.projects || []).forEach(function(p){
       if (p.hidden) return;
-      var imgs = p.images || [];
-      imgs.forEach(function(i){ images[i.id] = i.url; });
+      var imgs = (p.images || []).filter(function(i){ return i && i.url; });
+      imgs.forEach(function(i, n){ if (!i.id) i.id = (p.id || p.title) + '-' + n; images[i.id] = i.url; });
       var thumb = imgs.filter(function(i){ return i.id === p.thumb; })[0] || (p.svg ? null : imgs[0]);
       if (p.svg && !p.thumb) thumb = null;
+      if (p.cardImage) { var ck = 'card-' + (p.id || p.title); images[ck] = p.cardImage; thumb = { id: ck, alt: p.title }; }
       var secs = [['The brief', p.brief], ['The approach', p.approach], ['The result', p.result]]
         .filter(function(x){ return x[1] && String(x[1]).trim(); }).map(function(x){ return { title: x[0], text: x[1] }; });
       var o = {
@@ -1118,36 +1116,19 @@ html body .ap-contact .copy-mail .addr{font-weight:600 !important}
     }
     $('site-content').textContent = JSON.stringify(site);
   }
-  function token(){
-    try { var j = JSON.parse(localStorage.getItem('af-admin-auth') || 'null'); return j && (j.access_token || (j.currentSession && j.currentSession.access_token)) || null; }
-    catch (e) { return null; }
-  }
   function load(){
-    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return Promise.resolve(null);
-    var headers = { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + ((preview && token()) || cfg.supabaseAnonKey) };
     var ctl = window.AbortController ? new AbortController() : null;
-    var t = setTimeout(function(){ if (ctl) ctl.abort(); }, preview ? 8000 : 4000);
-    var url = cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/site_content?select=data&id=eq.' + (preview ? 'draft' : 'published');
-    return fetch(url, { headers: headers, signal: ctl ? ctl.signal : undefined })
+    var t = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
+    var url = 'content/site.json';
+    return fetch(url, { cache: 'no-cache', signal: ctl ? ctl.signal : undefined })
       .then(function(r){ clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(rows){ return rows && rows[0] && rows[0].data || null; })
       .catch(function(e){ clearTimeout(t); console.warn('Using the built-in content:', e); return null; });
-  }
-  if (preview) {
-    var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
   }
   function ready(fn){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   load().then(function(d){ ready(function(){
     var ok = false;
     try { if (d && d.projects) { apply(d); ok = true; } } catch (e) { console.error('Could not apply the content:', e); }
     boot();
-    if (preview) {
-      var bar = document.createElement('div');
-      bar.setAttribute('role', 'status');
-      bar.textContent = ok ? 'Preview: this is your saved draft, not yet public. Close this tab when you are done.' : 'Preview unavailable: log in at /admin first, then use Preview. Showing the built-in content.';
-      bar.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99;background:#252A42;color:#fff;font:14px/1.3 Archivo,Helvetica,Arial,sans-serif;padding:8px 16px;border-radius:999px;max-width:92vw;text-align:center';
-      document.body.appendChild(bar);
-    }
   }); });
 })();
 
