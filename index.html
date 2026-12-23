@@ -826,57 +826,16 @@ html body .worksec .track{--card-radius:12px}
 .dyk{margin-right:.5em;color:var(--red)}
 html body .dyk{font-weight:600 !important}
 html body .hero .proofrow p.proof{font-size:15px;max-width:none;text-wrap:pretty}
-/* ===== Not sure where to start? (client guidance, one question at a time) ===== */
+/* ===== Not sure where to start? (entry point to the brief sheet page) ===== */
 .guidesec{margin:0 clamp(16px,4vw,48px);padding:clamp(40px,6vw,72px) 0 clamp(36px,5vw,56px);scroll-margin-top:84px}
-.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media (min-width:900px){.guide-wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:start}}
-.guidesec h2{margin:0 0 14px;font-size:clamp(30px,4vw,48px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.guide-card{max-width:720px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px);text-align:center;background:#fff;border-radius:26px;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
+.guidesec h2{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 html body .guidesec h2{font-weight:700 !important}
-.guide-copy{max-width:52ch;min-width:0}
-.guide-copy p{margin:0 0 8px;font-size:16px;line-height:1.5;color:#3a405a}
-html body .guide-copy p.guide-strong{color:#252A42;font-weight:600 !important;margin:12px 0 0}
-.guide-card{min-width:0;background:#fff;border-radius:26px;padding:clamp(18px,2.4vw,28px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
-.guide-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.guide-h3{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.15;letter-spacing:-.02em}
-html body .guide-h3{font-weight:700 !important}
-.guide-count{margin:0;flex:none;font-size:14px;color:#5B616B;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.guide-sub{margin:-8px 0 14px;font-size:14px;color:#5B616B}
-.guide-card form{display:flex;flex-direction:column;gap:8px}
-.gq[hidden],.gq-sum[hidden],.gq-open[hidden]{display:none}
-.gq.in{animation:guideIn .25s ease both}
-.gq-open{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:8px;outline:0}
-.gq-open legend{padding:0;margin:8px 0 10px;float:left;width:100%;font-size:17px;line-height:1.3;color:#252A42}
-html body .gq-open legend{font-weight:600 !important}
-.gq-open legend + *{clear:both}
-.gq-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border:1px solid #E5E8EC;border-radius:12px;background:#F8F9FA}
-.gq-sumtext{min-width:0;display:flex;flex-direction:column;gap:1px}
-.gq-k{font-size:12px;line-height:1.2;color:#5B616B;letter-spacing:.02em}
-.gq-v{font-size:15px;line-height:1.3;color:#252A42}
-.gq-chg{flex:none;min-height:40px;padding:0 10px;border:0;background:none;font:inherit;font-size:14px;color:#252A42;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-html body .gq-chg{font-weight:500 !important}
-.gq-chg:hover{text-decoration-thickness:2px}
-.gq-chg:focus-visible{outline:2px solid #252A42;outline-offset:2px;border-radius:6px}
-.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
-.opt span{position:relative;display:block;min-height:48px;padding:13px 14px 13px 44px;border:1px solid #DFE3E8;border-radius:12px;background:#F8F9FA;font-size:15px;line-height:1.35;color:#252A42;transition:border-color .15s ease,background-color .15s ease}
-.opt span::before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:1.5px solid #9AA1AD;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
-@media (hover:hover){.opt:hover span{border-color:#9AA1AD}}
-.opt input:checked + span{border-color:#252A42;background:#fff}
-.opt input:checked + span::before{border-color:#CF0425;background:#CF0425;box-shadow:inset 0 0 0 3px #fff}
-.opt input:focus-visible + span{outline:2px solid #252A42;outline-offset:2px}
-.guide-result{margin-top:16px;padding-top:16px;border-top:1px solid #E5E8EC;outline:0;animation:guideIn .25s ease both}
-.guide-result[hidden]{display:none}
-@keyframes guideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.guide-pill{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:#F3F4F6;font-size:13px;line-height:1.2;color:#252A42}
-.guide-rtitle{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.02em}
-html body .guide-rtitle{font-weight:700 !important}
-.guide-desc{margin:8px 0 0;max-width:56ch;font-size:16px;line-height:1.5;color:#3a405a}
-.guide-note{margin:12px 0 0;max-width:56ch;font-size:13px;line-height:1.5;color:#5B616B}
-.guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:18px}
-.guide-again{padding:12px 4px;border:0;background:none;font:inherit;font-size:15px;color:#252A42;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-html body .guide-again{font-weight:500 !important}
-.guide-again:hover{text-decoration-thickness:2px}
-.guide-again:focus-visible{outline:2px solid #252A42;outline-offset:3px;border-radius:4px}
+.guide-lede{margin:0 auto 24px;max-width:32em;font-size:17px;line-height:1.5;color:#3a405a;text-wrap:pretty}
+.guide-meta{margin:14px 0 0;font-size:14px;color:#5B616B}
+.guide-card .cta-center .cta-arrow{transition:transform .18s ease}
+.guide-card .cta-center:hover .cta-arrow{transform:translateX(2px)}
+@media (max-width:560px){.guide-card .cta-center{width:100%}}
 #cForm{scroll-margin-top:100px}
 /* contact: black section */
 html body .contactsec{margin:0;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);background:#0A0B0F;color:#F4F5F7;border-top:0}
@@ -990,66 +949,11 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 </section>
 
 <section class="guidesec" id="guide" aria-labelledby="guideTitle">
-  <div class="guide-wrap">
-    <div class="guide-intro">
-      <h2 id="guideTitle">Not sure where to start?</h2>
-      <div class="guide-copy">
-        <p>You don't need to have it all figured out. Answer three quick questions and I'll point you to a good starting place.</p>
-        <p class="guide-strong">No pressure, just a good place to start.</p>
-      </div>
-    </div>
-
-    <div class="guide-card" id="guideCard">
-      <div class="guide-head">
-        <h3 class="guide-h3">Let's get to know your business.</h3>
-        <p class="guide-count" id="guideCount" aria-hidden="true">01 / 03</p>
-      </div>
-      <p class="guide-sub" id="guideSub">Just three quick questions. There are no right or wrong answers.</p>
-      <p class="sr-only" id="guideLive" role="status" aria-live="polite"></p>
-
-      <form id="guideForm" novalidate>
-        <div class="gq" data-q="logo">
-          <div class="gq-sum" hidden><div class="gq-sumtext"><span class="gq-k">Logo</span><span class="gq-v"></span></div><button type="button" class="gq-chg" aria-label="Change answer: Do you already have a logo?">Change</button></div>
-          <fieldset class="gq-open" tabindex="-1">
-            <legend>Do you already have a logo?</legend>
-            <label class="opt"><input type="radio" name="g-logo" value="none"><span>No, I need my first logo</span></label>
-            <label class="opt"><input type="radio" name="g-logo" value="has"><span>Yes, I already have one</span></label>
-            <label class="opt"><input type="radio" name="g-logo" value="unsure"><span>I have something, but I'm not sure</span></label>
-          </fieldset>
-        </div>
-        <div class="gq" data-q="feel" hidden>
-          <div class="gq-sum" hidden><div class="gq-sumtext"><span class="gq-k">Branding</span><span class="gq-v"></span></div><button type="button" class="gq-chg" aria-label="Change answer: How do you feel about your current branding?">Change</button></div>
-          <fieldset class="gq-open" tabindex="-1">
-            <legend>How do you feel about your current branding?</legend>
-            <label class="opt"><input type="radio" name="g-feel" value="happy"><span>I'm happy with it</span></label>
-            <label class="opt"><input type="radio" name="g-feel" value="outdated"><span>It feels outdated or no longer represents my business</span></label>
-            <label class="opt"><input type="radio" name="g-feel" value="unsure"><span>I'm not sure what could be improved</span></label>
-            <label class="opt"><input type="radio" name="g-feel" value="none"><span>I haven't established a brand yet</span></label>
-          </fieldset>
-        </div>
-        <div class="gq" data-q="goal" hidden>
-          <div class="gq-sum" hidden><div class="gq-sumtext"><span class="gq-k">Goal</span><span class="gq-v"></span></div><button type="button" class="gq-chg" aria-label="Change answer: What are you hoping to achieve?">Change</button></div>
-          <fieldset class="gq-open" tabindex="-1">
-            <legend>What are you hoping to achieve?</legend>
-            <label class="opt"><input type="radio" name="g-goal" value="logo"><span>I just need a logo</span></label>
-            <label class="opt"><input type="radio" name="g-goal" value="consistent"><span>I want a consistent look across my business</span></label>
-            <label class="opt"><input type="radio" name="g-goal" value="refresh"><span>I want to refresh my existing brand</span></label>
-            <label class="opt"><input type="radio" name="g-goal" value="figuring"><span>I'm still figuring things out</span></label>
-          </fieldset>
-        </div>
-      </form>
-
-      <div class="guide-result" id="guideResult" hidden tabindex="-1" aria-labelledby="guideResTitle">
-        <p class="guide-pill" id="guideService"></p>
-        <h3 class="guide-rtitle" id="guideResTitle"></h3>
-        <p class="guide-desc" id="guideResDesc"></p>
-        <p class="guide-note">This is a starting suggestion, not a final assessment. We'll discuss your actual requirements before deciding on the right approach.</p>
-        <div class="guide-actions">
-          <button type="button" class="cta-center" id="guideDiscuss">Let's discuss my project</button>
-          <button type="button" class="guide-again" id="guideAgain">Start again</button>
-        </div>
-      </div>
-    </div>
+  <div class="guide-card">
+    <h2 id="guideTitle">Not sure where to start?</h2>
+    <p class="guide-lede">You don't need to have everything figured out. Answer a few questions about your business, and I'll help you find a good starting point.</p>
+    <a class="cta-center" href="briefsheet/" id="guideGo"><span>Let's get started</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    <p class="guide-meta">Three quick questions. About a minute.</p>
   </div>
 </section>
 
@@ -1758,117 +1662,31 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 })();
 </script>
 <script>
-/* Not sure where to start? one-question-at-a-time */
+/* Brief sheet handoff: ?brief=logo.feel.goal.key pre-fills the enquiry message. Nothing is sent. */
 (function(){
-  var form=document.getElementById('guideForm'); if(!form) return;
-  var KEYS=['logo','feel','goal'], NAME={logo:'g-logo',feel:'g-feel',goal:'g-goal'};
-  var QTXT={logo:'Do you already have a logo?',feel:'How do you feel about your current branding?',goal:'What are you hoping to achieve?'};
-  var rows={}; KEYS.forEach(function(k){rows[k]=form.querySelector('.gq[data-q="'+k+'"]')});
-  var res=document.getElementById('guideResult'), count=document.getElementById('guideCount'), sub=document.getElementById('guideSub'), live=document.getElementById('guideLive');
-  var LABEL={
-    logo:{none:'No, I need my first logo',has:'Yes, I already have one',unsure:"I have something, but I'm not sure"},
+  var m=/[?&]brief=([^&#]*)/.exec(location.search); if(!m) return;
+  var p; try{p=decodeURIComponent(m[1]).split('.')}catch(_){return}
+  var L={logo:{none:'No, I need my first logo',has:'Yes, I already have one',unsure:"I have something, but I'm not sure"},
     feel:{happy:"I'm happy with it",outdated:'It feels outdated or no longer represents my business',unsure:"I'm not sure what could be improved",none:"I haven't established a brand yet"},
-    goal:{logo:'I just need a logo',consistent:'I want a consistent look across my business',refresh:'I want to refresh my existing brand',figuring:"I'm still figuring things out"}
-  };
-  var R={
-    A:{t:'You may need a new logo.',d:'A good starting point is creating a logo that represents your business and gives your brand a recognisable identity.',s:'Logo design',k:'Suggested service'},
-    B:{t:'A rebrand could be right for you.',d:'It may be time to rethink how your business presents itself, from the logo to the overall visual identity.',s:'Rebranding',k:'Suggested service'},
-    C:{t:"Let's build a consistent brand identity.",d:'Your existing logo can be the foundation for a more cohesive look across your business.',s:'Brand identity development',k:'Suggested service'},
-    D:{t:'A brand refresh might be what you need.',d:'You may not need to start from scratch. We can explore how to improve your existing brand while keeping what already works.',s:'Brand refresh',k:'Suggested service'},
-    E:{t:'Not quite sure? That\'s okay.',d:"You don't need to know exactly which design service you need. Tell me a little about your business and what you'd like to improve. We can discuss your ideas and work out which design direction makes the most sense.",s:'Discuss your design project',k:'Suggested next step'}
-  };
-  var GI=null;
-  var ans={logo:null,feel:null,goal:null}, active=0, cur=null;
-  /* Weigh all three answers. Unsure on one answer never decides it alone. */
-  function recommend(a){
-    if(a.logo==='none') return 'A';
-    if(a.feel==='outdated') return 'B';
-    if(a.goal==='consistent') return 'C';
-    if(a.goal==='refresh') return 'D';
-    if(a.goal==='logo') return a.logo==='unsure'?'A':'E';
-    return 'E';
-  }
-  function firstOpen(){for(var i=0;i<3;i++) if(!ans[KEYS[i]]) return i; return 3}
-  function pad(n){return '0'+n}
-  function render(focusIt,animate){
-    KEYS.forEach(function(k,i){
-      var row=rows[k], sum=row.querySelector('.gq-sum'), open=row.querySelector('.gq-open');
-      var isActive=(i===active), answered=!!ans[k];
-      var show=isActive||answered;
-      var wasHidden=row.hidden;
-      row.hidden=!show;
-      open.hidden=!isActive;
-      sum.hidden=!(answered&&!isActive);
-      if(answered) sum.querySelector('.gq-v').textContent=LABEL[k][ans[k]];
-      if(show&&wasHidden&&animate){row.classList.remove('in');void row.offsetWidth;row.classList.add('in')}
-    });
-    var done=(active===3);
-    count.textContent=pad(Math.min(active+1,3))+' / 03';
-    sub.hidden=(active>0||done);
-    if(done){
-      var r=R[recommend(ans)]; cur={a:{logo:ans.logo,feel:ans.feel,goal:ans.goal},r:r};
-      document.getElementById('guideService').textContent=r.k+': '+r.s;
-      document.getElementById('guideResTitle').textContent=r.t;
-      document.getElementById('guideResDesc').textContent=r.d;
-      res.hidden=false;
-      if(animate){res.style.animation='none';void res.offsetWidth;res.style.animation=''}
-      live.textContent='Your suggestion: '+r.t;
-      if(focusIt) res.focus({preventScroll:true});
-    } else {
-      res.hidden=true;
-      live.textContent='Question '+(active+1)+' of 3: '+QTXT[KEYS[active]];
-      if(focusIt) rows[KEYS[active]].querySelector('.gq-open').focus({preventScroll:true});
-    }
-  }
-  function select(k){ /* answer given: go to next unanswered question, or the result */
-    active=firstOpen(); render(true,true);
-  }
-  KEYS.forEach(function(k){
-    var inputs=form.querySelectorAll('input[name="'+NAME[k]+'"]');
-    Array.prototype.forEach.call(inputs,function(inp){
-      inp.addEventListener('click',function(e){
-        ans[k]=inp.value;
-        /* pointer or touch: advance after a beat. Keyboard: press Enter to continue. */
-        if(e.detail>0){setTimeout(function(){if(ans[k]===inp.value&&KEYS[active]===k) select(k)},180)}
-        else {rows[k].querySelector('.gq-sum .gq-v').textContent=LABEL[k][inp.value]}
-      });
-      inp.addEventListener('keydown',function(e){
-        if(e.key==='Enter'){e.preventDefault(); if(inp.checked){ans[k]=inp.value; select(k)}}
-      });
-    });
-    rows[k].querySelector('.gq-chg').addEventListener('click',function(){
-      active=KEYS.indexOf(k); render(false,false);
-      var c=rows[k].querySelector('input:checked'); (c||rows[k].querySelector('input')).focus({preventScroll:true});
-    });
-  });
-  form.addEventListener('submit',function(e){e.preventDefault()});
-  document.getElementById('guideAgain').addEventListener('click',function(){
-    form.reset(); ans={logo:null,feel:null,goal:null}; active=0; cur=null; render(false,true);
-    rows.logo.querySelector('input').focus({preventScroll:true});
-  });
-  var lastFill='';
-  document.getElementById('guideDiscuss').addEventListener('click',function(){
-    if(!cur) return;
-    var a=cur.a, r=cur.r;
-    var msg="Hi Amar, I answered your 'Not sure where to start?' questions.\n\n"+
-      '- Do I have a logo? '+LABEL.logo[a.logo]+'.\n'+
-      '- How I feel about my branding: '+LABEL.feel[a.feel]+'.\n'+
-      "- What I'm hoping to achieve: "+LABEL.goal[a.goal]+'.\n\n'+
-      'Suggested starting point: '+r.s+'\n\n'+
-      'A bit about my business: ';
-    var cf=document.getElementById('cForm'), th=document.getElementById('cThanks'), ta=document.getElementById('c-msg');
-    if(!cf||!ta) return;
-    if(cf.hidden){cf.hidden=false; if(th) th.hidden=true;}
-    var ex=ta.value;
-    if(!ex.trim()||ex===lastFill){ta.value=msg}
-    else if(ex.indexOf('Hi Amar, I answered your')!==0){ta.value=msg+ex}
-    if(ta.value===msg) lastFill=msg;
+    goal:{logo:'I just need a logo',consistent:'I want a consistent look across my business',refresh:'I want to refresh my existing brand',figuring:"I'm still figuring things out"}};
+  var S={A:'Logo design',B:'Rebranding',C:'Brand identity development',D:'Brand refresh',E:'Discuss your design project'};
+  if(p.length!==4||!L.logo[p[0]]||!L.feel[p[1]]||!L.goal[p[2]]||!S[p[3]]) return;
+  var msg="Hi Amar, I answered your brief sheet questions.\n\n"+
+    '- Do I have a logo? '+L.logo[p[0]]+'.\n'+
+    '- How I feel about my branding: '+L.feel[p[1]]+'.\n'+
+    "- What I'm hoping to achieve: "+L.goal[p[2]]+'.\n\n'+
+    'Suggested starting point: '+S[p[3]]+'\n\n'+
+    'A bit about my business: ';
+  function go(){
+    var cf=document.getElementById('cForm'), ta=document.getElementById('c-msg'); if(!cf||!ta) return;
+    if(!ta.value.trim()) ta.value=msg;
     ta.dispatchEvent(new Event('input',{bubbles:true}));
+    try{history.replaceState(null,'',location.pathname+'#contact')}catch(_){}
     var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    cf.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
-    setTimeout(function(){ta.focus({preventScroll:true});var l=ta.value.length;try{ta.setSelectionRange(l,l)}catch(_){}},rm?0:450);
-  });
-  render(false,false);
+    cf.scrollIntoView({behavior:'auto',block:'start'});
+    setTimeout(function(){cf.scrollIntoView({behavior:'auto',block:'start'});ta.focus({preventScroll:true});var l=ta.value.length;try{ta.setSelectionRange(l,l)}catch(_){}},rm?0:250);
+  }
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
 })();
 </script>
 </body></html>
