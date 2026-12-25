@@ -1,6 +1,10 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!-- EDIT: page title and description (shown in browser tab and Google) -->
 <title>amarfaiq – Logo and Brand Designer</title>
 <meta name="description" content="Logos and visual identities by Amar Faiq, a logo and brand designer in Brunei Darussalam.">
 <meta property="og:title" content="amarfaiq – Logo and Brand Designer">
@@ -30,7 +34,7 @@ a{color:inherit}
 
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)}
 .name{font-weight:800;font-size:25px;text-decoration:none}
-.btn{background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn{background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
 .btn:hover{background:var(--cobalt)}
 
 .hero{display:grid;grid-template-columns:1fr;gap:12px;padding:8px clamp(16px,4vw,48px) 8px}
@@ -52,7 +56,7 @@ h1{position:relative;top:-5px;font-size:clamp(28px,5vw,64px);line-height:1;font-
 .tile{position:relative;transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
 @media (hover:hover){.tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.04);box-shadow:0 16px 28px -8px rgba(23,27,52,.38);z-index:2}}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}}
-.tile{flex:none;height:100%;aspect-ratio:4/5;max-width:78vw;background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
+.tile{flex:none;height:100%;aspect-ratio:4/5;max-width:78vw;background:#fff;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start}
 .stage{flex:1;min-height:0;display:grid;place-items:center}
 .stage svg{height:52%;width:auto;max-width:70%}
 .tile figcaption{padding:10px 16px;display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
@@ -81,7 +85,7 @@ dialog.wide .case-body{grid-template-columns:1.55fr 1fr}
 .start-body .sub{opacity:.75;margin:4px 0 14px;font-size:15px}
 .start-body label,.start-body legend{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 .start-body .req{color:var(--coral)}
-.start-body input[type=text],.start-body input[type=email],.start-body textarea{width:100%;padding:9px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.start-body input[type=text],.start-body input[type=email],.start-body textarea{width:100%;padding:9px 12px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
 .start-body textarea{min-height:68px;resize:vertical}
 .start-body input:focus-visible,.start-body textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 .start-body .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -89,12 +93,12 @@ dialog.wide .case-body{grid-template-columns:1.55fr 1fr}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{position:relative;margin:0 !important}
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:inline-block;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:15px;transition:background .12s,color .12s}
+.chip span{display:inline-block;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;font-weight:600;font-size:15px;transition:background .12s,color .12s}
 .chip:hover span{background:rgba(23,27,52,.08)}
 .chip input:checked + span{background:var(--ink);color:var(--paper)}
 .chip input:focus-visible + span{outline:3px solid var(--cobalt);outline-offset:2px}
 /* Send button: lime keycap look, CSS only and light */
-.send{display:inline-block;border:0;cursor:pointer;color:#30361a;padding:11px 30px 12px;border-radius:14px;font:inherit;font-weight:700;font-size:17px;text-shadow:0 1px 0 rgba(255,255,255,.55);
+.send{display:inline-block;border:0;cursor:pointer;color:#30361a;padding:11px 30px 12px;border-radius:10px;font:inherit;font-weight:700;font-size:17px;text-shadow:0 1px 0 rgba(255,255,255,.55);
   background:linear-gradient(180deg,#f3ffa6 0%,#c9f23a 55%,#a3dc0c 100%);
   box-shadow:inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 5px rgba(90,140,0,.3),0 4px 0 #5b9600,0 9px 14px -5px rgba(150,230,0,.6);
   transition:transform .1s,box-shadow .1s,filter .15s}
@@ -112,7 +116,7 @@ dialog.wide .case-body{grid-template-columns:1.55fr 1fr}
 .g-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer;z-index:2;padding:0}
 .g-btn:hover{background:var(--ink);color:#fff}
 .g-btn.prev{left:12px}.g-btn.next{right:12px}
-.g-count{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.g-count{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:var(--ink);border-radius:10px;padding:3px 12px;font-size:14px;font-weight:600}
 .case-art .pane.light{background:#fff}
 .case-art .pane.dark{background:#000}
 .case-art .pane img{width:72%;max-width:340px;max-height:440px;height:auto;object-fit:contain}
@@ -123,7 +127,7 @@ dialog.wide .case-body{grid-template-columns:1.55fr 1fr}
 .about p{max-width:1120px;font-size:15px;line-height:1.5;letter-spacing:.01em}
 .about .lead-p{font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
 .tile{cursor:pointer}
-dialog{margin:auto;border:none;border-radius:8px;padding:0;width:min(880px,94vw);max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);font-family:var(--font)}
+dialog{margin:auto;border:none;border-radius:6px;padding:0;width:min(880px,94vw);max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);font-family:var(--font)}
 dialog::backdrop{background:rgba(23,27,52,.65)}
 .case-body{display:grid;grid-template-columns:1fr 1.2fr}
 .case-art{display:grid;place-items:center;min-height:300px}
@@ -141,15 +145,15 @@ dialog::backdrop{background:rgba(23,27,52,.65)}
 .arrows{display:flex;align-items:center}
 .start-text{position:relative;top:-10px;margin-right:16px;font-weight:600;font-size:18px}
 /* Start button: glossy lime keycap */
-.key{position:relative;display:block;width:80px;height:70px;border-radius:13px;text-decoration:none;color:#30361a;top:-10px;
+.key{position:relative;display:block;width:80px;height:70px;border-radius:10px;text-decoration:none;color:#30361a;top:-10px;
   background:linear-gradient(165deg,#e6ff6a 0%,#a6ec10 45%,#6cb300 100%);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -12px 14px rgba(80,140,0,.55),inset 6px 0 10px rgba(255,255,255,.25),
     0 14px 22px -4px rgba(150,230,0,.55),0 4px 0 #5b9600;
   transition:transform .12s,box-shadow .12s,filter .2s}
-.key::before{content:"";position:absolute;left:8px;right:8px;top:7px;bottom:15px;border-radius:10px;
+.key::before{content:"";position:absolute;left:8px;right:8px;top:7px;bottom:15px;border-radius:8px;
   background:linear-gradient(180deg,#f6ffb8 0%,#dcff4d 100%);
   box-shadow:inset 0 2px 3px rgba(255,255,255,.95),0 2px 5px rgba(70,120,0,.4)}
-.key::after{content:"";position:absolute;left:4px;top:9px;width:5px;height:40px;border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.key::after{content:"";position:absolute;left:4px;top:9px;width:5px;height:40px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
 .key .keylabel{position:absolute;left:17px;top:13px;font-weight:600;font-size:15px;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .key:hover{filter:brightness(1.06) saturate(1.1);transform:translateY(-2px)}
 .key:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -8px 12px rgba(80,140,0,.55),0 8px 14px -4px rgba(150,230,0,.5),0 1px 0 #5b9600}
@@ -197,8 +201,8 @@ dialog::backdrop{background:rgba(23,27,52,.65)}
 .tile figcaption{flex-direction:column;gap:0;padding:9px 14px;line-height:1.3}
 .tile figcaption span{font-size:13px}
 .top{gap:12px}
-.strip-ctl{align-self:center;position:relative;z-index:3;margin-top:10px;flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid rgba(37,42,66,.12)}
-.strip-ctl button{display:grid;place-items:center;width:36px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s}
+.strip-ctl{align-self:center;position:relative;z-index:3;margin-top:10px;flex:none;display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--card);border:1px solid rgba(37,42,66,.12)}
+.strip-ctl button{display:grid;place-items:center;width:36px;height:28px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s}
 .strip-ctl button:hover{background:rgba(37,42,66,.08)}
 .strip-ctl button:active{background:rgba(37,42,66,.14)}
 .strip-ctl button:focus-visible{outline-offset:0;outline-width:2px}
@@ -328,7 +332,7 @@ dialog::backdrop{background:rgba(23,27,52,.65)}
 .about .lead-p,.about p.lead-p{line-height:1.3}
 .bar{flex-wrap:nowrap}
 .bar nav{top:0}
-.cta{display:inline-block;padding:13px 28px;border-radius:13px;text-decoration:none;font-weight:700;font-size:17px;color:#30361a;
+.cta{display:inline-block;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:700;font-size:17px;color:#30361a;
   background:linear-gradient(180deg,#e9ff7a 0%,#b9ee22 60%,#98d40c 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.8),0 4px 0 #5b9600;transition:transform .12s,box-shadow .12s,filter .2s}
 .cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .cta:active{transform:translateY(3px);box-shadow:inset 0 2px 2px rgba(255,255,255,.8),0 1px 0 #5b9600}
@@ -362,7 +366,7 @@ html body .bar{display:block;text-align:center}
 html body .bar .contact-dd summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:6px 0;-webkit-tap-highlight-color:transparent}
 html body .bar .contact-dd summary::-webkit-details-marker{display:none}
 html body .bar .contact-dd summary h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-html body .bar .contact-dd summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+html body .bar .contact-dd summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 .contact-dd[open] .about-chev{transform:rotate(180deg)}
 html body .bar .contact-body{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
 html body .bar .contact-body nav,html body .bar .contact-body nav.social{margin:0;justify-content:center;text-align:center}
@@ -402,7 +406,7 @@ html body .about{text-align:center}
 html body .about .about-dd summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:6px 0;-webkit-tap-highlight-color:transparent}
 html body .about .about-dd summary::-webkit-details-marker{display:none}
 html body .about .about-dd summary h2{margin:0;font-size:20px;grid-column:auto}
-html body .about .about-dd summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+html body .about .about-dd summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 .about-chev{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .about-dd[open] .about-chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.about-chev{transition:none}}
@@ -421,7 +425,7 @@ html body .about .about-dd summary:focus-visible{outline:2px solid var(--ink);ou
 html body *{font-weight:400 !important}
 html body h1{font-weight:700 !important}
 /* "Work with me" button: flat lime pill with a small diagonal arrow */
-html body .top .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;background:#CF0425;color:#fff;font-size:14px;letter-spacing:-.01em;line-height:1;text-decoration:none;border:0;border-radius:999px;box-shadow:none;filter:none;transition:background-color .18s ease,transform .18s ease}
+html body .top .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;background:#CF0425;color:#fff;font-size:14px;letter-spacing:-.01em;line-height:1;text-decoration:none;border:0;border-radius:10px;box-shadow:none;filter:none;transition:background-color .18s ease,transform .18s ease}
 html body .top .cta,html body .top .cta *{font-weight:600 !important}
 html body .top .cta:hover{background:#A9031E;color:#fff;filter:none;transform:translateY(-1px);box-shadow:none}
 html body .top .cta:active{background:#8C0218;box-shadow:none;filter:none;transform:translateY(0)}
@@ -480,7 +484,7 @@ html body .filter-tab.is-active{font-weight:600 !important}
 /* National Day card: logo 5px larger. EDIT the 5px / 2.5px pair to change it. */
 .tile .stage img[data-logo="bn41"]{inset:calc(var(--card-pad) - 2.5px);width:calc(100% - 2 * var(--card-pad) + 5px);height:calc(100% - 2 * var(--card-pad) + 5px)}
 /* ===== "Work with me" inquiry modal: soft, editorial look (modal only) ===== */
-#startDialog{background:#fff;border:1px solid rgba(20,22,26,.08);border-radius:24px;box-shadow:0 30px 70px -24px rgba(20,22,26,.35),0 4px 14px rgba(20,22,26,.06)}
+#startDialog{background:#fff;border:1px solid rgba(20,22,26,.08);border-radius:18px;box-shadow:0 30px 70px -24px rgba(20,22,26,.35),0 4px 14px rgba(20,22,26,.06)}
 #startDialog::backdrop{background:rgba(20,22,26,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #startDialog .start-body{padding:32px 32px 0}
 #startDialog .x{top:16px;right:16px;width:32px;height:32px;border:0;border-radius:50%;background:#F3F4F6;color:#14161A;font-size:20px;display:grid;place-items:center;padding:0;transition:background-color .15s ease}
@@ -490,14 +494,14 @@ html body .filter-tab.is-active{font-weight:600 !important}
 #startDialog .actions .form-msg{flex-basis:100%;margin-top:0}
 html body #startDialog .start-body label,html body #startDialog .start-body legend{font-weight:500 !important}
 #startDialog .start-body .req{color:#14161A;font-size:inherit}
-#startDialog .start-body input[type=text],#startDialog .start-body input[type=email],#startDialog .start-body textarea{border:1px solid #DFE3E8;border-radius:10px;background:#F8F9FA;background-color:#F8F9FA;color:#14161A;transition:border-color .15s ease,box-shadow .15s ease}
+#startDialog .start-body input[type=text],#startDialog .start-body input[type=email],#startDialog .start-body textarea{border:1px solid #DFE3E8;border-radius:8px;background:#F8F9FA;background-color:#F8F9FA;color:#14161A;transition:border-color .15s ease,box-shadow .15s ease}
 #startDialog .start-body input:focus-visible,#startDialog .start-body textarea:focus-visible{outline:none;border-color:#14161A;box-shadow:0 0 0 1px #14161A}
 #startDialog .start-body input[aria-invalid=true],#startDialog .start-body textarea[aria-invalid=true]{border-color:#9E2712}
 #startDialog .chip span{border:1px solid #E2E5E9;background:#F4F6F8;color:#14161A;font-size:14px;transition:background-color .15s,color .15s,border-color .15s}
 #startDialog .chip:hover span{background:#ECEFF2}
 #startDialog .chip input:checked + span{background:#14161A;border-color:#14161A;color:#fff}
 #startDialog .chip input:focus-visible + span{outline:2px solid #14161A;outline-offset:2px}
-#startDialog .send{padding:11px 26px;background:#CF0425;color:#fff;border:1px solid transparent;border-radius:999px;box-shadow:none;text-shadow:none;filter:none;font-size:16px;line-height:1.2;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+#startDialog .send{padding:11px 26px;background:#CF0425;color:#fff;border:1px solid transparent;border-radius:10px;box-shadow:none;text-shadow:none;filter:none;font-size:16px;line-height:1.2;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
 html body #startDialog .send{font-weight:600 !important}
 #startDialog .send:hover{background:#A9031E;border-color:transparent;filter:none;transform:translateY(-1px)}
 #startDialog .send:active{background:#8C0218;box-shadow:none;transform:translateY(0)}
@@ -518,7 +522,7 @@ html body .name::after{content:"";display:inline-block;width:.22em;height:.22em;
 .filter-tab.is-active::after{background-color:var(--red)}
 @media (prefers-reduced-motion:reduce){.tile figcaption,.bar nav a{transition:none}}
 /* ===== Project details pop-up: same content, clearer hierarchy and softer frame ===== */
-#caseDialog{background:#fff;border:1px solid rgba(20,22,26,.08);border-radius:24px;box-shadow:0 30px 70px -24px rgba(20,22,26,.35),0 4px 14px rgba(20,22,26,.06)}
+#caseDialog{background:#fff;border:1px solid rgba(20,22,26,.08);border-radius:18px;box-shadow:0 30px 70px -24px rgba(20,22,26,.35),0 4px 14px rgba(20,22,26,.06)}
 #caseDialog::backdrop{background:rgba(20,22,26,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #caseDialog .x{top:16px;right:16px;width:32px;height:32px;border:0;border-radius:50%;background:#F3F4F6;color:#14161A;font-size:20px;display:grid;place-items:center;padding:0;transition:background-color .15s ease}
 #caseDialog .x:hover{background:#E5E7EB;color:#14161A}
@@ -537,7 +541,7 @@ html body #caseDialog .case-text h4{font-weight:600 !important;font-size:15px;ma
 @media (max-width:720px){.top .cta{padding:8px 16px;font-size:14px;top:20px}}
 /* ===== Project cards: Apple-style carousel look (cards only; layout, scrolling and JS untouched) =====
    EDIT: --card-radius for corner roundness, --card-shadow for depth, --card-pad for artwork whitespace. */
-.track{--card-radius:26px;--card-pad:12%;
+.track{--card-radius:20px;--card-pad:12%;
   --card-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
 .track .tile{background:#fff;border-radius:var(--card-radius);box-shadow:var(--card-shadow);overflow:hidden;isolation:isolate}
 @media (hover:hover){.tile:hover,.tile:focus-visible{box-shadow:0 0 0 1px rgba(37,42,66,.05),0 2px 6px rgba(37,42,66,.08),0 18px 30px -14px rgba(37,42,66,.26)}}
@@ -553,7 +557,7 @@ html body #caseDialog .case-text h4{font-weight:600 !important;font-size:15px;ma
 .tile figcaption{flex:none;flex-direction:column;align-items:flex-start;gap:2px;padding:4px 22px 20px;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-align:left}
 .tile figcaption span{font-size:14px;font-weight:400;letter-spacing:0;opacity:.6}
 @media (max-width:720px){
-  .track{--card-radius:24px;--card-pad:11%}
+  .track{--card-radius:18px;--card-pad:11%}
   .tile figcaption{padding:2px 14px 14px;font-size:14px}
   .tile figcaption span{font-size:12px}
 }
@@ -567,13 +571,13 @@ html body #caseDialog .case-text h4{font-weight:600 !important;font-size:15px;ma
 }
 /* ===== About page (opened from the top-right About me button) ===== */
 html body .top .cta .cta-arrow{display:none}
-html body .cta-center{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;background:#CF0425;color:#fff;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1;text-decoration:none;border:0;border-radius:999px;box-shadow:none;transition:background-color .18s ease,transform .18s ease}
+html body .cta-center{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;background:#CF0425;color:#fff;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1;text-decoration:none;border:0;border-radius:10px;box-shadow:none;transition:background-color .18s ease,transform .18s ease}
 html body .cta-center:hover{background:#A9031E;transform:translateY(-1px)}
 html body .cta-center:active{background:#8C0218;transform:translateY(0)}
 html body .cta-center:focus-visible{outline:2px solid #CF0425;outline-offset:3px}
 .work-cta{display:flex;justify-content:center;padding:40px clamp(16px,4vw,48px) 64px}
 /* About me: simple pill in the same white as the logo cards */
-html body .top #aboutKey{background:#fff;color:#252A42;padding:9px 20px;font-size:15px;font-weight:600;border-radius:999px;border:0;text-decoration:none;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16);transition:color .18s ease,box-shadow .18s ease,transform .18s ease}
+html body .top #aboutKey{background:#fff;color:#252A42;padding:9px 20px;font-size:15px;font-weight:600;border-radius:10px;border:0;text-decoration:none;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16);transition:color .18s ease,box-shadow .18s ease,transform .18s ease}
 html body .top #aboutKey:hover{background:#fff;color:#252A42;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(37,42,66,.05),0 2px 6px rgba(37,42,66,.08),0 18px 30px -14px rgba(37,42,66,.26)}
 html body .top #aboutKey:active{background:#fff;color:#252A42;transform:translateY(0)}
 html body .top #aboutKey:focus-visible{outline:2px solid #252A42;outline-offset:3px}
@@ -677,7 +681,7 @@ html body .hero .cta-center,html body .work-more .cta-center{font-weight:600 !im
 .seework svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .seework:hover svg{transform:translateY(2px)}
 .seework:hover{text-decoration-thickness:2px}
-.seework:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.seework:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 html body .hero .proofrow{justify-content:flex-start;margin:0;padding-top:16px;border-top:1px solid rgba(37,42,66,.12)}
 html body .hero .proofrow p.proof{max-width:68ch;text-align:left;margin:0;font-size:14px}
 
@@ -702,7 +706,7 @@ html body .work-more .cta-center{cursor:pointer}
 .topnav a{position:relative;padding:8px 0;font-size:15px;color:#5B616B;text-decoration:none;transition:color .18s ease}
 .topnav a:hover,.topnav a[aria-current="true"]{color:var(--ink)}
 .topnav a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--red)}
-.topnav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.topnav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 @media (max-width:720px){.topnav{top:0;gap:18px}.topnav a{font-size:14px}}
 html body .aboutpage{padding-top:clamp(56px,9vw,112px);padding-bottom:clamp(56px,8vw,96px);scroll-margin-top:84px;border-top:1px solid rgba(37,42,66,.12);margin:0 clamp(16px,4vw,48px);padding-left:0;padding-right:0;width:auto}
 html body .aboutpage .ap-title{font-weight:700 !important;margin-top:0}
@@ -721,16 +725,16 @@ html body .aboutpage .ap-title{font-weight:700 !important;margin-top:0}
 .contact-links i{font-style:normal;display:inline-block;transition:transform .18s ease}
 .contact-links a:hover,.contact-links a:hover .h{color:var(--red)}
 .contact-links a:hover i{transform:translate(2px,-2px)}
-.contact-links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.contact-links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
 .contact-email{margin:0;font-size:16px;line-height:1.5}
 .contact-email .copy-mail{display:inline;text-align:left}
-.cform{background:#fff;border-radius:26px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
+.cform{background:#fff;border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
 .cform .crow{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
 @media (min-width:600px){.cform .crow{grid-template-columns:1fr 1fr}}
 .cfield{margin:0 0 18px;min-width:0}
 .cfield label{display:block;margin:0 0 6px;font-size:14px;color:#3a405a}
 .cfield .req{color:#9E2712;font-size:13px}
-.cfield input[type=text],.cfield input[type=email],.cfield textarea,.cfield select{display:block;width:100%;padding:12px 14px;border:1px solid #DFE3E8;border-radius:12px;background:#F8F9FA;color:#14161A;font:inherit;font-size:16px;line-height:1.4;transition:border-color .15s ease,box-shadow .15s ease}
+.cfield input[type=text],.cfield input[type=email],.cfield textarea,.cfield select{display:block;width:100%;padding:12px 14px;border:1px solid #DFE3E8;border-radius:9px;background:#F8F9FA;color:#14161A;font:inherit;font-size:16px;line-height:1.4;transition:border-color .15s ease,box-shadow .15s ease}
 .cfield textarea{min-height:140px;resize:vertical}
 .cfield select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%2314161A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .cfield input:focus-visible,.cfield textarea:focus-visible,.cfield select:focus-visible{outline:none;border-color:#14161A;box-shadow:0 0 0 1px #14161A}
@@ -742,7 +746,7 @@ html body .cactions .cta-center{font-weight:600 !important}
 .cform .reply-note{font-size:14px;color:#5B616B}
 .cform .form-msg{margin-top:12px}
 .cform .form-msg:empty{margin:0;min-height:0}
-.cthanks{background:#fff;border-radius:26px;padding:clamp(24px,4vw,44px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
+.cthanks{background:#fff;border-radius:20px;padding:clamp(24px,4vw,44px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
 .cthanks h3{margin:0 0 8px;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;font-weight:700 !important}
 .cthanks p{margin:0;font-size:17px;line-height:1.5}
 .cthanks:focus{outline:none}
@@ -752,7 +756,7 @@ html body .cactions .cta-center{font-weight:600 !important}
 .contact-links .rowlink .addr{text-decoration:none}
 .contact-links .rowlink .hint{opacity:1;color:#5B616B;font-size:14px}
 .contact-links .rowlink:hover,.contact-links .rowlink:hover .h,.contact-links .rowlink:hover .hint{color:var(--red)}
-.contact-links .rowlink:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.contact-links .rowlink:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
 .chint{margin:-2px 0 8px;font-size:14px;color:#5B616B}
 .cfield textarea{min-height:120px;line-height:1.5}
 .red-dot{color:var(--red)}
@@ -782,7 +786,7 @@ html body .cactions .cta-center{font-weight:600 !important}
   .topnav{gap:12px}.topnav a{font-size:13px}
   html body .top .name{font-size:21px}
 }
-.soon{flex:1 0 100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#fff;border-radius:var(--card-radius,26px);box-shadow:var(--card-shadow)}
+.soon{flex:1 0 100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#fff;border-radius:var(--card-radius,20px);box-shadow:var(--card-shadow)}
 .soon-tag{margin:0;font-size:14px;color:#5B616B}
 .soon h3{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.03em;font-weight:700 !important}
 .soon p:last-child{margin:0;font-size:17px;color:#5B616B}
@@ -821,14 +825,15 @@ html body .worksec .track .soon{position:absolute;left:50%;top:2%;width:min(calc
 /* Poster card (Saving the Unemployed): bigger poster in the preview. EDIT the inset and size to taste. */
 html body .tile .stage.bleed img{inset:3% 6%;width:88%;height:94%}
 /* Card corners: less rounded. EDIT the 12px to taste (was 26px). */
-html body .worksec .track{--card-radius:12px}
+html body .worksec .track{--card-radius:9px}
 /* "Did you know?" fact under the intro */
 .dyk{margin-right:.5em;color:var(--red)}
 html body .dyk{font-weight:600 !important}
 html body .hero .proofrow p.proof{font-size:15px;max-width:none;text-wrap:pretty}
+
 /* ===== Not sure where to start? (entry point to the brief sheet page) ===== */
 .guidesec{margin:0 clamp(16px,4vw,48px);padding:clamp(40px,6vw,72px) 0 clamp(36px,5vw,56px);scroll-margin-top:84px}
-.guide-card{max-width:720px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px);text-align:center;background:#fff;border-radius:26px;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
+.guide-card{max-width:720px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px);text-align:center;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
 .guidesec h2{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 html body .guidesec h2{font-weight:700 !important}
 .guide-lede{margin:0 auto 24px;max-width:32em;font-size:17px;line-height:1.5;color:#3a405a;text-wrap:pretty}
@@ -837,6 +842,10 @@ html body .guidesec h2{font-weight:700 !important}
 .guide-card .cta-center:hover .cta-arrow{transform:translateX(2px)}
 @media (max-width:560px){.guide-card .cta-center{width:100%}}
 #cForm{scroll-margin-top:100px}
+/* header text +2px */
+html body .top .name{font-size:27px}
+html body .topnav a{font-size:17px}
+@media (max-width:720px){html body .top .name{font-size:23px}html body .topnav a{font-size:15px}html body .topnav{gap:12px}}
 /* contact: black section */
 html body .contactsec{margin:0;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);background:#0A0B0F;color:#F4F5F7;border-top:0}
 html body .contactsec .c-eyebrow{color:#9097A6}
@@ -865,8 +874,66 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 .guide-actions{justify-content:center}
 @media (max-width:720px){.guide-actions .cta-center{width:100%}.guide-actions{flex-direction:column;align-items:stretch;text-align:center}}
 @media (prefers-reduced-motion:reduce){.gq.in,.guide-result{animation:none}.opt span,.opt span::before{transition:none}}
+/* radius pass 2026-12-25 */
+/* ===== First screen on wide screens: intro on the left, Selected work on the right ===== */
+@media (min-width:1000px){
+  .firstscreen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(24px,3vw,48px);
+    min-height:calc(100svh - 84px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-right:clamp(16px,3vw,40px)}
+  html body .firstscreen .hero{min-height:0;padding-right:0}
+  html body .firstscreen .hero h1{font-size:clamp(46px,min(5.8vw,12vh),96px) !important;max-width:100%}
+  html body .firstscreen .seework{display:none}
+  html body .firstscreen .hero .proofrow p.proof{font-size:14px}
+  .firstscreen .worksec{display:flex;flex-direction:column;min-width:0;margin:8px 0 clamp(20px,3vw,32px);padding:0;border-radius:14px;overflow:hidden}
+  .firstscreen .workintro{padding:clamp(18px,2.4vw,32px) clamp(18px,2.4vw,32px) 0;gap:10px 24px;scroll-margin-top:96px}
+  .firstscreen .workintro h2{font-size:clamp(24px,2.4vw,36px)}
+  html body .firstscreen .worksec .work{flex:1 1 0;height:auto;min-height:380px;position:relative}
+  html body .firstscreen .worksec .track{position:absolute;inset:4% 0 0;height:auto}
+}
+/* ===== First screen in black, seamless with Selected work. The header turns cream once you scroll past it. ===== */
+.firstscreen{background:#0A0B0F;color:#F4F5F7}
+html body .firstscreen .hero h1{color:#fff}
+html body .firstscreen .hero .lede{color:#D5D8E0}
+html body .firstscreen .seework{color:#F4F5F7}
+html body .firstscreen .hero .proofrow{border-top-color:rgba(255,255,255,.14)}
+html body .firstscreen .hero .proofrow p.proof{color:#C9CDD6;opacity:1}
+html body .firstscreen .dyk{color:#FF5A70}
+html body .firstscreen .seework:focus-visible,html body .firstscreen .cta-center:focus-visible{outline-color:#fff}
+html body .aboutpage{border-top:0;scroll-margin-top:80px}
+html body .workintro{justify-content:center}
+.contact-intro h2{margin-bottom:32px}
+.cservices{margin:0 0 18px;padding:0;border:0;min-width:0}
+.cservices legend{margin:0 0 8px;padding:0;font-size:14px;color:#3a405a}
+.cservices .chips{gap:8px}
+.cservices .chip span{padding:8px 14px;border:1px solid #E2E5E9;background:#F4F6F8;color:#14161A;font-size:14px}
+.cservices .chip:hover span{background:#ECEFF2}
+.cservices .chip input:checked + span{background:#14161A;border-color:#14161A;color:#fff}
+.cservices .chip input:focus-visible + span{outline:2px solid #14161A;outline-offset:2px}
+html body #msgOpen{font-family:inherit;font-weight:600 !important;cursor:pointer}
+/* ===== Comment updates: aligned process dots, no card around "Not sure where to start?", message form in a pop-up ===== */
+.node{top:calc(clamp(26px,3.2vw,38px) * .54 - 7px)}
+.tl::before,.tl::after{top:calc(clamp(26px,3.2vw,38px) * .54 - 4px)}
+html body .guide-card{background:none;box-shadow:none;padding-top:0;padding-bottom:0}
+.contact-intro .contact-lede{margin-bottom:28px}
+.contact-side .contact-links{margin-bottom:0}
+@media (min-width:900px){.contact-side{align-self:end;justify-self:end;width:100%;max-width:30em}}
+#msgDialog{width:min(640px,94vw);background:#fff;color:#252A42;border-radius:18px}
+#msgDialog::backdrop{background:rgba(10,11,15,.7)}
+#msgDialog h3{margin:0;padding:clamp(20px,3vw,32px) 64px 0 clamp(20px,3vw,36px);font-size:28px;line-height:1.1;letter-spacing:-.02em}
+html body #msgDialog h3{font-weight:700 !important}
+#msgDialog .cform,#msgDialog .cthanks{box-shadow:none;border-radius:0;padding-top:20px}
+#msgDialog .x{top:16px;right:16px;width:32px;height:32px;border:0;border-radius:50%;background:#F3F4F6;color:#14161A;font-size:20px;display:grid;place-items:center;padding:0}
+html body .top,body::before{transition:background-color .25s ease}
+html body:not(.past-first) .top,body:not(.past-first)::before{background:#0A0B0F}
+html body:not(.past-first) .top .name,html body:not(.past-first) .topnav a:hover,html body:not(.past-first) .topnav a[aria-current="true"]{color:#fff}
+html body:not(.past-first) .topnav a{color:#B4B9C6}
+html body:not(.past-first) .topnav a:hover,html body:not(.past-first) .topnav a[aria-current="true"]{color:#fff}
+html body:not(.past-first) .topnav a:focus-visible,html body:not(.past-first) .top .name:focus-visible{outline-color:#fff}
+@media (min-width:1000px){
+  html body .firstscreen .worksec{margin:0;border-radius:0}
+}
 </style>
-</head><body>
+</head>
+<body>
 <header class="top">
   <a class="name" href="#" id="homeLink">amarfaiq</a>
   <nav class="topnav" aria-label="Main">
@@ -877,10 +944,10 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
   </nav>
 </header>
 
+<div class="firstscreen">
 <!-- EDIT: headline and intro text -->
 <section class="hero">
   <div class="hero-main">
-    <p class="eyebrow">Logo and brand designer in Brunei Darussalam</p>
     <h1>Logo &amp; visual identities, made with purpose<span class="red-dot">.</span></h1>
     <p class="lede">I'm Amar Faiq, I create logos and visual identities that are memorable and recognisable for brands and businesses.</p>
     <div class="hero-actions">
@@ -895,7 +962,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 
 <div class="worksec" id="workSection">
 <div class="workintro" id="projects">
-  <h2>Selected work</h2>
+  <h2 class="sr-only">Selected work</h2>
   <div class="portfolio-filters" role="group" aria-label="Filter projects">
     <button type="button" class="filter-tab is-active" data-cat="all" aria-pressed="true">All</button>
     <button type="button" class="filter-tab" data-cat="logos" aria-pressed="false">Logos</button>
@@ -917,15 +984,17 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 
 
 
+</div><!-- /firstscreen -->
+
 <!-- EDIT: your About me page text. It opens from the About me button (address #about). -->
 <section class="aboutpage" id="about" aria-labelledby="aboutTitle">
   <h2 class="ap-title" id="aboutTitle">About me</h2>
   <div class="ap-grid">
     <div class="ap-intro"><p class="lead-p">I'm Amar Faiq, a logo and brand designer in Brunei Darussalam.</p></div>
     <div class="ap-body">
-      <p>Logos are what I love designing most. A whole business, its people and its story have to fit into one small mark, and it still has to work on a shop sign and a phone screen. That challenge is why I keep coming back to them.</p>
-      <p>So I start by listening. I want to know what you do, who it's for and how you want people to feel when they see it. The design comes after that.</p>
-      <p>A brand is more than a mark, so I also make visual identities and posters when a project needs them.</p>
+      <p>Logos are what I love designing most. There's something interesting about taking everything that makes a business unique and turning it into one recognisable mark. It's a small piece of design, but there's a lot of thought behind it. That's what keeps me coming back to them.</p>
+      <p>So I start by listening. I want to know what you do, what's your story, who you're trying to reach and how you want people to feel when they see your brand. The design comes after that.</p>
+      <p>But a logo is just one part of a brand. I bring everything together through brand identity, from the logo and typography to colours and the overall look and feel, so your business has a visual identity that feels consistent and recognisable.</p>
     </div>
   </div>
 </section>
@@ -933,17 +1002,16 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 <section class="processsec" id="process" aria-labelledby="processTitle">
   <div class="process-grid">
     <div class="process-intro">
-      <p class="c-eyebrow">How I work</p>
       <h2 id="processTitle">Logo process</h2>
       <p class="process-lede">Six steps from the first conversation to a finished brand. I value clarity and your time, so there is zero guesswork.</p>
     </div>
     <ol class="tl" id="timeline" aria-label="Logo process, six steps">
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">01</span>Discovery</p><h3>Discover</h3><p class="desc">We talk. Your business, your customers, your goals.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">02</span>Moodboard</p><h3>Set the mood</h3><p class="desc">A moodboard locks the look and feel before I draw.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">03</span>Sketching</p><h3>Sketch it out</h3><p class="desc">Pen and paper. Lots of ideas, fast. The strongest wins.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">04</span>Digital refinement</p><h3>Sharpen</h3><p class="desc">The best sketch goes digital and gets refined until it is right.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">05</span>Mockups</p><h3>In the wild</h3><p class="desc">See your logo on signage, packaging and social media.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><p class="step-tag"><span class="n">06</span>Brand guidelines</p><h3>The rulebook</h3><p class="desc">Colours, fonts and logo rules, so your brand stays consistent.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>Discover</h3><p class="desc">We talk. Your business, your customers, your goals.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>Set the mood</h3><p class="desc">A moodboard locks the look and feel before I draw.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>Sketch it out</h3><p class="desc">Pen and paper. Lots of ideas, fast. The strongest wins.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>Sharpen</h3><p class="desc">The best sketch goes digital and gets refined until it is right.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>In the wild</h3><p class="desc">See your logo on signage, packaging and social media.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3>The rulebook</h3><p class="desc">Colours, fonts and logo rules, so your brand stays consistent.</p></div></li>
     </ol>
   </div>
 </section>
@@ -951,18 +1019,18 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 <section class="guidesec" id="guide" aria-labelledby="guideTitle">
   <div class="guide-card">
     <h2 id="guideTitle">Not sure where to start?</h2>
-    <p class="guide-lede">You don't need to have everything figured out. Answer a few questions about your business, and I'll help you find a good starting point.</p>
+    <p class="guide-lede">Answer a few questions about your business and what you're looking for.</p>
     <a class="cta-center" href="briefsheet/" id="guideGo"><span>Let's get started</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
-    <p class="guide-meta">Three quick questions. About a minute.</p>
   </div>
 </section>
 
 <section class="contactsec" id="contact" aria-labelledby="contactTitle">
   <div class="contact-grid">
     <div class="contact-intro">
-      <p class="c-eyebrow">Work together</p>
       <h2 id="contactTitle">Need a logo or brand identity?</h2>
-      <p class="contact-lede">Interested in working together? Drop me a message and let's figure out what your business needs.</p>
+      <button type="button" class="cta-center" id="msgOpen" aria-haspopup="dialog"><span>Work with me</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
+    </div>
+    <div class="contact-side">
       <ul class="contact-links">
         <li><a href="https://www.threads.com/@_amarfaiq"><span>Threads</span><span class="h">@_amarfaiq <i aria-hidden="true"><svg class="arr" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></i></span></a></li>
         <li><a href="https://www.youtube.com/@amarfaiqofficial"><span>YouTube</span><span class="h">@amarfaiqofficial <i aria-hidden="true"><svg class="arr" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></i></span></a></li>
@@ -971,6 +1039,14 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
       <span class="sr-only" id="copyLive" role="status" aria-live="polite"></span>
     </div>
 
+  </div>
+</section>
+
+<footer class="site-foot">&copy; 2026 Amar Faiq. All rights reserved.</footer>
+
+<dialog id="msgDialog" aria-labelledby="msgTitle">
+  <button type="button" class="x" aria-label="Close form">&times;</button>
+  <h3 id="msgTitle">Send a message</h3>
     <div class="cform-wrap">
       <form class="cform" id="cForm" novalidate>
         <div class="crow">
@@ -979,11 +1055,20 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
         </div>
         <div class="cfield"><label for="c-project">Business or project name</label><input type="text" id="c-project" name="project" placeholder="Name, @handle or link"></div>
         <div class="cfield"><label for="c-msg">Tell me about your project <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="message" rows="4" required placeholder="Tell me about your business and what you need, plus the vibe, budget and timeline you have in mind."></textarea><p class="ferr" id="ce-msg" hidden></p></div>
-        <div class="cfield"><label for="c-found">How did you find me? (optional)</label>
-          <select id="c-found" name="found">
-            <option value="">Choose one</option>
-            <option>Threads</option><option>YouTube</option><option>Google search</option><option>AI assistant</option><option>Referral</option><option>Other</option>
-          </select></div>
+        <fieldset class="cservices">
+          <legend>What do you need? (optional)</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="services" value="Logo design"><span>Logo design</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Brand design"><span>Brand design</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Redesign"><span>Redesign</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Mascot design"><span>Mascot design</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Sticker design"><span>Sticker design</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Poster"><span>Poster</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Social media graphics"><span>Social media graphics</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Packaging"><span>Packaging</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="cactions"><button type="submit" class="cta-center" id="cSend"><span>Send message</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button></div>
         <p class="form-msg" id="cMsg" role="status" aria-live="polite"></p>
@@ -993,10 +1078,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
         <p>Your message has been sent. I'll reply to your email soon.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<footer class="site-foot">&copy; 2026 Amar Faiq. Logo and brand designer in Brunei Darussalam.</footer>
+</dialog>
 
 <dialog id="caseDialog" aria-label="Case study">
   <button type="button" class="x" aria-label="Close case study">&times;</button>
@@ -1566,6 +1648,14 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
 
 
 <script>
+// Header colour: black over the first screen, cream below it
+(function(){
+  var first=document.querySelector('.firstscreen'), top=document.querySelector('.top');
+  function update(){ document.body.classList.toggle('past-first', first.getBoundingClientRect().bottom <= top.getBoundingClientRect().bottom + 8); }
+  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+})();
+</script>
+<script>
 // Intro buttons and scroll reveal
 (function(){
   function on(id,fn){ var e=document.getElementById(id); if(e) e.addEventListener('click',fn); }
@@ -1601,7 +1691,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
   var ids=['projects','about','process','contact'];
   function spy(){
     var cur='', y=window.innerHeight*0.4;
-    ids.forEach(function(id){ var el=document.getElementById(id); if(el && el.getBoundingClientRect().top<=y) cur=id; });
+    ids.forEach(function(id){ var el=document.getElementById(id); if(id==='projects' && window.scrollY<10 && window.innerWidth>=1000) return; if(el && el.getBoundingClientRect().top<=y) cur=id; });
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur='contact';
     links.forEach(function(a){ if(a.getAttribute('href')==='#'+cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
   }
@@ -1625,6 +1715,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var f=form.elements, name=f.name.value.trim(), email=f.email.value.trim(), message=f.message.value.trim();
+    var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(c){ return c.value; });
     var bad=[
       setErr(f.name,'ce-name',name?'':'Please enter your name.'),
       setErr(f.email,'ce-email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'':'Please enter a valid email address, like name@example.com.'),
@@ -1633,7 +1724,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
     if(bad.length){ showErr(bad.length===1?'Please fix the highlighted field.':'Please fix the '+bad.length+' highlighted fields.'); bad[0].focus(); return; }
     msg.textContent=''; msg.className='form-msg';
     if(f._honey.value) return;
-    var payload={'Name':name,'Email':email,'Business or project name':f.project.value.trim()||'-','Inquiry':message,'How they found you':f.found.value||'-',
+    var payload={'Name':name,'Email':email,'Business or project name':f.project.value.trim()||'-','Inquiry':message,'Services':services.length?services.join(', '):'-',
       '_subject':'New project inquiry from '+name,'_replyto':email,'_template':'table','_captcha':'false'};
     btn.disabled=true; btn.querySelector('span').textContent='Sending…';
     fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
@@ -1642,6 +1733,21 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
       .catch(function(){ showErr('Sorry, that did not send. Please email me directly at <a href="mailto:'+FORM_EMAIL+'">'+FORM_EMAIL+'</a>.'); })
       .then(function(){ btn.disabled=false; btn.querySelector('span').textContent='Send message'; });
   });
+})();
+</script>
+<script>
+// "Send a message" opens the form in a pop-up
+(function(){
+  var d=document.getElementById('msgDialog'), open=document.getElementById('msgOpen');
+  open.addEventListener('click',function(){
+    var thanks=document.getElementById('cThanks');
+    if(!thanks.hidden){ thanks.hidden=true; document.getElementById('cForm').hidden=false; }
+    d.showModal();
+  });
+  d.querySelector('.x').addEventListener('click',function(){ d.close(); });
+  var downOutside=false;
+  d.addEventListener('pointerdown',function(e){ downOutside=e.target===d; });
+  d.addEventListener('click',function(e){ if(e.target===d && downOutside) d.close(); });
 })();
 </script>
 <script>
@@ -1655,7 +1761,7 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
       var n=st.querySelector('.node'), on=n.getBoundingClientRect().top<line;
       st.classList.toggle('on',on); if(on) last=n;
     });
-    var p=last?last.getBoundingClientRect().top+7-tl.getBoundingClientRect().top-8:0;
+    var p=last?last.getBoundingClientRect().top+7-tl.getBoundingClientRect().top-(parseFloat(getComputedStyle(tl,'::before').top)||8):0;
     tl.style.setProperty('--p',Math.max(0,p)+'px');
   }
   window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
@@ -1682,11 +1788,13 @@ html body .site-foot{background:#0A0B0F;color:#9097A6;opacity:1;border-top:1px s
     if(!ta.value.trim()) ta.value=msg;
     ta.dispatchEvent(new Event('input',{bubbles:true}));
     try{history.replaceState(null,'',location.pathname+'#contact')}catch(_){}
+    document.getElementById('contact').scrollIntoView({behavior:'auto',block:'start'});
+    var d=document.getElementById('msgDialog'); if(!d.open) d.showModal();
     var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    cf.scrollIntoView({behavior:'auto',block:'start'});
-    setTimeout(function(){cf.scrollIntoView({behavior:'auto',block:'start'});ta.focus({preventScroll:true});var l=ta.value.length;try{ta.setSelectionRange(l,l)}catch(_){}},rm?0:250);
+    setTimeout(function(){ta.focus();var l=ta.value.length;try{ta.setSelectionRange(l,l)}catch(_){}},rm?0:250);
   }
   if(document.readyState==='complete') go(); else window.addEventListener('load',go);
 })();
 </script>
-</body></html>
+</body>
+</html>

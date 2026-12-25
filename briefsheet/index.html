@@ -4,100 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brief sheet – amarfaiq</title>
-<meta name="description" content="Three quick questions to help you find the right starting point for your logo or brand identity project with Amar Faiq, a logo and brand designer in Brunei Darussalam.">
+<meta name="description" content="A short questionnaire to help Amar Faiq, a logo and brand designer in Brunei Darussalam, understand your business and what you're looking for.">
 <meta property="og:title" content="Brief sheet – amarfaiq">
-<meta property="og:description" content="Answer three quick questions and find a good starting point for your logo or brand identity.">
+<meta property="og:description" content="Tell me about your business and what you're looking for. Download your answers as a PDF or send them to me.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d6ec7c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='40' font-weight='800' text-anchor='middle' fill='%23171B34'%3Ea%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#FEFDFA;--ink:#252A42;--red:#CF0425;--muted:#5B616B;--line:#DFE3E8;--field:#F8F9FA;--font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+:root{--paper:#FEFDFA;--ink:#252A42;--red:#CF0425;--muted:#5B616B;--line:#DFE3E8;--field:#F8F9FA;--r-card:20px;--r-box:9px;--r-input:8px;--r-btn:10px;--font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-button{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* top bar, same look as the homepage */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px)) 18px max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px))}
-.name{font-size:25px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.name{font-size:27px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
 .name::after{content:"";display:inline-block;width:.22em;height:.22em;margin-left:.07em;border-radius:50%;background:var(--red)}
-.back{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-size:15px;color:var(--muted);text-decoration:none;transition:color .18s ease}
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-size:17px;color:var(--muted);text-decoration:none;transition:color .18s ease}
 .back:hover{color:var(--ink)}
 .back svg,.arr{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
 .back:hover svg{transform:translateX(-2px)}
 
-main{max-width:640px;margin:0 auto;padding:clamp(24px,5vw,56px) max(16px,env(safe-area-inset-right,0px)) clamp(48px,8vw,96px) max(16px,env(safe-area-inset-left,0px));text-align:center}
-.eyebrow{font-size:15px;color:var(--muted);margin-bottom:12px}
-h1{font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
-.intro{margin:14px auto 0;max-width:34em;font-size:17px;line-height:1.5;color:#3a405a}
-.intro-strong{margin-top:10px;font-weight:600;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,env(safe-area-inset-right,0px)) clamp(40px,7vw,80px) max(16px,env(safe-area-inset-left,0px))}
+.hero{text-align:center;margin-bottom:clamp(18px,3vw,28px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.intro{margin:12px auto 0;max-width:34em;font-size:17px;line-height:1.5;color:#3a405a}
+.hint-line{margin-top:8px;font-size:14px;color:var(--muted)}
+.hint-line a{color:var(--ink)}
 
-.card{margin-top:clamp(24px,4vw,36px);background:#fff;border-radius:26px;padding:clamp(20px,3vw,32px);text-align:left;box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
-.prog{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
-.segs{display:flex;gap:6px;flex:1;max-width:200px}
+.card{background:#fff;border-radius:var(--r-card);padding:clamp(18px,2.6vw,28px);box-shadow:0 0 0 1px rgba(37,42,66,.04),0 1px 3px rgba(37,42,66,.06),0 10px 24px -12px rgba(37,42,66,.16)}
+.prog{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.segs{display:flex;gap:6px;flex:1;max-width:230px}
 .seg{flex:1;height:22px;padding:0;border:0;background:none;cursor:default;position:relative}
-.seg::before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:3px;background:#E5E8EC;transition:background-color .25s ease}
+.seg::before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:2px;background:#E5E8EC;transition:background-color .25s ease}
 .seg.done::before{background:var(--ink)}
 .seg.cur::before{background:var(--red)}
 .seg.go{cursor:pointer}
-.seg:disabled{cursor:default}
 
-.panel{outline:0;animation:rise .25s ease both}
-.panel[hidden]{display:none}
+.view{outline:0;animation:rise .25s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-fieldset{border:0;padding:0;min-width:0}
-legend{padding:0;margin:0 0 14px;float:left;width:100%;font-size:clamp(20px,2.6vw,24px);line-height:1.2;letter-spacing:-.02em;font-weight:600}
-legend + *{clear:both}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sec-title{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;outline:0}
+.sec-num{font-size:15px;color:var(--red);font-weight:600;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(22px,3vw,27px);line-height:1.15;letter-spacing:-.025em;font-weight:700}
+.qs{display:flex;flex-direction:column;gap:16px}
+.q{min-width:0}
+.q label.ql,.q .ql{display:block;font-size:16px;line-height:1.35;font-weight:600}
+.q .qh{margin-top:2px;font-size:14px;line-height:1.4;color:var(--muted)}
+.q .ctl{margin-top:8px}
+input[type=text],input[type=email],textarea{width:100%;display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-input);background:var(--field);font-size:16px;line-height:1.4;transition:border-color .15s ease,box-shadow .15s ease}
+input[type=text],input[type=email]{height:44px}
+textarea{min-height:72px;max-height:240px;resize:vertical;overflow-y:auto}
+input::placeholder,textarea::placeholder{color:#8A909B}
+input[type=text]:focus-visible,input[type=email]:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+input[aria-invalid=true]{border-color:#9E2712}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
 .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
-.opt span{position:relative;display:block;min-height:52px;padding:14px 16px 14px 48px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:16px;line-height:1.35;transition:border-color .15s ease,background-color .15s ease}
-.opt span::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid #9AA1AD;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.opt span{position:relative;display:block;min-height:44px;padding:11px 12px 11px 42px;border:1px solid var(--line);border-radius:var(--r-box);background:var(--field);font-size:15px;line-height:1.3;transition:border-color .15s ease,background-color .15s ease}
+.opt span::before{content:"";position:absolute;left:13px;top:50%;width:17px;height:17px;margin-top:-8.5px;border:1.5px solid #9AA1AD;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.opt.radio span::before{border-radius:50%}
+.opt.check span::before{border-radius:4px}
 @media (hover:hover){.opt:hover span{border-color:#9AA1AD}}
 .opt input:checked + span{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink)}
 .opt input:checked + span::before{border-color:var(--red);background:var(--red);box-shadow:inset 0 0 0 3px #fff}
+.opt.check input:checked + span::before{box-shadow:none;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .opt input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.other-in{margin-top:8px}
 
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background-color .18s ease,transform .18s ease,opacity .18s ease}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border:0;border-radius:var(--r-btn);background:var(--red);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background-color .18s ease,transform .18s ease,color .18s ease}
 .btn:hover{background:#A9031E;transform:translateY(-1px)}
 .btn:active{background:#8C0218;transform:none}
 .btn:focus-visible{outline-color:var(--red)}
+.btn.ghost{background:#F3F4F6;color:var(--ink)}
+.btn.ghost:hover{background:#E5E7EB}
 .btn:disabled{background:#E5E8EC;color:#8A909B;cursor:not-allowed;transform:none}
 .btn:hover .arr{transform:translateX(2px)}
 .btn:disabled:hover .arr{transform:none}
 .link{padding:12px 4px;border:0;background:none;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .link:hover{text-decoration-thickness:2px}
-.link[hidden]{display:none}
 
-.sum{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
-.sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border:1px solid #E5E8EC;border-radius:12px;background:var(--field)}
-.sumrow div{min-width:0;display:flex;flex-direction:column;gap:1px}
-.sumk{font-size:12px;line-height:1.2;color:var(--muted);letter-spacing:.02em}
-.sumv{font-size:15px;line-height:1.3}
-.sumrow .link{flex:none;min-height:40px;padding:0 10px;font-size:14px}
-.pill{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#F3F4F6;font-size:13px;line-height:1.2}
-.rtitle{font-size:clamp(24px,3.2vw,32px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
-.rdesc{margin-top:10px;font-size:17px;line-height:1.5;color:#3a405a}
-.rnote{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
-.ractions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:22px}
-.foot{margin-top:20px;font-size:15px}
+.note{margin-top:12px;font-size:14px;color:var(--muted)}
+.rsec{padding:14px 0;border-top:1px solid #E5E8EC}
+.rsec:first-of-type{border-top:0;padding-top:4px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.rhead h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.rhead h3 span{color:var(--red);margin-right:8px;font-variant-numeric:tabular-nums}
+.rhead .link{padding:4px 0;font-size:14px}
+.ri{margin-top:8px}
+.ri .rq{font-size:13px;line-height:1.35;color:var(--muted)}
+.ri .ra{font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.ri .ra.skip{color:#8A909B}
+.final-intro{margin-bottom:16px}
+.final-intro p{margin-top:6px;color:#3a405a}
+.opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ocard{display:flex;flex-direction:column;padding:16px;border:1px solid var(--line);border-radius:var(--r-box);background:var(--field)}
+.ocard h3{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.ocard p.d{margin-top:4px;font-size:15px;line-height:1.4;color:#3a405a}
+.ocard .grow{flex:1}
+.ocard .btn{width:100%;margin-top:14px}
+.mini{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.mini label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.status{margin-top:10px;font-size:14px;line-height:1.4;min-height:1.2em}
+.status.err{color:#9E2712}
+.qerr{margin-top:6px;font-size:14px;color:#9E2712}
+.q.miss input[type=text],.q.miss textarea{border-color:#9E2712}
+.ok{padding:2px 0}
+.ok h3{font-size:18px}
+.ok p{margin-top:4px;font-size:15px;color:#3a405a}
+.final-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:14px}
+.final-foot .link{font-size:14px;padding:8px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.foot{margin-top:20px;text-align:center;font-size:15px}
 .foot a{color:var(--muted)}
 .foot a:hover{color:var(--ink)}
 
-@media (max-width:560px){
-  .name{font-size:21px}
+@media (max-width:620px){
+  .name{font-size:23px}
+  .back{font-size:16px}
+  .opts2{grid-template-columns:minmax(0,1fr)}
+  .opt span{padding:10px 8px 10px 36px;font-size:14px}
+  .opt span::before{left:11px}
+  .words{grid-template-columns:minmax(0,1fr)}
   .nav .btn{flex:1}
-  .ractions{flex-direction:column;align-items:stretch;text-align:center}
-  .ractions .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel{animation:none}.opt span,.opt span::before,.seg::before,.btn,.back svg,.arr{transition:none}}
+/* Intro on two lines: one sentence each. Narrow screens wrap normally. */
+br.two{display:none}
+@media (min-width:860px){br.two{display:inline}.hero .intro{width:820px;max-width:none;margin-left:50%;transform:translateX(-50%);text-wrap:nowrap}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view{animation:none}.opt span,.opt span::before,.seg::before,.btn,.back svg,.arr{transition:none}}
 </style>
 </head>
 <body>
@@ -107,71 +149,19 @@ legend + *{clear:both}
 </header>
 
 <main>
-  <p class="eyebrow">Brief sheet</p>
-  <h1>Not sure where to start?</h1>
-  <p class="intro">You don't need to have everything figured out. Answer three quick questions about your business and I'll point you to a good starting place.</p>
-  <p class="intro intro-strong">No pressure, just a good place to start.</p>
+  <div class="hero" id="hero">
+    <h1>Let's get to know your project.</h1>
+    <p class="intro">Just a few questions about your business and what you need. <br class="two">Answer in your preferred language, skip the jargon and explain things like you would to a friend.</p>
+    <p class="hint-line">Not sure which service you need? <a href="start/">Try the quick questions first.</a></p>
+  </div>
 
-  <section class="card" aria-label="Brief sheet questions">
+  <section class="card" aria-label="Brief sheet">
     <div class="prog">
-      <p class="count" id="count" aria-hidden="true">01 / 03</p>
-      <div class="segs" id="segs">
-        <button type="button" class="seg" aria-label="Go to question 1"></button>
-        <button type="button" class="seg" aria-label="Go to question 2"></button>
-        <button type="button" class="seg" aria-label="Go to question 3"></button>
-      </div>
+      <p class="count" id="count" aria-hidden="true"></p>
+      <div class="segs" id="segs"></div>
     </div>
     <p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-    <div class="panel" id="p0" data-q="logo" tabindex="-1">
-      <fieldset>
-        <legend>Do you already have a logo?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="g-logo" value="none"><span>No, I need my first logo</span></label>
-          <label class="opt"><input type="radio" name="g-logo" value="has"><span>Yes, I already have one</span></label>
-          <label class="opt"><input type="radio" name="g-logo" value="unsure"><span>I have something, but I'm not sure</span></label>
-        </div>
-      </fieldset>
-    </div>
-    <div class="panel" id="p1" data-q="feel" tabindex="-1" hidden>
-      <fieldset>
-        <legend>How do you feel about your current branding?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="g-feel" value="happy"><span>I'm happy with it</span></label>
-          <label class="opt"><input type="radio" name="g-feel" value="outdated"><span>It feels outdated or no longer represents my business</span></label>
-          <label class="opt"><input type="radio" name="g-feel" value="unsure"><span>I'm not sure what could be improved</span></label>
-          <label class="opt"><input type="radio" name="g-feel" value="none"><span>I haven't established a brand yet</span></label>
-        </div>
-      </fieldset>
-    </div>
-    <div class="panel" id="p2" data-q="goal" tabindex="-1" hidden>
-      <fieldset>
-        <legend>What are you hoping to achieve?</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="g-goal" value="logo"><span>I just need a logo</span></label>
-          <label class="opt"><input type="radio" name="g-goal" value="consistent"><span>I want a consistent look across my business</span></label>
-          <label class="opt"><input type="radio" name="g-goal" value="refresh"><span>I want to refresh my existing brand</span></label>
-          <label class="opt"><input type="radio" name="g-goal" value="figuring"><span>I'm still figuring things out</span></label>
-        </div>
-      </fieldset>
-    </div>
-
-    <div class="nav" id="nav">
-      <button type="button" class="link" id="back">Back</button>
-      <button type="button" class="btn" id="next" disabled><span id="nextLabel">Next</span><svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></button>
-    </div>
-
-    <div class="panel" id="result" tabindex="-1" hidden aria-labelledby="rtitle">
-      <div class="sum" id="sum"></div>
-      <p class="pill" id="rpill"></p>
-      <h2 class="rtitle" id="rtitle"></h2>
-      <p class="rdesc" id="rdesc"></p>
-      <p class="rnote">This is a starting suggestion, not a final assessment. We'll discuss your actual requirements before deciding on the right approach.</p>
-      <div class="ractions">
-        <a class="btn" id="discuss" href="../#contact"><span>Let's discuss my project</span><svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
-        <button type="button" class="link" id="again">Start again</button>
-      </div>
-    </div>
+    <div id="stage"></div>
   </section>
 
   <p class="foot"><a href="../">Back to the portfolio</a></p>
@@ -179,96 +169,412 @@ legend + *{clear:both}
 
 <script>
 (function(){
-  var KEYS=['logo','feel','goal'], NAME={logo:'g-logo',feel:'g-feel',goal:'g-goal'};
-  var QLABEL={logo:'Logo',feel:'Branding',goal:'Goal'};
-  var LABEL={
-    logo:{none:'No, I need my first logo',has:'Yes, I already have one',unsure:"I have something, but I'm not sure"},
-    feel:{happy:"I'm happy with it",outdated:'It feels outdated or no longer represents my business',unsure:"I'm not sure what could be improved",none:"I haven't established a brand yet"},
-    goal:{logo:'I just need a logo',consistent:'I want a consistent look across my business',refresh:'I want to refresh my existing brand',figuring:"I'm still figuring things out"}
-  };
-  var R={
-    A:{t:'You may need a new logo.',d:'A good starting point is creating a logo that represents your business and gives your brand a recognisable identity.',s:'Logo design',k:'Suggested service'},
-    B:{t:'A rebrand could be right for you.',d:'It may be time to rethink how your business presents itself, from the logo to the overall visual identity.',s:'Rebranding',k:'Suggested service'},
-    C:{t:"Let's build a consistent brand identity.",d:'Your existing logo can be the foundation for a more cohesive look across your business.',s:'Brand identity development',k:'Suggested service'},
-    D:{t:'A brand refresh might be what you need.',d:'You may not need to start from scratch. We can explore how to improve your existing brand while keeping what already works.',s:'Brand refresh',k:'Suggested service'},
-    E:{t:"Not quite sure? That's okay.",d:"You don't need to know exactly which design service you need. Tell me a little about your business and what you'd like to improve. We can discuss your ideas and work out which design direction makes the most sense.",s:'Discuss your design project',k:'Suggested next step'}
-  };
-  /* Weighs all three answers. Being unsure about one answer never decides it alone. */
-  function recommend(a){
-    if(a.logo==='none') return 'A';
-    if(a.feel==='outdated') return 'B';
-    if(a.goal==='consistent') return 'C';
-    if(a.goal==='refresh') return 'D';
-    if(a.goal==='logo') return a.logo==='unsure'?'A':'E';
-    return 'E';
-  }
-  var $=function(id){return document.getElementById(id)};
-  var panels=[$('p0'),$('p1'),$('p2')], result=$('result'), segs=[].slice.call($('segs').children);
-  var ans={logo:null,feel:null,goal:null}, step=0;
+  'use strict';
+  /* ---------- Where "Send my brief to Amar" goes ----------
+     Uses the same FormSubmit service and address as the contact form on the homepage.
+     EDIT: change FORM_EMAIL to receive briefs somewhere else. */
+  var FORM_EMAIL='amarfaiq.co@gmail.com';
 
-  function show(n,focusIt){
-    step=n;
-    panels.forEach(function(p,i){
-      var on=(i===n); var was=p.hidden; p.hidden=!on;
-      if(on&&was){p.style.animation='none';void p.offsetWidth;p.style.animation=''}
-    });
-    var done=(n===3);
-    $('nav').hidden=done;
-    if(done){
-      var a=ans, key=recommend(a), r=R[key];
-      var sum=$('sum'); sum.innerHTML='';
-      KEYS.forEach(function(k,i){
-        var row=document.createElement('div');row.className='sumrow';
-        var d=document.createElement('div');
-        var kk=document.createElement('span');kk.className='sumk';kk.textContent=QLABEL[k];
-        var vv=document.createElement('span');vv.className='sumv';vv.textContent=LABEL[k][a[k]];
-        d.appendChild(kk);d.appendChild(vv);
-        var b=document.createElement('button');b.type='button';b.className='link';b.textContent='Change';
-        b.setAttribute('aria-label','Change answer: '+QLABEL[k]);
-        b.addEventListener('click',function(){fromResult=true;show(i,true)});
-        row.appendChild(d);row.appendChild(b);sum.appendChild(row);
-      });
-      $('rpill').textContent=r.k+': '+r.s;
-      $('rtitle').textContent=r.t; $('rdesc').textContent=r.d;
-      $('discuss').href='../?brief='+encodeURIComponent([a.logo,a.feel,a.goal,key].join('.'))+'#contact';
-      result.hidden=false; result.style.animation='none';void result.offsetWidth;result.style.animation='';
-      $('live').textContent='Your suggestion: '+r.t;
-      if(focusIt) result.focus({preventScroll:true});
-    } else {
-      result.hidden=true;
-      $('nextLabel').textContent=(n===2)?'See my starting point':'Next';
-      $('back').hidden=(n===0);
-      $('next').disabled=!ans[KEYS[n]];
-      $('live').textContent='Question '+(n+1)+' of 3';
-      if(focusIt) panels[n].focus({preventScroll:true});
-    }
-    $('count').textContent='0'+Math.min(n+1,3)+' / 03';
-    segs.forEach(function(s,i){
-      s.classList.toggle('cur',i===n&&!done);
-      s.classList.toggle('done',i<n||done);
-      var can=!!ans[KEYS[i]]&&i!==n&&!(i>0&&!ans[KEYS[i-1]]);
-      s.disabled=!can; s.classList.toggle('go',can);
-    });
+  var SECTIONS=[
+    {title:'About Your Business',qs:[
+      {id:'name',n:1,q:"What's your business name?",t:'text'},
+      {id:'what',n:2,q:'What does your business do, and what makes it different?',t:'area'},
+      {id:'tagline',n:3,q:'Do you have a tagline or slogan?',t:'text',hint:'If you don\'t have one, just write "none".'}]},
+    {title:'Your Audience',qs:[
+      {id:'customers',n:4,q:'Who are your ideal customers?',t:'area'},
+      {id:'feel',n:5,q:'What would you like people to think or feel when they see your brand?',t:'area'}]},
+    {title:'Creative Direction',qs:[
+      {id:'words',n:6,q:'Describe your ideal brand in THREE words.',t:'words',hint:'For example: simple, friendly, bold.'},
+      {id:'refs',n:7,q:'Are there any logos, brands or designs you particularly like or dislike? Why?',t:'area',hint:'You can paste website or Instagram links here.'},
+      {id:'colours',n:8,q:"Are there any colours you'd love to use, or colours you'd prefer to avoid?",t:'area'}]},
+    {title:'Project Details',qs:[
+      {id:'uses',n:9,q:'Where will your new logo or brand identity be used?',t:'multi',hint:'Pick as many as you like.',
+        opts:['Social media','Website / Online store','Packaging / Product labels','Signboard / Storefront','Business cards / Stationery','Uniform / Merchandise','Marketing materials','Other']},
+      {id:'when',n:10,q:'When would you ideally like the project completed?',t:'text',ph:'e.g. End of March, or no rush'},
+      {id:'budget',n:11,q:'Do you have a budget in mind?',t:'radio',hint:"It's fine to say you're not sure.",
+        opts:['Below BND 500','BND 500–1,000','BND 1,000–2,000','BND 2,000–3,000','Above BND 3,000','Not sure yet']}]},
+    {title:'Anything Else?',qs:[
+      {id:'more',n:12,q:"Is there anything else you'd like me to know about your project?",t:'area',hint:'If there isn\'t, just write "no".'}]}
+  ];
+  var N=SECTIONS.length, REVIEW=N, FINAL=N+1;
+  var $=function(id){return document.getElementById(id)};
+  var stage=$('stage'), segsEl=$('segs'), countEl=$('count'), live=$('live'), hero=$('hero');
+
+  /* ---------- state ---------- */
+  var A={}, view=0, maxSeen=0, sent=false, sending=false, contact={name:'',email:''};
+  SECTIONS.forEach(function(s){s.qs.forEach(function(q){
+    A[q.id]=q.t==='words'?['','','']:q.t==='multi'?{sel:[],other:''}:'';
+  })});
+  var KEY='amarfaiq-brief-v1';
+  function save(){try{sessionStorage.setItem(KEY,JSON.stringify({A:A,view:view,maxSeen:maxSeen,sent:sent,contact:contact}))}catch(e){}}
+  function load(){try{var d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!d)return;
+    Object.keys(A).forEach(function(k){if(d.A&&d.A[k]!==undefined)A[k]=d.A[k]});
+    view=Math.min(d.view|0,FINAL);maxSeen=Math.min(d.maxSeen|0,FINAL);sent=!!d.sent;if(d.contact)contact=d.contact}catch(e){}}
+  function reset(){
+    SECTIONS.forEach(function(s){s.qs.forEach(function(q){A[q.id]=q.t==='words'?['','','']:q.t==='multi'?{sel:[],other:''}:''})});
+    view=0;maxSeen=0;sent=false;sending=false;contact={name:'',email:''};
+    try{sessionStorage.removeItem(KEY)}catch(e){}
   }
-  var fromResult=false;
-  KEYS.forEach(function(k,i){
-    [].forEach.call(document.querySelectorAll('input[name="'+NAME[k]+'"]'),function(inp){
-      inp.addEventListener('change',function(){ans[k]=inp.value;$('next').disabled=false;show(step,false)});
+
+  /* ---------- answers as plain text ---------- */
+  function ans(q){
+    var v=A[q.id];
+    if(q.t==='words')return v.map(function(w){return w.trim()}).filter(Boolean).join(', ');
+    if(q.t==='multi'){
+      var out=v.sel.filter(function(o){return o!=='Other'});
+      if(v.sel.indexOf('Other')>-1)out.push(v.other.trim()?'Other: '+v.other.trim():'Other');
+      return out.join(', ');
+    }
+    return String(v||'').trim();
+  }
+  function secHas(i){return SECTIONS[i].qs.some(function(q){return ans(q)!==''})}
+  function answered(){var c=0;SECTIONS.forEach(function(s){s.qs.forEach(function(q){if(ans(q))c++})});return c}
+  function complete(q){
+    if(q.t==='words')return A[q.id].every(function(w){return w.trim()!==''});
+    if(q.t==='multi'&&A[q.id].sel.indexOf('Other')>-1&&!A[q.id].other.trim())return false;
+    return ans(q)!=='';
+  }
+  function missing(i){return SECTIONS[i].qs.filter(function(q){return !complete(q)})}
+  function firstOpen(){for(var i=0;i<N;i++)if(missing(i).length)return i;return N}
+  function allowed(n){var f=firstOpen();return f<N&&n>f&&!sent?f:n}
+  function business(){return ans(SECTIONS[0].qs[0])}
+  function pad(n){return (n<10?'0':'')+n}
+
+  /* ---------- small DOM helper ---------- */
+  function h(tag,attrs){
+    var e=document.createElement(tag);
+    if(attrs)Object.keys(attrs).forEach(function(k){
+      var v=attrs[k];
+      if(k==='text')e.textContent=v;else if(k==='class')e.className=v;else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);
+      else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);
     });
-  });
-  segs.forEach(function(s,i){s.addEventListener('click',function(){if(!s.disabled) show(i,true)})});
-  $('next').addEventListener('click',function(){
-    if(!ans[KEYS[step]]) return;
-    var all=KEYS.every(function(k){return ans[k]});
-    if(step===2||(fromResult&&all)){fromResult=false;show(3,true)} else show(step+1,true);
-  });
-  $('back').addEventListener('click',function(){if(step>0) show(step-1,true)});
-  $('again').addEventListener('click',function(){
-    ans={logo:null,feel:null,goal:null};fromResult=false;
-    [].forEach.call(document.querySelectorAll('input[type=radio]'),function(r){r.checked=false});
-    show(0,true);
-  });
-  show(0,false);
+    for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==='string'?document.createTextNode(c):c)}
+    return e;
+  }
+  var ARROW='<svg class="arr" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg>';
+  function grow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,240)+'px'}
+
+  /* ---------- progress ---------- */
+  function drawProgress(){
+    segsEl.innerHTML='';
+    for(var i=0;i<N;i++)(function(i){
+      var done=view>i||view>=REVIEW, cur=view===i;
+      var can=!cur&&i<=Math.max(maxSeen,0)&&i<=firstOpen()&&view<FINAL;
+      var b=h('button',{type:'button',class:'seg'+(done?' done':'')+(cur?' cur':'')+(can?' go':''),'aria-label':'Go to section '+(i+1)+': '+SECTIONS[i].title,disabled:!can,onclick:function(){go(i)}});
+      if(cur)b.setAttribute('aria-current','step');
+      segsEl.appendChild(b);
+    })(i);
+    countEl.textContent=view<N?'Section '+(view+1)+' of '+N:view===REVIEW?'Check your answers':'All done';
+  }
+
+  /* ---------- section view ---------- */
+  function questionBlock(q,sec){
+    var id='f-'+q.id, wrap=h('div',{class:'q',id:'q-'+q.id});
+    var lab=h('label',{class:'ql','for':q.t==='text'||q.t==='area'?id:null,id:'l-'+q.id,text:q.q});
+    wrap.appendChild(lab);
+    if(q.hint)wrap.appendChild(h('p',{class:'qh',id:'h-'+q.id,text:q.hint}));
+    var ctl=h('div',{class:'ctl'});
+    var desc=q.hint?'h-'+q.id:null;
+    if(q.t==='text'){
+      var i=h('input',{type:'text',id:id,placeholder:q.ph||'',autocomplete:'off','aria-describedby':desc,value:A[q.id]});
+      i.addEventListener('input',function(){A[q.id]=i.value;changed()});ctl.appendChild(i);
+    }else if(q.t==='area'){
+      var t=h('textarea',{id:id,rows:'2','aria-describedby':desc});t.value=A[q.id];
+      t.addEventListener('input',function(){A[q.id]=t.value;grow(t);changed()});ctl.appendChild(t);
+      setTimeout(function(){grow(t)},0);
+    }else if(q.t==='words'){
+      var g=h('div',{class:'words',role:'group','aria-labelledby':'l-'+q.id});
+      for(var k=0;k<3;k++)(function(k){
+        var w=h('input',{type:'text',placeholder:'Word '+(k+1),'aria-label':'Word '+(k+1),maxlength:'30',autocomplete:'off',value:A[q.id][k]});
+        w.addEventListener('input',function(){A[q.id][k]=w.value;changed()});g.appendChild(w);
+      })(k);
+      ctl.appendChild(g);
+    }else{
+      var multi=q.t==='multi';
+      var box=h('div',{class:'choices'+(multi?'':' one'),role:multi?'group':'radiogroup','aria-labelledby':'l-'+q.id});
+      var other;
+      q.opts.forEach(function(o,oi){
+        var inp=h('input',{type:multi?'checkbox':'radio',name:'q-'+q.id,value:o});
+        inp.checked=multi?A[q.id].sel.indexOf(o)>-1:A[q.id]===o;
+        inp.addEventListener('change',function(){
+          if(multi){var s=A[q.id].sel,ix=s.indexOf(o);if(inp.checked&&ix<0)s.push(o);if(!inp.checked&&ix>-1)s.splice(ix,1);
+            if(o==='Other'&&other){other.hidden=!inp.checked;if(inp.checked)other.querySelector('input').focus()}}
+          else A[q.id]=o;
+          changed();
+        });
+        box.appendChild(h('label',{class:'opt '+(multi?'check':'radio')},inp,h('span',{text:o})));
+      });
+      ctl.appendChild(box);
+      if(multi){
+        other=h('div',{class:'other-in'},h('input',{type:'text',placeholder:'Where else?','aria-label':'Other, please tell me where',autocomplete:'off',value:A[q.id].other}));
+        other.hidden=A[q.id].sel.indexOf('Other')<0;
+        other.querySelector('input').addEventListener('input',function(e){A[q.id].other=e.target.value;changed()});
+        ctl.appendChild(other);
+      }
+    }
+    wrap.appendChild(ctl);
+    return wrap;
+  }
+  function changed(){
+    save();
+    if(view<N)SECTIONS[view].qs.forEach(function(q){if(complete(q))unmark(q)});
+    drawProgress();
+  }
+  function unmark(q){var w=$('q-'+q.id);if(!w)return;w.classList.remove('miss');var e=w.querySelector('.qerr');if(e)e.remove()}
+  function next(){
+    var miss=missing(view);
+    miss.forEach(function(q){
+      var w=$('q-'+q.id);w.classList.add('miss');
+      if(!w.querySelector('.qerr'))w.appendChild(h('p',{class:'qerr',role:'alert',text:q.t==='words'?'Please fill in all three words.':q.t==='multi'?(A[q.id].sel.length?'Please tell me where else.':'Please pick at least one.'):q.t==='radio'?'Please pick one.':'Please answer this one.'}));
+    });
+    if(miss.length){var f=$('q-'+miss[0].id),el=f.querySelector('input:not([type=hidden]),textarea');f.scrollIntoView({block:'center'});if(el)el.focus({preventScroll:true});return}
+    go(view===N-1?FINAL:view+1);
+  }
+  function sectionView(i){
+    var s=SECTIONS[i];
+    var root=h('div',{class:'view'});
+    root.appendChild(h('div',{class:'sec-title',id:'st',tabindex:'-1'},h('span',{class:'sec-num',text:pad(i+1)}),h('h2',{text:s.title})));
+    var qs=h('div',{class:'qs'});s.qs.forEach(function(q){qs.appendChild(questionBlock(q,i))});root.appendChild(qs);
+    var nav=h('div',{class:'nav'});
+    nav.appendChild(i>0?h('button',{type:'button',class:'link',onclick:function(){go(i-1)}},'Back'):h('span'));
+    var nextBtn=h('button',{type:'button',class:'btn',onclick:next},h('span',{text:i===N-1?'Finish':'Next'}));
+    nextBtn.insertAdjacentHTML('beforeend',ARROW);
+    nav.appendChild(nextBtn);root.appendChild(nav);
+    return root;
+  }
+
+  /* ---------- review view ---------- */
+  function reviewView(){
+    var root=h('div',{class:'view'});
+    root.appendChild(h('div',{class:'sec-title',id:'st',tabindex:'-1'},h('h2',{text:"Here's what you've told me"})));
+    root.appendChild(h('p',{class:'note',style:'margin:-6px 0 8px',text:'Check everything below. You can change anything.'}));
+    SECTIONS.forEach(function(s,i){
+      var sec=h('div',{class:'rsec'});
+      sec.appendChild(h('div',{class:'rhead'},h('h3',{},h('span',{text:pad(i+1)}),s.title),h('button',{type:'button',class:'link','aria-label':'Edit '+s.title,onclick:function(){go(i)}},'Edit')));
+      s.qs.forEach(function(q){
+        var a=ans(q);
+        sec.appendChild(h('div',{class:'ri'},h('p',{class:'rq',text:q.n+'. '+q.q}),h('p',{class:'ra',text:a})));
+      });
+      root.appendChild(sec);
+    });
+    var nav=h('div',{class:'nav'});
+    nav.appendChild(h('button',{type:'button',class:'link',onclick:function(){go(N-1)}},'Back'));
+    var fin=h('button',{type:'button',class:'btn',onclick:function(){go(FINAL)}},h('span',{text:'Finish'}));
+    fin.insertAdjacentHTML('beforeend',ARROW);nav.appendChild(fin);root.appendChild(nav);
+    return root;
+  }
+
+  /* ---------- final view ---------- */
+  var sendBtn=null,statusEl=null;
+  function finalView(){
+    var root=h('div',{class:'view'});
+    root.appendChild(h('div',{class:'final-intro'},h('h2',{id:'st',tabindex:'-1',text:'Your brief is ready!'}),h('p',{text:'Thanks for sharing your ideas.'})));
+    var card=h('div',{class:'ocard',id:'sendCard'});root.appendChild(card);drawSend(card);
+    var foot=h('div',{class:'final-foot'});
+    foot.appendChild(h('button',{type:'button',class:'link',onclick:function(){go(REVIEW)}},'Check my answers'));
+    foot.appendChild(h('button',{type:'button',class:'link',onclick:downloadPDF},'Download a copy'));
+    var so=h('button',{type:'button',class:'link'},'Start over');
+    var armed=false,tm;
+    so.addEventListener('click',function(){
+      if(!armed){armed=true;so.textContent='Click again to clear everything';tm=setTimeout(function(){armed=false;so.textContent='Start over'},4000);return}
+      clearTimeout(tm);reset();render(true);
+    });
+    foot.appendChild(so);root.appendChild(foot);
+    root.appendChild(h('p',{class:'status',id:'pdfStatus',role:'status'}));
+    return root;
+  }
+  function drawSend(card){
+    card.innerHTML='';
+    if(sent){
+      card.appendChild(h('div',{class:'ok',role:'status'},h('h3',{text:'Thanks! Your brief has been sent.'}),h('p',{text:"I'll take a look and get back to you soon."})));
+      sendBtn=null;return;
+    }
+    card.appendChild(h('h3',{text:'Send your brief'}));
+    card.appendChild(h('p',{class:'d',text:'Your answers go to my email as a PDF, so I can review your project.'}));
+    var mini=h('div',{class:'mini'});
+    var n=h('input',{type:'text',id:'c-name',autocomplete:'name',value:contact.name,'aria-required':'true'});
+    var e=h('input',{type:'email',id:'c-email',autocomplete:'email',inputmode:'email',value:contact.email,'aria-required':'true'});
+    var hp=h('input',{type:'text',name:'_honey',tabindex:'-1',autocomplete:'off','aria-hidden':'true',class:'hp'});
+    n.addEventListener('input',function(){contact.name=n.value;n.removeAttribute('aria-invalid');save()});
+    e.addEventListener('input',function(){contact.email=e.value;e.removeAttribute('aria-invalid');save()});
+    mini.appendChild(h('div',{},h('label',{'for':'c-name',text:'Your name'}),n));
+    mini.appendChild(h('div',{},h('label',{'for':'c-email',text:'Your email'}),e));
+    mini.appendChild(hp);
+    card.appendChild(mini);
+    sendBtn=h('button',{type:'button',class:'btn'},'Send PDF to Amar');
+    sendBtn.addEventListener('click',function(){sendBrief(n,e,hp)});
+    card.appendChild(sendBtn);
+    statusEl=h('p',{class:'status',id:'sendStatus',role:'status'});card.appendChild(statusEl);
+  }
+
+  /* ---------- navigation ---------- */
+  function go(n){view=allowed(Math.max(0,Math.min(n,FINAL)));maxSeen=Math.max(maxSeen,Math.min(view,N));save();render(true)}
+  function render(focus){
+    sendBtn=null;
+    hero.hidden=view>=REVIEW;
+    stage.innerHTML='';
+    stage.appendChild(view<N?sectionView(view):view===REVIEW?reviewView():finalView());
+    drawProgress();
+    live.textContent=view<N?'Section '+(view+1)+' of '+N+': '+SECTIONS[view].title:view===REVIEW?'Check your answers':'Your brief is ready';
+    if(focus){var st=$('st');if(st)st.focus({preventScroll:true});
+      var r=stage.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.6)window.scrollTo({top:Math.max(0,window.pageYOffset+document.querySelector('.card').getBoundingClientRect().top-72)})}
+  }
+
+  /* ---------- send by email (FormSubmit) ---------- */
+  function sendBrief(nEl,eEl,hp){
+    if(sending||sent)return;
+    if(hp.value)return;
+    var name=nEl.value.trim(),email=eEl.value.trim(),bad=null;
+    statusEl.className='status';statusEl.textContent='';
+    if(!name){nEl.setAttribute('aria-invalid','true');bad=nEl}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){eEl.setAttribute('aria-invalid','true');bad=bad||eEl}
+    if(bad){statusEl.className='status err';statusEl.textContent=!name&&!email?"Please add your name and email so I can reply.":!name?'Please add your name.':'Please add a valid email, like name@example.com.';bad.focus();return}
+    var biz=business();
+    var payload={'Name':name,'Email':email,'Business name':biz};
+    SECTIONS.forEach(function(s){s.qs.forEach(function(q){payload[q.n+'. '+q.q]=ans(q)})});
+    payload._subject='New brief from '+(biz||name);
+    payload._replyto=email;payload._template='table';payload._captcha='false';
+    if(/^https?:/.test(location.protocol))payload._next=location.href.split(/[?#]/)[0]+'?sent=1';
+    /* FormSubmit only accepts attachments from a normal form post, so build one and submit it */
+    try{
+      var form=h('form',{method:'POST',action:'https://formsubmit.co/'+FORM_EMAIL,enctype:'multipart/form-data',hidden:true,id:'pdfForm'});
+      Object.keys(payload).forEach(function(k){form.appendChild(h('input',{type:'hidden',name:k,value:payload[k]}))});
+      var file=h('input',{type:'file',name:'attachment'}),dt=new DataTransfer();
+      dt.items.add(new File([buildPDF()],fileName(),{type:'application/pdf'}));file.files=dt.files;
+      form.appendChild(file);
+      var old=$('pdfForm');if(old)old.remove();
+      document.body.appendChild(form);
+      contact={name:name,email:email};save();
+      sending=true;sendBtn.disabled=true;sendBtn.textContent='Sending…';
+      form.submit();
+    }catch(err){
+      sending=false;
+      statusEl.className='status err';statusEl.textContent="Sorry, the PDF couldn't be sent from this browser. Please download a copy and email it to "+FORM_EMAIL+'.';
+    }
+  }
+  /* coming back with the browser's Back button: let them send again */
+  window.addEventListener('pageshow',function(e){if(e.persisted){sending=false;render(false)}});
+
+  /* ---------- PDF (built in the browser, no outside service) ---------- */
+  var WR='278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+  var WB='278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+  var SPECIAL={'–':[0x96,556,556],'—':[0x97,1000,1000],'‘':[0x91,222,278],'’':[0x92,222,278],'“':[0x93,333,500],'”':[0x94,333,500],'•':[0x95,350,350],'…':[0x85,1000,1000]};
+  function enc(ch){
+    var c=ch.charCodeAt(0);
+    if(c>=32&&c<=126)return {s:ch,w:[WR[c-32],WB[c-32]]};
+    if(SPECIAL[ch]){var p=SPECIAL[ch];return {s:String.fromCharCode(p[0]),w:[p[1],p[2]]}}
+    if(c>=160&&c<=255)return {s:ch,w:[556,611]};
+    if(c===9)return {s:' ',w:[WR[0],WB[0]]};
+    return {s:'?',w:[WR[31],WB[31]]};
+  }
+  function tw(str,bold,size){var w=0;for(var i=0;i<str.length;i++)w+=enc(str[i]).w[bold?1:0];return w*size/1000}
+  function pdfEsc(s){var o='';for(var i=0;i<s.length;i++){var e=enc(s[i]).s;o+=(e==='\\'||e==='('||e===')')?'\\'+e:e}return o}
+  function wrap(text,bold,size,maxW){
+    var lines=[];
+    String(text).replace(/\r/g,'').split('\n').forEach(function(par){
+      if(!par.trim()){lines.push('');return}
+      var words=par.split(/ +/),line='';
+      words.forEach(function(w){
+        while(tw(w,bold,size)>maxW){ /* break very long words (links) */
+          var k=1;while(k<w.length&&tw(w.slice(0,k+1),bold,size)<=maxW)k++;
+          if(line){lines.push(line);line=''}
+          lines.push(w.slice(0,k));w=w.slice(k);
+        }
+        var t=line?line+' '+w:w;
+        if(tw(t,bold,size)<=maxW)line=t;else{lines.push(line);line=w}
+      });
+      lines.push(line);
+    });
+    return lines;
+  }
+  function buildPDF(){
+    var PW=595.28,PH=841.89,M=56,CW=PW-2*M,LIM=PH-M-18;
+    var INK=[.145,.165,.259],MUT=[.357,.38,.42],SOFT=[.54,.565,.608],RED=[.812,.016,.145],RULE=[.875,.89,.91];
+    var pages=[],cur,yt;
+    function np(){cur=[];pages.push(cur);yt=M}
+    function col(c){return c[0]+' '+c[1]+' '+c[2]}
+    function T(x,y,s,bold,size,c){cur.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+col(c)+' rg '+x.toFixed(2)+' '+(PH-y).toFixed(2)+' Td ('+pdfEsc(s)+') Tj ET')}
+    function Rule(y,c,wd){cur.push(col(c)+' RG '+wd+' w '+M+' '+(PH-y).toFixed(2)+' m '+(PW-M)+' '+(PH-y).toFixed(2)+' l S')}
+    function Box(x,y,w,hh,c){cur.push(col(c)+' rg '+x.toFixed(2)+' '+(PH-y-hh).toFixed(2)+' '+w+' '+hh+' re f')}
+    np();
+    var biz=business(),d=new Date();
+    var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var dateStr=d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+    Box(M,yt,36,3,RED);yt+=24;
+    T(M,yt+18,'Brand brief',true,24,INK);yt+=30;
+    if(biz){wrap(biz,true,13,CW).slice(0,2).forEach(function(l){T(M,yt+14,l,true,13,INK);yt+=17})}
+    yt+=4;
+    T(M,yt+10,'For Amar Faiq, logo and brand designer',false,10,MUT);yt+=14;
+    T(M,yt+10,dateStr,false,10,MUT);yt+=22;
+    SECTIONS.forEach(function(s,i){
+      if(yt+90>LIM)np();
+      yt+=10;
+      T(M,yt+11,pad(i+1),true,11,RED);T(M+22,yt+11,s.title,true,13,INK);yt+=20;
+      Rule(yt,RULE,.75);yt+=14;
+      s.qs.forEach(function(q){
+        var ql=wrap(q.n+'. '+q.q,true,9.5,CW),a=ans(q),al=a?wrap(a,false,11,CW):['Not answered'];
+        var need=ql.length*13+Math.min(al.length,2)*15+4;
+        if(yt+need>LIM)np();
+        ql.forEach(function(l){T(M,yt+9,l,true,9.5,MUT);yt+=13});yt+=3;
+        al.forEach(function(l){
+          if(yt+15>LIM)np();
+          if(l)T(M,yt+11,l,false,11,a?INK:SOFT);yt+=15;
+        });
+        yt+=11;
+      });
+      yt+=6;
+    });
+    var total=pages.length,foot='Brand brief'+(biz?' · '+biz:'');
+    pages.forEach(function(p,i){
+      cur=p;
+      Rule(PH-M+2,RULE,.5);
+      T(M,PH-M+16,foot.length>70?foot.slice(0,67)+'…':foot,false,8,SOFT);
+      var pg='Page '+(i+1)+' of '+total;T(PW-M-tw(pg,false,8),PH-M+16,pg,false,8,SOFT);
+    });
+    /* assemble the file */
+    var objs=[],off=[],out='%PDF-1.4\n';
+    function add(s){objs.push(s);return objs.length}
+    add('<< /Type /Catalog /Pages 2 0 R >>');
+    add(null);
+    add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    var kids=[];
+    pages.forEach(function(p){
+      var content=p.join('\n');
+      var cid=add('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+      var pid=add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>');
+      kids.push(pid+' 0 R');
+    });
+    objs[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+    var infoId=add('<< /Title ('+pdfEsc('Brand brief'+(biz?' - '+biz:''))+') >>');
+    objs.forEach(function(o,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+    var xr=out.length;
+    out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+    off.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+    out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+    var bytes=new Uint8Array(out.length);for(var i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+    return bytes;
+  }
+  function fileName(){
+    var b=business().normalize?business().normalize('NFD').replace(/[\u0300-\u036f]/g,''):business();
+    b=b.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+    return 'Brand-Brief'+(b?'-'+b:'')+'.pdf';
+  }
+  function downloadPDF(){
+    var st=$('pdfStatus');
+    try{
+      var blob=new Blob([buildPDF()],{type:'application/pdf'}),url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fileName();document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url)},4000);
+      if(st){st.className='status';st.textContent='Your PDF is downloading.'}
+    }catch(e){if(st){st.className='status err';st.textContent="Sorry, the PDF couldn't be made. Please try again."}}
+  }
+
+  load();
+  if(/[?&]sent=1/.test(location.search)){sent=true;view=FINAL;save();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  if(view>FINAL)view=0;
+  view=allowed(view);
+  render(false);
 })();
 </script>
 </body>
