@@ -982,9 +982,6 @@ html body .sec.teaser h2{font-size:clamp(28px,3.4vw,44px);margin:0}
 /* Homepage "Selected work" heading */
 html body .workintro{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
 html body .workintro h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600 !important;color:#fff}
-.allwork{padding:8px 0;font-size:15px;color:#C9CDD6;text-underline-offset:4px}
-.allwork:hover{color:#fff}
-.allwork:focus-visible{outline-color:#fff}
 /* Red buttons: boxy corners. EDIT the 2px (0 = sharp, 10px = rounded). */
 html body .cta-center,html body .top .cta{border-radius:2px}
 /* Logo intro (homepage): the wordmark appears in the centre, then moves into the header */
