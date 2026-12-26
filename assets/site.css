@@ -1000,3 +1000,5 @@ html.intro .top .name{visibility:hidden}
 .rotator .rw.was-on{transform:translateY(-110%)}
 .rotator.run .rw.is-on,.rotator.run .rw.was-on{transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .4s ease}
 html body .hero h1 .rotator *{font-weight:700 !important}
+/* Keep the name and menu on one line on phones about 360px wide */
+@media (min-width:351px) and (max-width:374px){html body .topnav{gap:8px}html body .topnav a{font-size:12.5px}html body .top .name{font-size:19px}}
