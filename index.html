@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^#(services|about)$/.test(location.hash))location.replace("services/index.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <!-- EDIT: page title and description (shown in browser tab and Google) -->
@@ -1010,6 +1011,9 @@ html body .filter-tab{min-height:40px}
 .cform .chip input:hover + span{border-color:#14161A}
 .cform .chip input:checked + span{background:#14161A;border-color:#14161A;color:#fff}
 #msgDialog .x{position:sticky;float:right;top:12px;right:auto;margin:14px 14px -46px 0;width:40px;height:40px}
+.teaser{border-top:1px solid rgba(37,42,66,.14)}
+html body .sec.teaser h2{font-size:clamp(28px,3.4vw,44px);margin:0}
+.teaser-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:20px}
 </style>
 </head>
 <body>
@@ -1017,8 +1021,8 @@ html body .filter-tab{min-height:40px}
   <a class="name" href="#" id="homeLink">amarfaiq</a>
   <nav class="topnav" aria-label="Main">
     <a href="#projects">Work</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
+    <a href="services/index.html">Services</a>
+    <a href="services/index.html#about">About</a>
     <a href="#process">Process</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -1126,44 +1130,12 @@ html body .filter-tab{min-height:40px}
   </ul>
 </section>
 
-<section class="sec dark" id="services" aria-labelledby="servicesTitle">
-  <h2 id="servicesTitle">Services and pricing</h2>
-  <div class="split svc">
+<section class="sec teaser" aria-labelledby="teaserTitle">
+  <div class="split">
+    <h2 id="teaserTitle">Complete Brand Identity<span class="red-dot">.</span></h2>
     <div>
-      <h3 class="svc-name">Complete Brand Identity</h3>
       <p class="sec-lede">A complete visual identity designed around your business, your audience and what makes you different.</p>
-      <p class="price">From BND 1,000</p>
-      <p class="note">Every project has different needs. Final pricing depends on the scope and requirements of your business.</p>
-      <button type="button" class="cta-center" data-open-form="Complete brand identity" aria-haspopup="dialog"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
-    </div>
-    <ol class="deliv" aria-label="What is included">
-      <li><span class="num">01</span> Discovery</li>
-      <li><span class="num">02</span> Creative direction</li>
-      <li><span class="num">03</span> Logo design</li>
-      <li><span class="num">04</span> Brand mockups</li>
-      <li><span class="num">05</span> Brand guidelines</li>
-    </ol>
-  </div>
-  <div class="split redesign">
-    <h3>Logo Redesign</h3>
-    <div>
-      <p>Already have a logo but feel it needs a refresh?</p>
-      <p>I can help refine your existing logo while keeping the parts that make your business recognisable.</p>
-      <p class="note">By enquiry. Pricing depends on the scope of the redesign.</p>
-      <button type="button" class="textlink" data-open-form="Logo redesign" aria-haspopup="dialog">Ask about a redesign</button>
-    </div>
-  </div>
-</section>
-
-<!-- EDIT: your About me page text. -->
-<section class="aboutpage" id="about" aria-labelledby="aboutTitle">
-  <h2 class="ap-title" id="aboutTitle">About me</h2>
-  <div class="ap-grid">
-    <div class="ap-intro"><p class="lead-p">I'm Amar Faiq, an independent logo and brand designer based in Brunei Darussalam.</p></div>
-    <div class="ap-body">
-      <p>Logos are what I love designing most. There's something interesting about taking everything that makes a business unique and turning it into one recognisable mark.</p>
-      <p>I start by listening. I want to understand your business, your story, who you're trying to reach and what makes you different. The design comes after that.</p>
-      <p>My aim is to create an identity that represents your business well, works across different platforms and stays relevant as your business grows.</p>
+      <p class="teaser-links"><a class="cta-center" href="services/index.html">See services and pricing</a><a class="textlink" href="services/index.html#about">About me</a></p>
     </div>
   </div>
 </section>
@@ -1738,7 +1710,7 @@ html body .filter-tab{min-height:40px}
     });
   });
   document.getElementById('homeLink').addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:behavior}); setHash(location.pathname+location.search); });
-  var ids=['projects','identity','services','about','process','faq','contact'];
+  var ids=['projects','identity','process','faq','contact'];
   function spy(){
     var cur='', y=window.innerHeight*0.4;
     ids.forEach(function(id){ var el=document.getElementById(id); if(id==='projects' && window.scrollY<10 && window.innerWidth>=1000) return; if(el && el.getBoundingClientRect().top<=y) cur=id; });
@@ -1798,7 +1770,12 @@ html body .filter-tab{min-height:40px}
   Array.prototype.forEach.call(document.querySelectorAll('[data-open-form]'),function(b){
     b.addEventListener('click',function(){ openForm(b.getAttribute('data-open-form')); });
   });
-  if(location.hash==='#work'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} openForm(); }
+  // Links from the services page: ?type=...#work opens the form with that project type chosen.
+  if(location.hash==='#work'){
+    var type=new URLSearchParams(location.search).get('type');
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    openForm(type);
+  }
   d.querySelector('.x').addEventListener('click',function(){ d.close(); });
   var downOutside=false;
   d.addEventListener('pointerdown',function(e){ downOutside=e.target===d; });
