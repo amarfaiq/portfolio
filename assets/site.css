@@ -993,3 +993,10 @@ html body .preload .pword{position:absolute;left:0;top:0;display:block;white-spa
 .preload.leaving{pointer-events:none}
 .preload.leaving::before{opacity:0}
 html.intro .top .name{visibility:hidden}
+/* Hero headline: the last word slides through a short list. All words share one space, sized to the longest, so nothing moves. */
+.rotator{display:inline-grid;justify-items:start;clip-path:inset(-.04em -.1em -.16em)}
+.rotator .rw{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(110%)}
+.rotator .rw.is-on{opacity:1;transform:none}
+.rotator .rw.was-on{transform:translateY(-110%)}
+.rotator.run .rw.is-on,.rotator.run .rw.was-on{transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .4s ease}
+html body .hero h1 .rotator *{font-weight:700 !important}

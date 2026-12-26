@@ -5,7 +5,7 @@
   if(!box || !root.classList.contains('intro')) { if(box) box.remove(); return; }
   var APPEAR=450, HOLD=550, MOVE=850;
   var word=box.querySelector('.pword'), home=document.querySelector('.top .name'), done=false;
-  function finish(){ if(done) return; done=true; root.classList.remove('intro'); box.remove(); }
+  function finish(){ if(done) return; done=true; root.classList.remove('intro'); box.remove(); window.dispatchEvent(new Event('introdone')); }
   box.addEventListener('click',finish);                    // tap or press a key to skip
   window.addEventListener('keydown',finish,{once:true});
   function start(){
