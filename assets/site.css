@@ -985,3 +985,14 @@ html body .workintro h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weigh
 .allwork{padding:8px 0;font-size:15px;color:#C9CDD6;text-underline-offset:4px}
 .allwork:hover{color:#fff}
 .allwork:focus-visible{outline-color:#fff}
+/* Red buttons: boxy corners. EDIT the 2px (0 = sharp, 10px = rounded). */
+html body .cta-center,html body .top .cta{border-radius:2px}
+/* Logo intro (homepage): the wordmark appears in the centre, then moves into the header */
+.preload{display:none}
+html.intro .preload{display:block;position:fixed;inset:0;z-index:100;overflow:hidden}
+.preload::before{content:"";position:absolute;inset:0;background:#0A0B0F;transition:opacity .7s ease .15s}
+html body .preload .pword{position:absolute;left:0;top:0;display:block;white-space:nowrap;line-height:1.45;letter-spacing:-.02em;color:#fff;font-weight:700 !important;opacity:0;transform-origin:0 0}
+.preload.shown .pword{opacity:1}
+.preload.leaving{pointer-events:none}
+.preload.leaving::before{opacity:0}
+html.intro .top .name{visibility:hidden}

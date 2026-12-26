@@ -16,8 +16,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- EDIT: colours, fonts and layout live in assets/site.css -->
 <link rel="stylesheet" href="assets/site.css">
+<!-- Logo intro. Skipped when arriving from another page of this site, for #links, form links and reduced motion. -->
+<script>
+(function(){
+  var nav=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  var inside=document.referrer.indexOf(location.href.split(/[?#]/)[0].replace(/index\.html$/,''))===0;
+  if(location.hash||location.search||nav==='back_forward'||(nav!=='reload'&&inside)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  var h=document.documentElement; h.classList.add('intro');
+  setTimeout(function(){ h.classList.remove('intro'); },4500);   // safety: never leave the page covered
+})();
+</script>
 </head>
 <body>
+<div class="preload" id="preload" aria-hidden="true"><span class="name pword">amarfaiq</span></div>
 <header class="top">
   <a class="name" href="#" id="homeLink">amarfaiq</a>
   <nav class="topnav" aria-label="Main">
@@ -28,13 +40,14 @@
     <a href="#contact">Contact</a>
   </nav>
 </header>
+<script src="assets/intro.js"></script>
 
 <div class="firstscreen">
 <!-- EDIT: headline and intro text -->
 <section class="hero">
   <div class="hero-main">
     <h1>Logos and brand identities, made with purpose<span class="red-dot">.</span></h1>
-    <p class="lede">I'm Amar Faiq, an independent logo and brand designer based in Brunei Darussalam. I help businesses turn what makes them unique into distinctive, memorable visual identities.</p>
+    <p class="lede">I'm Amar Faiq, an independent logo and brand designer based in Brunei Darussalam. I help businesses get a logo and a look that feel like their own.</p>
     <div class="hero-actions">
       <button type="button" class="cta-center" data-open-form="" aria-haspopup="dialog" id="heroStart"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
       <button type="button" class="seework" id="seeWork"><span>See selected work</span><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 2.5v9M3 7.5l4 4 4-4"/></svg></button>
@@ -71,29 +84,28 @@
   <div class="split">
     <div>
       <h2 id="identityTitle">A brand is more than just a logo<span class="red-dot">.</span></h2>
-      <p class="sec-lede">Your logo is only one part of how people recognise your business. A visual identity brings everything together, giving your business a consistent look wherever people see it.</p>
+      <p class="sec-lede">Your logo is only one part of how people recognise your business. Everything around it matters too.</p>
     </div>
     <div class="prose">
       <h3>What is a visual identity?</h3>
-      <p>A visual identity is how people see and recognise your business.</p>
-      <p>It's the combination of your logo, colours, typography and other visual elements that work together to give your business its own look and feel.</p>
-      <p>Think of it as the face of your business. Wherever people come across your brand, everything should feel connected and recognisable.</p>
+      <p>It's your logo, colours, typography and other visual elements, working together.</p>
+      <p>Think of it as the face of your business. Wherever people come across it, they should be able to tell it's you.</p>
     </div>
   </div>
 
   <h3 class="sub-h" id="why">Why does it matter?</h3>
   <ol class="rows four">
-      <li><h4><span class="num">01</span> Make a good first impression</h4><p>Give people a clear idea of who you are and what your business represents.</p></li>
-      <li><h4><span class="num">02</span> Stay consistent</h4><p>Create a recognisable look across your social media, packaging, signage and other platforms.</p></li>
-      <li><h4><span class="num">03</span> Stand out</h4><p>Build a visual identity that feels different from other businesses in your industry.</p></li>
-      <li><h4><span class="num">04</span> Grow with your business</h4><p>Have a visual system that can be used as your business grows and reaches more people.</p></li>
+      <li><h4><span class="num">01</span> Make a good first impression</h4><p>Give people a clear idea of who you are and what you do.</p></li>
+      <li><h4><span class="num">02</span> Stay consistent</h4><p>Look like the same business on social media, packaging and signs.</p></li>
+      <li><h4><span class="num">03</span> Stand out</h4><p>Look different from other businesses in your industry.</p></li>
+      <li><h4><span class="num">04</span> Grow with your business</h4><p>Use the same identity as you add products and reach more people.</p></li>
   </ol>
 
   <h3 class="sub-h" id="who">Who is it for?</h3>
   <ul class="rows three">
-      <li><h4>Starting a new business?</h4><p>Build a visual identity from the beginning, so you have a clear and consistent look as you introduce your business to the world.</p></li>
-      <li><h4>Already have an established business?</h4><p>Give your brand a fresh look that better represents where your business is today.</p></li>
-      <li><h4>Ready to grow your business?</h4><p>Make sure your visual identity works across new products, platforms and opportunities.</p></li>
+      <li><h4>Starting a new business?</h4><p>Have a clear, consistent look from the day you introduce your business.</p></li>
+      <li><h4>Already have an established business?</h4><p>Give your brand a fresh look that fits where your business is today.</p></li>
+      <li><h4>Ready to grow your business?</h4><p>Make sure your identity still works on new products and platforms.</p></li>
   </ul>
 </section>
 
@@ -118,7 +130,7 @@
       <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">02</span> Creative Direction</h3><p class="desc">We explore the visual direction before designing.</p></div></li>
       <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">03</span> Logo Design</h3><p class="desc">I develop and present logo concepts.</p></div></li>
       <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">04</span> Refinement</h3><p class="desc">We review the design and work through feedback.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">05</span> Mockups</h3><p class="desc">See how your identity works in real-world applications.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">05</span> Mockups</h3><p class="desc">See how your identity looks in real use.</p></div></li>
       <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">06</span> Brand Guidelines</h3><p class="desc">Receive the files and guidelines to use your identity consistently.</p></div></li>
     </ol>
   </div>
@@ -128,11 +140,11 @@
   <div class="split">
     <h2 id="faqTitle">Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>How much does a brand identity cost?</summary><p>My brand identity packages start from BND 1,000. The final price depends on the project scope and requirements.</p></details>
+      <details><summary>How much does a brand identity cost?</summary><p>My complete brand identity service starts from BND 1,000. The final price depends on the scope and requirements of your project.</p></details>
       <details><summary>Can I hire you for just a logo?</summary><p>I focus on complete brand identities rather than standalone logo design. However, I also accept existing logo redesign projects depending on the scope.</p></details>
       <details><summary>How long does a project take?</summary><p>This depends on the project scope. I'll provide an estimated timeline before we begin.</p></details>
       <details><summary>How do revisions work?</summary><p>Most revisions happen during the logo design stage, where we review and refine the chosen direction together.</p></details>
-      <details><summary>Do you work with new businesses?</summary><p>Absolutely. You don't need to have everything figured out before getting in touch. We can work through your ideas together.</p></details>
+      <details><summary>Do you work with new businesses?</summary><p>Yes. Bring your idea, even if it's still rough, and we'll work through it together.</p></details>
       <details><summary>What will I receive at the end?</summary><p>A complete set of final brand files and brand guidelines, based on the agreed project scope.</p></details>
     </div>
   </div>
@@ -141,7 +153,7 @@
 <section class="contactsec" id="contact" aria-labelledby="contactTitle">
   <div class="contact-grid">
     <div class="contact-intro">
-      <h2 id="contactTitle">Let's build something that represents your business<span class="red-dot">.</span></h2>
+      <h2 id="contactTitle">Tell me what you're working on<span class="red-dot">.</span></h2>
       <p class="contact-lede">Whether you're starting something new or giving your existing business a fresh look, I'd love to hear what you have in mind.</p>
       <p class="contact-lede">You don't need to have everything figured out. We can start with a conversation.</p>
       <button type="button" class="cta-center" data-open-form="" aria-haspopup="dialog" id="msgOpen"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
@@ -172,9 +184,9 @@
         </div>
         <div class="cfield"><label for="c-project">Business name (optional)</label><input type="text" id="c-project" name="project" autocomplete="organization"></div>
         <fieldset class="cservices"><legend>Type of project (optional)</legend><div class="chips"><label class="chip"><input type="radio" name="type" value="Complete brand identity"><span>Complete brand identity</span></label><label class="chip"><input type="radio" name="type" value="Logo redesign"><span>Logo redesign</span></label><label class="chip"><input type="radio" name="type" value="Something else"><span>Something else</span></label><label class="chip"><input type="radio" name="type" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-        <div class="cfield"><label for="c-msg">About your business and project <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="message" rows="4" required placeholder="What does your business do, and what would you like help with?"></textarea><p class="ferr" id="ce-msg" hidden></p></div>
-        <fieldset class="cservices"><legend>Budget range (optional)</legend><div class="chips"><label class="chip"><input type="radio" name="budget" value="Under BND 300"><span>Under BND 300</span></label><label class="chip"><input type="radio" name="budget" value="BND 300–999"><span>BND 300–999</span></label><label class="chip"><input type="radio" name="budget" value="BND 1,000–2,000"><span>BND 1,000–2,000</span></label><label class="chip"><input type="radio" name="budget" value="BND 2,000+"><span>BND 2,000+</span></label><label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-        <div class="cfield"><label for="c-time">Preferred timeline (optional)</label><input type="text" id="c-time" name="timeline" placeholder="e.g. In two months, or no rush"></div>
+        <div class="cfield"><label for="c-msg">About your business and project <span class="req" aria-hidden="true">*</span></label><p class="chint" id="c-msg-hint">Tell me a little about your business, what you're looking for and what you'd like help with.</p><textarea id="c-msg" name="message" rows="4" required aria-describedby="c-msg-hint"></textarea><p class="ferr" id="ce-msg" hidden></p></div>
+        <fieldset class="cservices"><legend>Budget range (optional)</legend><div class="chips"><label class="chip"><input type="radio" name="budget" value="Below BND 1,000"><span>Below BND 1,000</span></label><label class="chip"><input type="radio" name="budget" value="BND 1,000–2,000"><span>BND 1,000–2,000</span></label><label class="chip"><input type="radio" name="budget" value="BND 2,000+"><span>BND 2,000+</span></label><label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <div class="cfield"><label for="c-time">Preferred timeline (optional)</label><input type="text" id="c-time" name="timeline" placeholder="e.g. In two months, sometime next year, or no rush."></div>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="cactions"><button type="submit" class="cta-center" id="cSend"><span>Send my enquiry</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button></div>
         <p class="form-msg" id="cMsg" role="status" aria-live="polite"></p>
@@ -355,8 +367,9 @@
   if(!form) return;
   function setErr(field,id,text){
     var box=document.getElementById(id); box.textContent=text; box.hidden=!text;
-    if(text){ field.setAttribute('aria-invalid','true'); field.setAttribute('aria-describedby',id); return field; }
-    field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); return null;
+    var hint=document.getElementById(field.id+'-hint'), ids=hint?hint.id:'';
+    if(text){ field.setAttribute('aria-invalid','true'); field.setAttribute('aria-describedby',(ids+' '+id).trim()); return field; }
+    field.removeAttribute('aria-invalid'); if(ids) field.setAttribute('aria-describedby',ids); else field.removeAttribute('aria-describedby'); return null;
   }
   [['name','ce-name'],['email','ce-email'],['message','ce-msg']].forEach(function(x){
     form.elements[x[0]].addEventListener('input',function(){ setErr(this,x[1],''); if(!form.querySelector('[aria-invalid]')) document.getElementById('cMsg').textContent=''; });
