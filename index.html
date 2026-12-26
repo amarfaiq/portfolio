@@ -50,7 +50,7 @@
     <p class="lede">I'm Amar Faiq, an independent logo and brand designer based in Brunei Darussalam. I help businesses get a logo and a look that feel like their own.</p>
     <div class="hero-actions">
       <button type="button" class="cta-center" data-open-form="" aria-haspopup="dialog" id="heroStart"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
-      <button type="button" class="seework" id="seeWork"><span>See selected work</span><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 2.5v9M3 7.5l4 4 4-4"/></svg></button>
+      <a class="seework" id="seeWork" href="work/index.html"><span>See selected work</span><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg></a>
     </div>
   </div>
   <div class="proofrow">
@@ -318,15 +318,8 @@
 })();
 </script>
 <script>
-// Intro buttons and scroll reveal
+// Scroll reveal
 (function(){
-  function on(id,fn){ var e=document.getElementById(id); if(e) e.addEventListener('click',fn); }
-  // Phones: scroll to the work. Wide screens already show it, so open the project at the front.
-  on('seeWork',function(){
-    var front=document.querySelector('#track .tile.is-active');
-    if(window.innerWidth>=1000 && front){ front.click(); return; }
-    document.getElementById('projects').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  });
   if(!('IntersectionObserver' in window)) return;
   var els=document.querySelectorAll('.workintro,.work,.work-more'), io=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });

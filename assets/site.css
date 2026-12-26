@@ -663,7 +663,7 @@ html body .hero .cta-center{font:inherit;font-size:17px;cursor:pointer}
 html body .hero .cta-center,html body .work-more .cta-center{font-weight:600 !important;font-family:inherit}
 .seework{display:inline-flex;align-items:center;gap:8px;padding:10px 0;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .seework svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
-.seework:hover svg{transform:translateY(2px)}
+.seework:hover svg{transform:translateX(2px)}
 .seework:hover{text-decoration-thickness:2px}
 .seework:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 html body .hero .proofrow{justify-content:flex-start;margin:0;padding-top:16px;border-top:1px solid rgba(37,42,66,.12)}
