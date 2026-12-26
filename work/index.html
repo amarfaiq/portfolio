@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Work – amarfaiq</title>
+<meta name="description" content="Logos, posters and passion projects by Amar Faiq, a logo and brand designer in Brunei Darussalam.">
+<meta property="og:title" content="Work – amarfaiq">
+<meta property="og:description" content="Logos, posters and passion projects by Amar Faiq.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d6ec7c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='40' font-weight='800' text-anchor='middle' fill='%23171B34'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+img{max-width:100%}[hidden]{display:none!important}
+body{display:block;height:auto}
+html body .top{position:sticky;top:0;z-index:5;background:#0A0B0F}
+html body .top .name,html body .topnav a[aria-current]{color:#fff}
+html body .topnav a{color:#B4B9C6}
+html body .topnav a:hover{color:#fff}
+.top a:focus-visible{outline-color:#fff}
+.page{padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px) clamp(56px,8vw,96px)}
+html body .page h1{position:static;margin:0 0 12px;white-space:normal;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
+html body .page .portfolio-filters{flex-wrap:wrap;margin:0 0 28px}
+.grid{--card-pad:12%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(37,42,66,.08),0 10px 24px -12px rgba(37,42,66,.16)}
+.empty{padding:32px 0;color:#5B616B}
+.end{margin-top:56px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="../index.html">amarfaiq</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html" aria-current="true">Work</a>
+    <a href="../services/index.html">Services</a>
+    <a href="../services/index.html#about">About</a>
+    <a href="../index.html#process">Process</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>Work<span class="red-dot">.</span></h1>
+  <div class="portfolio-filters" role="group" aria-label="Filter projects">
+    <button type="button" class="filter-tab is-active" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-tab" data-cat="logos" aria-pressed="false">Logos</button>
+    <button type="button" class="filter-tab" data-cat="posters" aria-pressed="false">Posters</button>
+    <button type="button" class="filter-tab" data-cat="concepts" aria-pressed="false">Passion projects</button>
+    </div>
+  <div class="grid" id="track"></div>
+  <p class="empty" id="empty" hidden>Coming soon. New personal work is on the way.</p>
+  <p class="end"><a class="cta-center" href="../index.html#work">Tell me about your project</a></p>
+</main>
+
+<footer class="site-foot">&copy; 2026 Amar Faiq. All rights reserved.</footer>
+
+<dialog id="caseDialog" aria-label="Case study">
+  <button type="button" class="x" aria-label="Close case study">&times;</button>
+  <div class="case-body"></div>
+</dialog>
+
+<script>window.SITE_BASE='../';</script>
+<script src="../content/projects.js"></script>
+<script src="../assets/projects.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById('track'), tiles=[].slice.call(grid.querySelectorAll('.tile')), tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
+  function open(e){ var t=e.target.closest('.tile'); if(t) openCase(t); }
+  grid.addEventListener('click',open);
+  grid.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(e); } });
+  function show(cat){
+    var n=0;
+    tiles.forEach(function(t){ var on=cat==='all'||t.getAttribute('data-cat')===cat; t.hidden=!on; if(on) n++; });
+    tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
+    document.getElementById('empty').hidden=n>0;
+  }
+  tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
+})();
+</script>
+</body>
+</html>
