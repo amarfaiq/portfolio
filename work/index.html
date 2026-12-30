@@ -22,12 +22,23 @@ html body .topnav a:hover{color:#fff}
 .page{padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px) clamp(56px,8vw,96px)}
 html body .page h1{position:static;margin:0 0 12px;white-space:normal;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
 html body .page .portfolio-filters{flex-wrap:wrap;margin:0 0 28px}
-.grid{--card-pad:12%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
-html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(37,42,66,.08),0 10px 24px -12px rgba(37,42,66,.16)}
 .empty{padding:32px 0;color:#5B616B}
 html body .page .pp,html body .page .pp-head{max-width:1344px;margin-left:0;margin-right:0}
 html body .page .passion{padding:clamp(56px,7vw,96px) 0 0;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(37,42,66,.14)}
-html body .page .grid[hidden] + .empty + .passion{margin-top:0;padding-top:12px;border-top:0}
+html body .page .passion.solo{margin-top:0;padding-top:12px;border-top:0}
+/* Projects use the same side-by-side layout as the passion projects */
+.list .pp{margin-top:var(--pp-gap)}
+.list{--pp-gap:clamp(72px,10vw,144px)}
+.list .pp:first-child{margin-top:clamp(12px,2vw,24px)}
+html body .list .pp .pp-art,html body .passion .pp .pp-art.filled{background:#fff;box-shadow:inset 0 0 0 1px rgba(37,42,66,.1)}
+.list .pp-art,.pp-art.filled{position:relative}
+html body .list .pp-art img,html body .pp-art.filled img{position:absolute;inset:0;margin:auto;width:76%;height:76%;object-fit:contain}
+html body .pp-art.pp-art.photo img{width:88%;height:90%}
+.pp-art.opens,.pp-art.filled{cursor:pointer}
+html body .page .pp h2{font-size:clamp(28px,3.4vw,44px);font-weight:700 !important;line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+html body .pp-open{display:inline-block;margin-top:20px;padding:10px 0;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pp-open:hover{color:var(--red)}
+.pp-open:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 </style>
 </head>
 <body>
@@ -50,7 +61,8 @@ html body .page .grid[hidden] + .empty + .passion{margin-top:0;padding-top:12px;
     <button type="button" class="filter-tab" data-cat="posters" aria-pressed="false">Social Media Post</button>
     <button type="button" class="filter-tab" data-cat="concepts" aria-pressed="false">Passion projects</button>
     </div>
-  <div class="grid" id="track"></div>
+  <div id="track" hidden></div>
+  <div class="list" id="list"></div>
   <p class="empty" id="empty" hidden>Coming soon.</p>
 
 <!-- EDIT: passion projects.
@@ -64,13 +76,14 @@ html body .page .grid[hidden] + .empty + .passion{margin-top:0;padding-top:12px;
   </header>
 
   <article class="pp" aria-labelledby="pp01">
-    <div class="pp-art">
-      <span class="pp-ph">Artwork 01</span><!-- ../assets/passion/01.jpg -->
+    <div class="pp-art photo filled" data-case="Saving the Unemployed">
+      <img src="../assets/migrate/work24.jpg" alt="Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water" loading="lazy">
     </div>
     <div class="pp-text">
       <p class="pp-num">01</p>
       <h3 id="pp01">Saving the Unemployed</h3>
       <p>An experimental creative project that received a Jury Selection Award and was exhibited in Hai Phong, Vietnam.</p>
+      <button type="button" class="pp-open" data-case="Saving the Unemployed">View case study</button>
     </div>
   </article>
 
@@ -121,20 +134,46 @@ html body .page .grid[hidden] + .empty + .passion{margin-top:0;padding-top:12px;
 <script src="../assets/projects.js"></script>
 <script>
 (function(){
-  var grid=document.getElementById('track'), tiles=[].slice.call(grid.querySelectorAll('.tile')), tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
-  function open(e){ var t=e.target.closest('.tile'); if(t) openCase(t); }
-  grid.addEventListener('click',open);
-  grid.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(e); } });
+  var data=(window.SITE_CONTENT||{}).projects||[];
+  var tiles=[].slice.call(document.querySelectorAll('#track .tile')), tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
+  var list=document.getElementById('list'), passion=document.getElementById('passion');
+  // Each tile holds one project's case study. Match it to its details by name.
+  var items=tiles.map(function(t){
+    var title=t.getAttribute('aria-label').split('View case study: ')[1];
+    return {tile:t, p:data.filter(function(p){ return p.title===title; })[0]};
+  }).filter(function(x){ return x.p; });
+  var featured=[].map.call(passion.querySelectorAll('.pp-open[data-case]'),function(b){ return b.getAttribute('data-case'); });
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; }
+  function row(x,n){
+    var p=x.p, c=p.case||{}, a=el('article','pp'), img=x.tile.querySelector('.stage img, .stage svg');
+    var art=el('div','pp-art opens'+(p.stage==='bleed'?' photo':'')), text=el('div','pp-text'), btn=el('button','pp-open','View case study');
+    if(img) art.appendChild(img.cloneNode(true));
+    text.appendChild(el('p','pp-num',('0'+n).slice(-2)+(c.meta?'  ·  '+c.meta:'')));
+    text.appendChild(el('h2','',c.title||p.title));
+    if(c.sections&&c.sections[0]) text.appendChild(el('p','',c.sections[0].text));
+    btn.type='button'; btn.setAttribute('aria-label','View case study: '+p.title);
+    text.appendChild(btn);
+    art.onclick=btn.onclick=function(){ openCase(x.tile); };
+    a.appendChild(art); a.appendChild(text); return a;
+  }
+  [].forEach.call(passion.querySelectorAll('[data-case]'),function(node){
+    node.addEventListener('click',function(){
+      var hit=items.filter(function(x){ return x.p.title===node.getAttribute('data-case'); })[0];
+      if(hit) openCase(hit.tile);
+    });
+  });
   function show(cat){
-    var n=0;
-    tiles.forEach(function(t){ var on=cat==='all'||t.getAttribute('data-cat')===cat; t.hidden=!on; if(on) n++; });
+    // On "All", a project already shown under passion projects is not listed twice.
+    var shown=cat==='concepts'?[]:items.filter(function(x){ return cat==='all' ? featured.indexOf(x.p.title)<0 : x.p.category===cat; });
+    list.textContent='';
+    shown.forEach(function(x,i){ list.appendChild(row(x,i+1)); });
     tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
-    // Passion projects sit under the grid on "All", and on their own under "Passion projects".
-    document.getElementById('passion').hidden=!(cat==='all'||cat==='concepts');
-    grid.hidden=cat==='concepts';
-    document.getElementById('empty').hidden=n>0||cat==='concepts';
+    passion.hidden=!(cat==='all'||cat==='concepts');
+    passion.classList.toggle('solo',cat==='concepts');
+    document.getElementById('empty').hidden=shown.length>0||cat==='concepts';
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
+  show('all');
 })();
 </script>
 </body>
