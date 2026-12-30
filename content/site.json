@@ -199,7 +199,7 @@
         }
       ],
       "brief": "An artwork entered in the 4th ASEAN Graphic Arts Competition and Exhibition, a regional event held every four years for artists from the ten ASEAN countries.",
-      "tag": "Poster",
+      "tag": "Social Media Post",
       "id": "p_saving_the_unemployed",
       "categories": [
         "posters"
@@ -260,7 +260,7 @@
     },
     {
       "id": "posters",
-      "name": "Posters"
+      "name": "Social Media Post"
     },
     {
       "id": "concepts",

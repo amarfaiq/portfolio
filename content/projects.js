@@ -141,7 +141,7 @@ window.SITE_CONTENT = {
    "title": "Saving the Unemployed",
    "category": "posters",
    "name": "Saving the Unemployed",
-   "tag": "Poster",
+   "tag": "Social Media Post",
    "stage": "bleed",
    "image": "work24",
    "imageAlt": "Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water",

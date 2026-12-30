@@ -1002,3 +1002,26 @@ html.intro .top .name{visibility:hidden}
 html body .hero h1 .rotator *{font-weight:700 !important}
 /* Keep the name and menu on one line on phones about 360px wide */
 @media (min-width:351px) and (max-width:374px){html body .topnav{gap:8px}html body .topnav a{font-size:12.5px}html body .top .name{font-size:19px}}
+/* Passion projects (homepage): artwork and text side by side, swapping sides on each project.
+   Phones: artwork first, then text. */
+.passion{--pp-gap:clamp(72px,10vw,144px)}
+.passion .sec-lede{margin:0}
+.pp{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1184px;margin:var(--pp-gap) auto 0}
+.pp-head{max-width:1184px;margin:0 auto}
+.pp-art{width:100%;max-width:600px;aspect-ratio:4/5;background:#E9E8E4;display:grid;place-items:center;justify-self:center;overflow:hidden}
+.pp:nth-of-type(even) .pp-art{background:#E3E5EA}
+.pp-art img{width:100%;height:100%;object-fit:contain;display:block}
+html body .pp-ph{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5B616B}
+html body .pp-num{font-size:14px;font-variant-numeric:tabular-nums;color:#5B616B;letter-spacing:.08em;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(37,42,66,.14)}
+html body .pp h3{font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+.pp-text{width:100%;max-width:600px;justify-self:center}
+.pp-text p:last-child{max-width:34em;font-size:clamp(17px,1.5vw,19px);line-height:1.6;margin:0}
+@media (min-width:860px){
+  .pp{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,6vw,96px);align-items:center}
+  .pp-art{justify-self:start}
+  .pp-text{max-width:420px;justify-self:start}
+  .pp:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .pp:nth-of-type(even) .pp-art{grid-column:2;grid-row:1;justify-self:end}
+  .pp:nth-of-type(even) .pp-text{grid-column:1;grid-row:1;justify-self:end}
+}
+.passion + .sec{border-top:1px solid rgba(37,42,66,.14)}

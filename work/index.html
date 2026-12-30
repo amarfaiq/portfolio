@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Work – amarfaiq</title>
-<meta name="description" content="Logos, posters and passion projects by Amar Faiq, a logo and brand designer in Brunei Darussalam.">
+<meta name="description" content="Logos, social media posts and passion projects by Amar Faiq, a logo and brand designer in Brunei Darussalam.">
 <meta property="og:title" content="Work – amarfaiq">
-<meta property="og:description" content="Logos, posters and passion projects by Amar Faiq.">
+<meta property="og:description" content="Logos, social media posts and passion projects by Amar Faiq.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d6ec7c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='40' font-weight='800' text-anchor='middle' fill='%23171B34'%3Ea%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,11 +44,11 @@ html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;bac
   <div class="portfolio-filters" role="group" aria-label="Filter projects">
     <button type="button" class="filter-tab is-active" data-cat="all" aria-pressed="true">All</button>
     <button type="button" class="filter-tab" data-cat="logos" aria-pressed="false">Logos</button>
-    <button type="button" class="filter-tab" data-cat="posters" aria-pressed="false">Posters</button>
+    <button type="button" class="filter-tab" data-cat="posters" aria-pressed="false">Social Media Post</button>
     <button type="button" class="filter-tab" data-cat="concepts" aria-pressed="false">Passion projects</button>
     </div>
   <div class="grid" id="track"></div>
-  <p class="empty" id="empty" hidden>Coming soon. New personal work is on the way.</p>
+  <p class="empty" id="empty" hidden>Coming soon.</p>
 </main>
 
 <footer class="site-foot">&copy; 2026 Amar Faiq. All rights reserved.</footer>
@@ -71,7 +71,9 @@ html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;bac
     var n=0;
     tiles.forEach(function(t){ var on=cat==='all'||t.getAttribute('data-cat')===cat; t.hidden=!on; if(on) n++; });
     tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
-    document.getElementById('empty').hidden=n>0;
+    var empty=document.getElementById('empty'); empty.hidden=n>0;
+    if(cat==='concepts') empty.innerHTML='My passion projects are on the <a href="../index.html#passion">homepage</a>.';
+    else empty.textContent='Coming soon.';
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
 })();
