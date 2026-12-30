@@ -30,7 +30,7 @@ html body .page .passion.solo{margin-top:0;padding-top:12px;border-top:0}
 .list .pp{margin-top:var(--pp-gap)}
 .list{--pp-gap:clamp(72px,10vw,144px)}
 .list .pp:first-child{margin-top:clamp(12px,2vw,24px)}
-html body .list .pp .pp-art,html body .passion .pp .pp-art.filled{background:#fff;box-shadow:inset 0 0 0 1px rgba(37,42,66,.1)}
+html body .list .pp .pp-art.opens,html body .passion .pp .pp-art.filled{background:#fff;box-shadow:inset 0 0 0 1px rgba(37,42,66,.1)}
 .list .pp-art,.pp-art.filled{position:relative}
 html body .list .pp-art img,html body .pp-art.filled img{position:absolute;inset:0;margin:auto;width:76%;height:76%;object-fit:contain}
 html body .pp-art.pp-art.photo img{width:88%;height:90%}
@@ -162,15 +162,27 @@ html body .pp-open{display:inline-block;margin-top:20px;padding:10px 0;backgroun
       if(hit) openCase(hit.tile);
     });
   });
+  // EDIT: projects that have no artwork yet. Each shows a placeholder and its name.
+  // When a project is ready, add it to content/projects.js and remove it from this list.
+  var soon=[{category:'posters', name:'Guardian'}];
+  function soonRow(x,n){
+    var a=el('article','pp'), art=el('div','pp-art'), text=el('div','pp-text');
+    art.appendChild(el('span','pp-ph','Artwork'));
+    text.appendChild(el('p','pp-num',('0'+n).slice(-2)));
+    text.appendChild(el('h2','',x.name));
+    a.appendChild(art); a.appendChild(text); return a;
+  }
   function show(cat){
     // On "All", a project already shown under passion projects is not listed twice.
     var shown=cat==='concepts'?[]:items.filter(function(x){ return cat==='all' ? featured.indexOf(x.p.title)<0 : x.p.category===cat; });
+    var waiting=soon.filter(function(x){ return cat==='all'||x.category===cat; });
     list.textContent='';
     shown.forEach(function(x,i){ list.appendChild(row(x,i+1)); });
+    waiting.forEach(function(x,i){ list.appendChild(soonRow(x,shown.length+i+1)); });
     tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
     passion.hidden=!(cat==='all'||cat==='concepts');
     passion.classList.toggle('solo',cat==='concepts');
-    document.getElementById('empty').hidden=shown.length>0||cat==='concepts';
+    document.getElementById('empty').hidden=list.children.length>0||cat==='concepts';
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
   show('all');
