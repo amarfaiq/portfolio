@@ -1024,3 +1024,7 @@ html body .pp h3{font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacin
   .pp:nth-of-type(even) .pp-art{grid-column:2;grid-row:1;justify-self:end}
   .pp:nth-of-type(even) .pp-text{grid-column:1;grid-row:1;justify-self:end}
 }
+
+/* Red full stops are round, like the dot after amarfaiq */
+html body .red-dot{position:relative;color:transparent !important}
+html body .red-dot::after{content:"";position:absolute;left:.04em;bottom:.21em;width:.22em;height:.22em;border-radius:50%;background:var(--red,#CF0425)}
