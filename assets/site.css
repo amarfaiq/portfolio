@@ -1002,7 +1002,7 @@ html.intro .top .name{visibility:hidden}
 html body .hero h1 .rotator *{font-weight:700 !important}
 /* Keep the name and menu on one line on phones about 360px wide */
 @media (min-width:351px) and (max-width:374px){html body .topnav{gap:8px}html body .topnav a{font-size:12.5px}html body .top .name{font-size:19px}}
-/* Passion projects (homepage): artwork and text side by side, swapping sides on each project.
+/* Passion projects (Work page): artwork and text side by side, swapping sides on each project.
    Phones: artwork first, then text. */
 .passion{--pp-gap:clamp(72px,10vw,144px)}
 .passion .sec-lede{margin:0}
@@ -1024,4 +1024,3 @@ html body .pp h3{font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacin
   .pp:nth-of-type(even) .pp-art{grid-column:2;grid-row:1;justify-self:end}
   .pp:nth-of-type(even) .pp-text{grid-column:1;grid-row:1;justify-self:end}
 }
-.passion + .sec{border-top:1px solid rgba(37,42,66,.14)}

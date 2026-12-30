@@ -25,6 +25,9 @@ html body .page .portfolio-filters{flex-wrap:wrap;margin:0 0 28px}
 .grid{--card-pad:12%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
 html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;background:#fff;border-radius:20px;box-shadow:0 0 0 1px rgba(37,42,66,.08),0 10px 24px -12px rgba(37,42,66,.16)}
 .empty{padding:32px 0;color:#5B616B}
+html body .page .pp,html body .page .pp-head{max-width:1344px;margin-left:0;margin-right:0}
+html body .page .passion{padding:clamp(56px,7vw,96px) 0 0;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(37,42,66,.14)}
+html body .page .grid[hidden] + .empty + .passion{margin-top:0;padding-top:12px;border-top:0}
 </style>
 </head>
 <body>
@@ -49,6 +52,61 @@ html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;bac
     </div>
   <div class="grid" id="track"></div>
   <p class="empty" id="empty" hidden>Coming soon.</p>
+
+<!-- EDIT: passion projects.
+     To add artwork: put the file in assets/passion/ and replace that project's
+     <span class="pp-ph">...</span> with <img src="../assets/passion/01.jpg" alt="describe the artwork" loading="lazy">.
+     Best size: 1600 x 2000 px (4:5). Other shapes are shown whole, never cropped. -->
+<section class="sec passion" id="passion" aria-labelledby="passionTitle">
+  <header class="pp-head">
+    <h2 id="passionTitle">Welcome to my personal passion project<span class="red-dot">.</span></h2>
+    <p class="sec-lede">This is my work that I make purely for fun and explore new ideas.</p>
+  </header>
+
+  <article class="pp" aria-labelledby="pp01">
+    <div class="pp-art">
+      <span class="pp-ph">Artwork 01</span><!-- ../assets/passion/01.jpg -->
+    </div>
+    <div class="pp-text">
+      <p class="pp-num">01</p>
+      <h3 id="pp01">Saving the Unemployed</h3>
+      <p>An experimental creative project that received a Jury Selection Award and was exhibited in Hai Phong, Vietnam.</p>
+    </div>
+  </article>
+
+  <article class="pp" aria-labelledby="pp02">
+    <div class="pp-art">
+      <span class="pp-ph">Artwork 02</span><!-- ../assets/passion/02.jpg -->
+    </div>
+    <div class="pp-text">
+      <p class="pp-num">02</p>
+      <h3 id="pp02">Alai Budiman</h3>
+      <p>My personal take on redesigning Awang Budiman, Brunei's SEA Games mascot. What started as a redesign exploration has since evolved into my own social media character.</p>
+    </div>
+  </article>
+
+  <article class="pp" aria-labelledby="pp03">
+    <div class="pp-art">
+      <span class="pp-ph">Artwork 03</span><!-- ../assets/passion/03.jpg -->
+    </div>
+    <div class="pp-text">
+      <p class="pp-num">03</p>
+      <h3 id="pp03">Hari Raya Sampul&nbsp;&mdash; Hijau Gradient</h3>
+      <p>A Hari Raya sampul design exploring gradients, colour and festive visual expression.</p>
+    </div>
+  </article>
+
+  <article class="pp" aria-labelledby="pp04">
+    <div class="pp-art">
+      <span class="pp-ph">Artwork 04</span><!-- ../assets/passion/04.jpg -->
+    </div>
+    <div class="pp-text">
+      <p class="pp-num">04</p>
+      <h3 id="pp04">Hari Raya Sampul&nbsp;&mdash; Social Media Safety</h3>
+      <p>A Hari Raya sampul design inspired by the importance of staying safe and responsible on social media.</p>
+    </div>
+  </article>
+</section>
 </main>
 
 <footer class="site-foot">&copy; 2026 Amar Faiq. All rights reserved.</footer>
@@ -71,9 +129,10 @@ html body .grid .tile{width:auto;height:auto;max-width:none;aspect-ratio:4/5;bac
     var n=0;
     tiles.forEach(function(t){ var on=cat==='all'||t.getAttribute('data-cat')===cat; t.hidden=!on; if(on) n++; });
     tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
-    var empty=document.getElementById('empty'); empty.hidden=n>0;
-    if(cat==='concepts') empty.innerHTML='My passion projects are on the <a href="../index.html#passion">homepage</a>.';
-    else empty.textContent='Coming soon.';
+    // Passion projects sit under the grid on "All", and on their own under "Passion projects".
+    document.getElementById('passion').hidden=!(cat==='all'||cat==='concepts');
+    grid.hidden=cat==='concepts';
+    document.getElementById('empty').hidden=n>0||cat==='concepts';
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
 })();

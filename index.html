@@ -136,61 +136,6 @@
   </div>
 </section>
 
-<!-- EDIT: passion projects.
-     To add artwork: put the file in assets/passion/ and replace that project's
-     <span class="pp-ph">...</span> with <img src="assets/passion/01.jpg" alt="describe the artwork" loading="lazy">.
-     Best size: 1600 x 2000 px (4:5). Other shapes are shown whole, never cropped. -->
-<section class="sec passion" id="passion" aria-labelledby="passionTitle">
-  <header class="pp-head">
-    <h2 id="passionTitle">Welcome to my personal passion project<span class="red-dot">.</span></h2>
-    <p class="sec-lede">This is my work that I make purely for fun and explore new ideas.</p>
-  </header>
-
-  <article class="pp" aria-labelledby="pp01">
-    <div class="pp-art">
-      <span class="pp-ph">Artwork 01</span><!-- assets/passion/01.jpg -->
-    </div>
-    <div class="pp-text">
-      <p class="pp-num">01</p>
-      <h3 id="pp01">Saving the Unemployed</h3>
-      <p>An experimental creative project that received a Jury Selection Award and was exhibited in Hai Phong, Vietnam.</p>
-    </div>
-  </article>
-
-  <article class="pp" aria-labelledby="pp02">
-    <div class="pp-art">
-      <span class="pp-ph">Artwork 02</span><!-- assets/passion/02.jpg -->
-    </div>
-    <div class="pp-text">
-      <p class="pp-num">02</p>
-      <h3 id="pp02">Alai Budiman</h3>
-      <p>My personal take on redesigning Awang Budiman, Brunei's SEA Games mascot. What started as a redesign exploration has since evolved into my own social media character.</p>
-    </div>
-  </article>
-
-  <article class="pp" aria-labelledby="pp03">
-    <div class="pp-art">
-      <span class="pp-ph">Artwork 03</span><!-- assets/passion/03.jpg -->
-    </div>
-    <div class="pp-text">
-      <p class="pp-num">03</p>
-      <h3 id="pp03">Hari Raya Sampul&nbsp;&mdash; Hijau Gradient</h3>
-      <p>A Hari Raya sampul design exploring gradients, colour and festive visual expression.</p>
-    </div>
-  </article>
-
-  <article class="pp" aria-labelledby="pp04">
-    <div class="pp-art">
-      <span class="pp-ph">Artwork 04</span><!-- assets/passion/04.jpg -->
-    </div>
-    <div class="pp-text">
-      <p class="pp-num">04</p>
-      <h3 id="pp04">Hari Raya Sampul&nbsp;&mdash; Social Media Safety</h3>
-      <p>A Hari Raya sampul design inspired by the importance of staying safe and responsible on social media.</p>
-    </div>
-  </article>
-</section>
-
 <section class="sec" id="faq" aria-labelledby="faqTitle">
   <div class="split">
     <h2 id="faqTitle">Frequently asked questions</h2>
@@ -398,7 +343,7 @@
     });
   });
   document.getElementById('homeLink').addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:behavior}); setHash(location.pathname+location.search); });
-  var ids=['projects','identity','process','passion','faq','contact'];
+  var ids=['projects','identity','process','faq','contact'];
   function spy(){
     var cur='', y=window.innerHeight*0.4;
     ids.forEach(function(id){ var el=document.getElementById(id); if(id==='projects' && window.scrollY<10 && window.innerWidth>=1000) return; if(el && el.getBoundingClientRect().top<=y) cur=id; });
