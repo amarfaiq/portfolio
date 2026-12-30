@@ -23,7 +23,14 @@ html body .topnav a:hover{color:#fff}
 html body .page h1{position:static;margin:0 0 12px;white-space:normal;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
 html body .page .portfolio-filters{flex-wrap:wrap;margin:0 0 28px}
 .empty{padding:32px 0;color:#5B616B}
-html body .page .pp,html body .page .pp-head{max-width:1344px;margin-left:0;margin-right:0}
+html body .page .pp,html body .page .pp-head{max-width:none;margin-left:0;margin-right:0}
+/* Laptop and desktop: two equal halves, artwork flush with the left or right page edge (in line with the logo and menu),
+   text centred in the other half. Artwork grows with the screen but always fits its height. */
+@media (min-width:860px){
+  html body .page .pp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  html body .page .pp .pp-art{max-width:min(760px,max(420px,calc((100vh - 180px) * .8)))}
+  html body .page .pp .pp-text{justify-self:center;max-width:460px}
+}
 html body .page .passion{padding:clamp(56px,7vw,96px) 0 0;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(37,42,66,.14)}
 html body .page .passion.solo{margin-top:0;padding-top:12px;border-top:0}
 /* Projects use the same side-by-side layout as the passion projects */
