@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design process – amarfaiq</title>
+<meta name="description" content="Six steps from the first conversation to your final files: how Amar Faiq designs a brand identity.">
+<meta property="og:title" content="Design process – amarfaiq">
+<meta property="og:description" content="Six steps from the first conversation to your final files.">
+<link rel="icon" href="../assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+html,html body{background:#0A0B0F}
+html body .processsec h1{margin:0 0 20px;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.035em;font-weight:700 !important;color:#fff}
+.process-end{margin:clamp(48px,6vw,72px) 0 0;text-align:center}
+.topnav a[aria-current="page"]{color:#fff}
+.topnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--red)}
+.topnav a{position:relative}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="../index.html">ama<span style="margin-right:.035em;font-weight:inherit!important">r</span>faiq</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../work/index.html">Work</a>
+    <a href="../services/index.html">Services</a>
+    <a href="../services/index.html#about">About</a>
+    <a href="index.html" aria-current="page">Process</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="processsec" id="process" aria-labelledby="processTitle">
+  <div class="process-grid">
+    <div class="process-intro">
+      <h1 id="processTitle">Design process</h1>
+      <p class="process-lede">Six steps from the first conversation to your final files. Most revisions happen during the logo design stage.</p>
+    </div>
+    <ol class="tl" id="timeline" aria-label="Design process, six steps">
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">01</span> Discovery</h3><p class="desc">We talk about your business, goals and what you need.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">02</span> Creative Direction</h3><p class="desc">We explore the visual direction before designing.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">03</span> Logo Design</h3><p class="desc">I develop and present logo concepts.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">04</span> Refinement</h3><p class="desc">We review the design and work through feedback.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">05</span> Mockups</h3><p class="desc">See how your identity looks in real use.</p></div></li>
+      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">06</span> Brand Guidelines</h3><p class="desc">Receive the files and guidelines to use your identity consistently.</p></div></li>
+    </ol>
+  </div>
+  <p class="process-end"><a class="cta-center" href="../index.html#work">Tell me about your project</a></p>
+</section>
+</main>
+
+<footer class="site-foot">&copy; 2026 Amar Faiq. All rights reserved.</footer>
+<script>
+// Process timeline: nodes fill and the line draws as you scroll
+(function(){
+  var tl=document.getElementById('timeline'); if(!tl) return;
+  var steps=Array.prototype.slice.call(tl.querySelectorAll('.step'));
+  function update(){
+    var end=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4, line=end?Infinity:window.innerHeight*0.7, last=null;   // all steps fill at the bottom of the page
+    steps.forEach(function(st){
+      var n=st.querySelector('.node'), on=n.getBoundingClientRect().top<line;
+      st.classList.toggle('on',on); if(on) last=n;
+    });
+    var p=last?last.getBoundingClientRect().top+7-tl.getBoundingClientRect().top-(parseFloat(getComputedStyle(tl,'::before').top)||8):0;
+    tl.style.setProperty('--p',Math.max(0,p)+'px');
+  }
+  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+})();
+</script>
+</body>
+</html>

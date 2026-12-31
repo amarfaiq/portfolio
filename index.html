@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if(/^#(services|about)$/.test(location.hash))location.replace("services/index.html"+location.hash)</script>
+<script>if(/^#(services|about)$/.test(location.hash))location.replace("services/index.html"+location.hash);if(location.hash==="#process")location.replace("process/index.html")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <!-- EDIT: page title and description (shown in browser tab and Google) -->
@@ -38,7 +38,7 @@
     <a href="work/index.html">Work</a>
     <a href="services/index.html">Services</a>
     <a href="services/index.html#about">About</a>
-    <a href="#process">Process</a>
+    <a href="process/index.html">Process</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -81,34 +81,28 @@
 
 </div><!-- /firstscreen -->
 
-<!-- EDIT: understanding visual identity -->
+<!-- EDIT: brand identity education. The pictures show one real identity (41st National Day). -->
 <section class="sec idsec" id="identity" aria-labelledby="identityTitle">
-  <div class="split">
-    <div>
-      <h2 id="identityTitle">A brand is more than just a logo<span class="red-dot">.</span></h2>
-      <p class="sec-lede">Your logo is only one part of how people recognise your business. Everything around it matters too.</p>
-    </div>
-    <div class="prose">
-      <h3>What is a visual identity?</h3>
-      <p>It's your logo, colours, typography and other visual elements, working together.</p>
-      <p>Think of it as the face of your business. Wherever people come across it, they should be able to tell it's you.</p>
-    </div>
+  <div class="id-head">
+    <h2 id="identityTitle">Your business deserves more than just a logo<span class="red-dot">.</span></h2>
+    <p class="sec-lede">A visual identity gives your business a look, a feel and a way to be recognised.</p>
   </div>
-
-  <h3 class="sub-h" id="why">Why does it matter?</h3>
-  <ol class="rows four">
-      <li><h4><span class="num">01</span> Make a good first impression</h4><p>Give people a clear idea of who you are and what you do.</p></li>
-      <li><h4><span class="num">02</span> Stay consistent</h4><p>Look like the same business on social media, packaging and signs.</p></li>
-      <li><h4><span class="num">03</span> Stand out</h4><p>Look different from other businesses in your industry.</p></li>
-      <li><h4><span class="num">04</span> Grow with your business</h4><p>Use the same identity as you add products and reach more people.</p></li>
-  </ol>
-
-  <h3 class="sub-h" id="who">Who is it for?</h3>
-  <ul class="rows three">
-      <li><h4>Starting a new business?</h4><p>Have a clear, consistent look from the day you introduce your business.</p></li>
-      <li><h4>Already have an established business?</h4><p>Give your brand a fresh look that fits where your business is today.</p></li>
-      <li><h4>Ready to grow your business?</h4><p>Make sure your identity still works on new products and platforms.</p></li>
-  </ul>
+  <div class="id-grid">
+    <figure class="id-show">
+      <div class="id-shots">
+        <img class="id-logo" src="assets/migrate/bn41.png" width="668" height="1100" alt="41st National Day of Brunei Darussalam logo" loading="lazy">
+        <img src="assets/migrate/bn41-photo1.jpg" width="800" height="1067" alt="The logo on a large banner behind marching contingents at the National Day celebration" loading="lazy">
+        <img class="id-wide" src="assets/migrate/bn41-photo2.jpg" width="1000" height="750" alt="The logo and theme lettering on the giant banner at the celebration venue" loading="lazy">
+        <img class="id-wide" src="assets/migrate/bn41-aerial.jpg" width="1800" height="916" alt="The logo formed on the ceremony field, seen from the air" loading="lazy">
+      </div>
+      <figcaption>41st National Day of Brunei Darussalam</figcaption>
+    </figure>
+    <ol class="id-points">
+      <li><span class="id-num" aria-hidden="true">01</span><h3>Be recognisable</h3><p>Create a look people can recognise and associate with your business, wherever they come across it.</p></li>
+      <li><span class="id-num" aria-hidden="true">02</span><h3>Stay consistent</h3><p>Bring your logo, colours, typography and other elements together so everything feels connected.</p></li>
+      <li><span class="id-num" aria-hidden="true">03</span><h3>Feel like your own</h3><p>Reflect your business's personality through visuals that communicate what makes it different.</p></li>
+    </ol>
+  </div>
 </section>
 
 <section class="sec teaser" aria-labelledby="teaserTitle">
@@ -118,23 +112,6 @@
       <p class="sec-lede">A complete visual identity designed around your business, your audience and what makes you different.</p>
       <p class="teaser-links"><a class="cta-center" href="services/index.html">See services and pricing</a><a class="textlink" href="services/index.html#about">About me</a></p>
     </div>
-  </div>
-</section>
-
-<section class="processsec" id="process" aria-labelledby="processTitle">
-  <div class="process-grid">
-    <div class="process-intro">
-      <h2 id="processTitle">Design process</h2>
-      <p class="process-lede">Six steps from the first conversation to your final files. Most revisions happen during the logo design stage.</p>
-    </div>
-    <ol class="tl" id="timeline" aria-label="Design process, six steps">
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">01</span> Discovery</h3><p class="desc">We talk about your business, goals and what you need.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">02</span> Creative Direction</h3><p class="desc">We explore the visual direction before designing.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">03</span> Logo Design</h3><p class="desc">I develop and present logo concepts.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">04</span> Refinement</h3><p class="desc">We review the design and work through feedback.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">05</span> Mockups</h3><p class="desc">See how your identity looks in real use.</p></div></li>
-      <li class="step"><span class="node" aria-hidden="true"></span><div class="step-body"><h3><span class="num">06</span> Brand Guidelines</h3><p class="desc">Receive the files and guidelines to use your identity consistently.</p></div></li>
-    </ol>
   </div>
 </section>
 
@@ -345,7 +322,7 @@
     });
   });
   document.getElementById('homeLink').addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:behavior}); setHash(location.pathname+location.search); });
-  var ids=['projects','identity','process','faq','contact'];
+  var ids=['projects','identity','faq','contact'];
   function spy(){
     var cur='', y=window.innerHeight*0.4;
     ids.forEach(function(id){ var el=document.getElementById(id); if(id==='projects' && window.scrollY<10 && window.innerWidth>=1000) return; if(el && el.getBoundingClientRect().top<=y) cur=id; });
@@ -416,23 +393,6 @@
   var downOutside=false;
   d.addEventListener('pointerdown',function(e){ downOutside=e.target===d; });
   d.addEventListener('click',function(e){ if(e.target===d && downOutside) d.close(); });
-})();
-</script>
-<script>
-// Process timeline: nodes fill and the line draws as you scroll
-(function(){
-  var tl=document.getElementById('timeline'); if(!tl) return;
-  var steps=Array.prototype.slice.call(tl.querySelectorAll('.step'));
-  function update(){
-    var line=window.innerHeight*0.7, last=null;
-    steps.forEach(function(st){
-      var n=st.querySelector('.node'), on=n.getBoundingClientRect().top<line;
-      st.classList.toggle('on',on); if(on) last=n;
-    });
-    var p=last?last.getBoundingClientRect().top+7-tl.getBoundingClientRect().top-(parseFloat(getComputedStyle(tl,'::before').top)||8):0;
-    tl.style.setProperty('--p',Math.max(0,p)+'px');
-  }
-  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
 })();
 </script>
 <script>
