@@ -1033,7 +1033,8 @@ html body .red-dot::after{content:"";position:absolute;left:.04em;bottom:.21em;w
 html body .sec.idsec{padding-top:clamp(80px,11vw,160px);padding-bottom:clamp(72px,9vw,128px)}
 .id-head{text-align:center;margin:0 auto clamp(56px,7vw,104px)}
 html body .sec .id-head h2{max-width:13em;margin:0 auto 24px;font-size:clamp(38px,6vw,84px);line-height:1.02}
-.id-head .sec-lede{max-width:30em;margin:0 auto}
+.id-head .sec-lede{max-width:46em;margin:0 auto;text-wrap:balance}
+.id-head .sec-lede span{display:block}   /* one sentence per line */
 .id-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .id-show{margin:0;min-width:0}
 .id-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
