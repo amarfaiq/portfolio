@@ -1050,3 +1050,33 @@ html body .id-points h3{margin:0 0 10px;font-size:clamp(24px,2.4vw,32px);line-he
 .id-points p{max-width:30em;margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.6}
 @media (min-width:900px){.id-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,7vw,112px);align-items:center}}
 #faq{border-top:1px solid rgba(37,42,66,.14)}
+
+/* ===== Contact: centred ===== */
+html body .contactsec{padding-top:clamp(80px,11vw,152px);padding-bottom:clamp(64px,8vw,112px);text-align:center}
+.contact-centre{max-width:1040px;margin:0 auto}
+.contact-label{margin:0 0 24px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#FF5A70}
+html body .contactsec h2{margin:0 0 28px;font-size:clamp(38px,6.4vw,88px);line-height:1.02;letter-spacing:-.04em}
+.contactsec h2>span{display:block;text-wrap:balance}
+html body .contactsec h2>span{font-weight:700 !important}
+html body .contactsec .contact-lede{max-width:30em;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.55}
+.contact-ways{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(48px,6vw,80px) 0 clamp(40px,5vw,56px);padding:0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.contact-ways li+li{border-top:1px solid rgba(255,255,255,.14)}
+.contact-ways a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;color:#F4F5F7;text-decoration:none;transition:color .18s ease}
+.contact-ways .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9097A6}
+.contact-ways .v{font-size:clamp(18px,1.7vw,22px);overflow-wrap:anywhere}
+.contact-ways a:hover{color:#FF5A70}
+.contact-ways a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (min-width:800px){.contact-ways{grid-template-columns:1.3fr 1fr 1fr}.contact-ways li+li{border-top:0;border-left:1px solid rgba(255,255,255,.14)}}
+html body .contactsec #msgOpen{padding:18px 40px;font-size:18px}
+.contactsec .unsure{margin-top:22px}
+#msgDialog h3{padding-left:64px;padding-right:64px;text-align:center}
+#msgDialog .cactions{justify-content:center}
+#msgDialog .form-msg,#msgDialog .cthanks{text-align:center}
+/* ===== FAQ: compact ===== */
+html body #faq{padding-top:clamp(40px,4.5vw,60px);padding-bottom:clamp(40px,4.5vw,60px)}
+html body #faq h2{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.025em}
+#faq .split{gap:18px}
+#faq .faq summary{padding:11px 0;font-size:16px;line-height:1.4;min-height:46px;box-sizing:border-box}
+#faq .faq summary::after{font-size:19px}
+#faq .faq details p{margin:0;padding:0 0 14px;font-size:15.5px;line-height:1.55}
+@media (min-width:900px){#faq .split{gap:18px clamp(48px,8vw,128px)}#faq h2{padding-top:10px}}

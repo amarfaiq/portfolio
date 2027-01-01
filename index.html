@@ -130,23 +130,17 @@
 </section>
 
 <section class="contactsec" id="contact" aria-labelledby="contactTitle">
-  <div class="contact-grid">
-    <div class="contact-intro">
-      <h2 id="contactTitle">Tell me what you're working on<span class="red-dot">.</span></h2>
-      <p class="contact-lede">Whether you're starting something new or giving your existing business a fresh look, I'd love to hear what you have in mind.</p>
-      <p class="contact-lede">You don't need to have everything figured out. We can start with a conversation.</p>
-      <button type="button" class="cta-center" data-open-form="" aria-haspopup="dialog" id="msgOpen"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
-      <p class="unsure">Not sure where to start? <a href="briefsheet/" id="guideGo">Answer a few questions first</a></p>
-    </div>
-    <div class="contact-side">
-      <ul class="contact-links">
-        <li><a href="https://www.threads.com/@_amarfaiq"><span>Threads</span><span class="h">@_amarfaiq <i aria-hidden="true"><svg class="arr" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></i></span></a></li>
-        <li><a href="https://www.youtube.com/@amarfaiqofficial"><span>YouTube</span><span class="h">@amarfaiqofficial <i aria-hidden="true"><svg class="arr" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></i></span></a></li>
-        <li><button type="button" class="rowlink" id="copyMail" data-email="amarfaiq.co@gmail.com" aria-label="Copy email address amarfaiq.co@gmail.com"><span>Email</span><span class="h"><span class="addr">amarfaiq.co@gmail.com</span> <span class="hint" id="copyHint"></span></span></button></li>
-      </ul>
-      <span class="sr-only" id="copyLive" role="status" aria-live="polite"></span>
-    </div>
-
+  <div class="contact-centre">
+    <p class="contact-label">Let's work together</p>
+    <h2 id="contactTitle"><span>Have something in mind?</span> <span>Let's make it happen<span class="red-dot">.</span></span></h2>
+    <p class="contact-lede">Whether you're starting something new or looking to give your business a fresh identity, I'd love to hear about it.</p>
+    <ul class="contact-ways">
+      <li><a href="mailto:amarfaiq.co@gmail.com"><span class="k">Email</span><span class="v">amarfaiq.co@gmail.com</span></a></li>
+      <li><a href="https://www.threads.com/@_amarfaiq"><span class="k">Threads</span><span class="v">@_amarfaiq</span></a></li>
+      <li><a href="https://www.youtube.com/@amarfaiqofficial"><span class="k">YouTube</span><span class="v">@amarfaiqofficial</span></a></li>
+    </ul>
+    <button type="button" class="cta-center" data-open-form="" aria-haspopup="dialog" id="msgOpen"><span>Tell me about your project</span><svg class="cta-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3.5 10.5 10.5 3.5M4.5 3.5h6v6"/></svg></button>
+    <p class="unsure">Not sure where to start? <a href="briefsheet/" id="guideGo">Answer a few questions first</a></p>
   </div>
 </section>
 
@@ -263,27 +257,6 @@
   // Enquiries are sent to FORM_EMAIL through the free FormSubmit service (formsubmit.co).
   // EDIT: FORM_EMAIL is where the enquiries arrive.
   var FORM_EMAIL = 'amarfaiq.co@gmail.com';
-</script>
-<script>
-  // Footer: click the email to copy it
-  (function(){
-    var b = document.getElementById('copyMail'), hint = document.getElementById('copyHint'), live = document.getElementById('copyLive'), t;
-    if (!b) return;
-    function done(ok){
-      hint.textContent = ok ? 'Copied' : 'Copy failed';
-      live.textContent = ok ? 'Email address copied' : 'Could not copy the email address';
-      clearTimeout(t); t = setTimeout(function(){ hint.textContent = ''; live.textContent = ''; }, 2200);
-    }
-    function legacy(txt){
-      try { var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly',''); a.style.position = 'fixed'; a.style.opacity = '0';
-        document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); document.body.removeChild(a); return ok; } catch (e) { return false; }
-    }
-    b.addEventListener('click', function(){
-      var txt = b.getAttribute('data-email');
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(legacy(txt)); });
-      else done(legacy(txt));
-    });
-  })();
 </script>
 
 
