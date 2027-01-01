@@ -1087,3 +1087,4 @@ html body .firstscreen #seeWork{font-size:14px;min-height:44px;align-items:cente
 html body .workintro{justify-content:center;text-align:center}
 html body .workintro h2{font-size:21px}
 @media (min-width:1000px){html body .firstscreen .workintro h2{font-size:calc(clamp(24px,2.4vw,36px) - 1px)}}
+html body .firstscreen a#heroStart{display:inline-flex;text-decoration:none;color:#fff}
