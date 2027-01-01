@@ -1080,3 +1080,6 @@ html body #faq h2{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;let
 #faq .faq summary::after{font-size:19px}
 #faq .faq details p{margin:0;padding:0 0 14px;font-size:15.5px;line-height:1.55}
 @media (min-width:900px){#faq .split{gap:18px clamp(48px,8vw,128px)}#faq h2{padding-top:10px}}
+/* Hero: smaller buttons (text 5px smaller; still 44px tall to tap) */
+html body .firstscreen #heroStart{font-size:12px;padding:12px 22px;min-height:44px}
+html body .firstscreen #seeWork{font-size:11px;min-height:44px;align-items:center}
