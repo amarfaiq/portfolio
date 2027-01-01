@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hash==="#about")location.replace("../about/index.html")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Services and about – amarfaiq</title>
+<title>Services – amarfaiq</title>
 <meta name="description" content="Complete brand identity design from BND 1,000 and logo redesign by enquiry, from Amar Faiq, an independent logo and brand designer in Brunei Darussalam.">
-<meta property="og:title" content="Services and about – amarfaiq">
+<meta property="og:title" content="Services – amarfaiq">
 <meta property="og:description" content="Complete brand identity design and logo redesign by Amar Faiq.">
 <link rel="icon" href="../assets/favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
@@ -46,16 +47,6 @@ html body .sec h1{margin:0 0 20px;font-size:clamp(36px,5vw,64px);line-height:1.0
 .cta-center{display:inline-block;padding:14px 30px;border-radius:2px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
 .cta-center:hover{background:#A9031E}
 .textlink{display:inline-block}
-.aboutpage{padding:clamp(56px,8vw,96px) clamp(16px,4vw,48px);scroll-margin-top:84px}
-.ap-title{margin-bottom:40px;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.035em}
-.ap-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1160px}
-.lead-p{max-width:16em;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
-.ap-body{max-width:66ch;line-height:1.7}
-.ap-body p{margin-bottom:1.25em}
-.ap-body h3{margin:36px 0 10px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
-.ap-body h3:first-child{margin-top:0}
-.ap-sub{max-width:34em;margin-top:18px;line-height:1.65}
-@media (min-width:900px){.ap-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,8vw,128px)}}
 @media (max-width:720px){.topnav{gap:12px}.topnav a{font-size:15px}.name{font-size:23px}}
 @media (max-width:460px){.top{gap:8px;padding-left:12px;padding-right:12px}.topnav{gap:9px}.topnav a{font-size:13px}.name{font-size:20px}}
 @media (max-width:350px){.topnav{gap:7px}.topnav a{font-size:11.5px}.name{font-size:17px}}
@@ -138,8 +129,8 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
   <a class="name" href="../index.html">ama<span style="margin-right:.035em;font-weight:inherit!important">r</span>faiq</a>
   <nav class="topnav" aria-label="Main">
     <a href="../work/index.html">Work</a>
-    <a href="#services" id="navServices">Services</a>
-    <a href="#about" id="navAbout">About</a>
+    <a href="index.html" aria-current="page">Services</a>
+    <a href="../about/index.html">About</a>
     <a href="../process/index.html">Process</a>
     <a href="../index.html#contact">Contact</a>
   </nav>
@@ -227,39 +218,9 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 </section>
 </div>
 
-<!-- EDIT: your About me text. -->
-<section class="aboutpage" id="about" aria-labelledby="aboutTitle">
-  <h2 class="ap-title" id="aboutTitle">Hello, I'm Amar Faiq<span class="red-dot">.</span></h2>
-  <div class="ap-grid">
-    <div class="ap-intro">
-      <p class="lead-p">I design logos and visual identities that give businesses a look of their own.</p>
-      <p class="ap-sub">I'm an independent logo and brand designer based in Brunei Darussalam. I work with businesses to turn their ideas, stories and character into visual identities they can use with confidence.</p>
-    </div>
-    <div class="ap-body">
-      <h3>Why logo design?</h3>
-      <p>Logos are what I enjoy designing most. I like the challenge of taking everything that makes a business different and finding a way to express it in one recognisable mark.</p>
-      <p>But a logo doesn't work on its own. The colours, typography and other visual elements around it all play a part in making a brand recognisable. That's why I focus on building complete visual identities, not just designing a logo and leaving it there.</p>
-      <h3>How I approach design</h3>
-      <p>I don't believe in jumping straight into design. I start by getting to know the business: what it does, who it wants to reach and what makes it different.</p>
-      <p>Once I understand that, I can start exploring ideas and developing a visual direction that makes sense for the business. The aim is to create an identity that looks right, works across different applications and can stay useful as the business grows.</p>
-      <h3>A little about my work</h3>
-      <p>My work includes logo design for Brunei's 41st National Day and the Brunei&ndash;Korea 40th Anniversary, alongside independent identity and design projects.</p>
-    </div>
-  </div>
-</section>
 
 </main>
 
 <footer>&copy; 2026 Amar Faiq. All rights reserved.</footer>
-<script>
-(function(){
-  var a=document.getElementById('navServices'), b=document.getElementById('navAbout'), about=document.getElementById('about');
-  function spy(){
-    var on=about.getBoundingClientRect().top<innerHeight*0.4||innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-    (on?b:a).setAttribute('aria-current','true'); (on?a:b).removeAttribute('aria-current');
-  }
-  addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy); spy();
-})();
-</script>
 </body>
 </html>
