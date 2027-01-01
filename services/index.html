@@ -80,6 +80,11 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 .red-dot{position:relative;color:transparent !important}
 .red-dot::after{content:"";position:absolute;left:.04em;bottom:.21em;width:.22em;height:.22em;border-radius:50%;background:var(--red,#CF0425)}
 html body .sec #servicesTitle{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+/* Services: one centred column */
+html body #services .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(32px,4vw,48px)}
+html body #services .split>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+#services .sec-lede,#services .note,#services .redesign p{margin-left:auto;margin-right:auto}
+html body #services .redesign{max-width:640px;margin-left:auto;margin-right:auto;row-gap:12px}
 </style>
 </head>
 <body>
