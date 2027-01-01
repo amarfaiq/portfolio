@@ -39,21 +39,9 @@ html body .sec h4{font-size:17px;line-height:1.3;font-weight:600 !important}
 @media (min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(48px,8vw,128px);align-items:start}}
 .prose{max-width:58ch}.prose h3{margin-bottom:12px}.prose p{margin-bottom:12px;line-height:1.65}
 html body .sec .sub-h{margin:clamp(48px,6vw,80px) 0 24px;padding-top:24px;border-top:1px solid rgba(37,42,66,.14);scroll-margin-top:96px}
-.svc{margin-top:24px}
-html body .sec .svc-name{font-size:clamp(30px,3.6vw,46px);margin-bottom:14px;letter-spacing:-.03em}
-.price{font-size:26px;letter-spacing:-.02em;margin:24px 0 4px}
-html body .sec .price{font-weight:600 !important}
-.note{font-size:14px;line-height:1.5;max-width:34em;color:#AEB4C2;margin-bottom:24px}
-.deliv li{padding:17px 0;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(19px,2vw,24px);letter-spacing:-.01em}
-.deliv li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.deliv .num,.redesign .num{color:#FF5A70;font-size:14px;margin-right:14px}
-.redesign{margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16);gap:12px}
-.redesign p{max-width:34em;font-size:16px;line-height:1.55;margin-bottom:8px;color:#D5D8E0}
-.redesign .note{color:#AEB4C2;margin:12px 0 8px}
 .textlink{padding:10px 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .sec.dark :focus-visible{outline-color:#fff}
 
-.deliv{list-style:none;padding:0}
 html body .sec h1{margin:0 0 20px;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .cta-center{display:inline-block;padding:14px 30px;border-radius:2px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
 .cta-center:hover{background:#A9031E}
@@ -79,12 +67,55 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 /* Red full stops are round, like the dot after amarfaiq */
 .red-dot{position:relative;color:transparent !important}
 .red-dot::after{content:"";position:absolute;left:.04em;bottom:.21em;width:.22em;height:.22em;border-radius:50%;background:var(--red,#CF0425)}
-html body .sec #servicesTitle{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
-/* Services: one centred column */
-html body #services .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(32px,4vw,48px)}
-html body #services .split>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
-#services .sec-lede,#services .note,#services .redesign p{margin-left:auto;margin-right:auto}
-html body #services .redesign{max-width:640px;margin-left:auto;margin-right:auto;row-gap:12px}
+/* ===== Services page ===== */
+.red-dot{white-space:nowrap}
+.offer{text-align:center;padding:clamp(56px,8vw,112px) clamp(16px,4vw,48px);scroll-margin-top:84px}
+.offer.dark{background:#0A0B0F;color:#F4F5F7}
+.offer.dark :focus-visible{outline-color:#fff}
+.wrap{max-width:1120px;margin:0 auto}
+.narrow{max-width:660px;margin:0 auto}
+#servicesTitle{margin:0 0 clamp(48px,6vw,80px);font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
+.kicker{margin:0 0 18px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.dark .kicker{color:#FF5A70}
+.offer h2{margin:0 auto 24px;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.offer h2 span.line{display:block}
+.main h2{font-size:clamp(38px,6.2vw,84px)}
+.offer .lede{max-width:34em;margin:0 auto;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+.dark .lede{color:#C9CDD6}
+.show{margin:clamp(48px,6vw,80px) auto 0;max-width:1000px}
+.show .row{display:flex;gap:clamp(6px,.8vw,12px);margin-bottom:clamp(6px,.8vw,12px)}
+.show .row>*{flex:var(--r) 1 0;min-width:0;aspect-ratio:var(--r);position:relative;overflow:hidden;background:#fff}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.show .logo img{object-fit:contain;padding:6%}
+.offer figcaption{margin-top:12px;font-size:14px;color:#9097A6}
+@media (max-width:600px){.main .show{display:grid;grid-template-columns:1fr 1fr;gap:6px}.main .show .row{display:contents}.main .show .row>*{aspect-ratio:3/4}.main .show figcaption{grid-column:1/-1;margin-top:6px}}
+.sub{margin:clamp(56px,7vw,88px) 0 20px;font-size:22px;letter-spacing:-.02em}
+.incl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16);column-gap:16px}
+.incl li{padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.16);font-size:clamp(16px,1.6vw,20px);line-height:1.3}
+@media (min-width:900px){.incl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.price{margin:clamp(40px,5vw,56px) 0 6px;font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;font-weight:600}
+.note{max-width:34em;margin:0 auto 28px;font-size:15px;line-height:1.5;color:#AEB4C2}
+.approach{padding-top:0}
+.approach .wrap{border-top:1px solid rgba(255,255,255,.16);padding-top:clamp(56px,8vw,112px)}
+.approach h2{max-width:14em;font-size:clamp(36px,5.6vw,76px)}
+.stages{list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:minmax(0,1fr)}
+.stages li{padding:22px 8px;border-top:1px solid rgba(255,255,255,.16)}
+.stages li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.stages b{display:block;margin-bottom:10px;font-size:clamp(28px,3vw,40px);line-height:1;letter-spacing:-.03em;font-weight:400;color:#FF5A70;font-variant-numeric:tabular-nums}
+.stages span{display:block;font-size:clamp(18px,1.6vw,21px);font-weight:600;line-height:1.25}
+@media (min-width:900px){.stages{grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.stages li,.stages li:last-child{border:0;padding:32px 12px}.stages li+li{border-left:1px solid rgba(255,255,255,.16)}}
+.side h2{font-size:clamp(30px,3.8vw,50px)}
+.side .name2{margin:0 0 14px;font-size:18px;font-weight:600}
+.side p.body{max-width:34em;margin:0 auto 16px;line-height:1.65}
+.side .cta-center{margin-top:16px}
+.other{border-top:1px solid rgba(37,42,66,.14)}
+.examples{list-style:none;padding:0;margin:28px 0;border-top:1px solid rgba(37,42,66,.14)}
+.examples li{padding:13px 0;border-bottom:1px solid rgba(37,42,66,.14)}
+.side .small{max-width:34em;margin:0 auto 8px;font-size:15px;line-height:1.55;color:#5B616B}
+.other figure{max-width:320px;margin:0 auto clamp(40px,5vw,56px)}
+.other figure img{display:block;width:100%;height:auto}
+.other figcaption{color:#5B616B}
 </style>
 </head>
 <body>
@@ -100,34 +131,90 @@ html body #services .redesign{max-width:640px;margin-left:auto;margin-right:auto
 </header>
 
 <main>
-<section class="sec dark" id="services" aria-labelledby="servicesTitle">
+<div id="services">
+<!-- SERVICE 01 -->
+<section class="offer dark main" aria-labelledby="identityTitle">
   <h1 id="servicesTitle">Services<span class="red-dot">.</span></h1>
-  <div class="split svc">
-    <div>
-      <h3 class="svc-name">Complete Brand Identity</h3>
-      <p class="sec-lede">A complete visual identity designed around your business, your audience and what makes you different.</p>
-      <p class="price">From BND 1,000</p>
-      <p class="note">My complete brand identity service starts from BND 1,000. The final price depends on the scope and requirements of your project.</p>
-      <a class="cta-center" href="../index.html?type=Complete%20brand%20identity#work">Tell me about your project</a>
-    </div>
-    <ol class="deliv" aria-label="What is included">
-      <li><span class="num">01</span> Discovery</li>
-      <li><span class="num">02</span> Creative direction</li>
-      <li><span class="num">03</span> Logo design</li>
-      <li><span class="num">04</span> Brand mockups</li>
-      <li><span class="num">05</span> Brand guidelines</li>
-    </ol>
-  </div>
-  <div class="split redesign">
-    <h3>Logo Redesign</h3>
-    <div>
-      <p>Already have a logo but feel it needs a refresh?</p>
-      <p>I can help refine your existing logo while keeping the parts that make your business recognisable.</p>
-      <p class="note">By enquiry. Pricing depends on the scope of the redesign.</p>
-      <a class="textlink" href="../index.html?type=Logo%20redesign#work">Ask about a redesign</a>
-    </div>
+  <div class="wrap">
+    <p class="kicker">01 &mdash; Complete Brand Identity</p>
+    <h2 id="identityTitle"><span class="line">More than just a logo.</span> <span class="line">An identity of your own<span class="red-dot">.</span></span></h2>
+    <p class="lede">A complete visual identity designed around your business, your audience and what makes you different. From the logo to the supporting visual elements, everything works together to give your business a recognisable and consistent look.</p>
+    <figure class="show">
+      <div class="row">
+        <div class="logo" style="--r:0.61"><img src="../assets/migrate/bn41.png" width="668" height="1100" alt="41st National Day of Brunei Darussalam logo" loading="lazy"></div>
+        <div style="--r:1.97"><img src="../assets/migrate/bn41-aerial.jpg" width="1800" height="916" alt="The logo formed on the ceremony field, seen from the air" loading="lazy"></div>
+      </div>
+      <div class="row">
+        <div style="--r:0.75"><img src="../assets/migrate/bn41-photo1.jpg" width="800" height="1067" alt="The logo on a large banner behind marching contingents" loading="lazy"></div>
+        <div style="--r:1.33"><img src="../assets/migrate/bn41-photo2.jpg" width="1000" height="750" alt="The logo and theme lettering on the giant banner at the venue" loading="lazy"></div>
+      </div>
+      <figcaption>41st National Day of Brunei Darussalam</figcaption>
+    </figure>
+    <h3 class="sub">What's included</h3>
+    <ul class="incl">
+      <li>Discovery</li>
+      <li>Creative Direction</li>
+      <li>Logo Design</li>
+      <li>Colour Palette</li>
+      <li>Typography</li>
+      <li>Supporting Visual Elements</li>
+      <li>Brand Mockups</li>
+      <li>Brand Guidelines</li>
+    </ul>
+    <p class="price">Starts from BND 1,000</p>
+    <p class="note">The final price depends on the project scope and requirements.</p>
+    <a class="cta-center" href="../index.html?type=Complete%20brand%20identity#work">Tell me about your project</a>
   </div>
 </section>
+
+<!-- OUR APPROACH -->
+<section class="offer dark approach" aria-labelledby="approachTitle">
+  <div class="wrap">
+    <p class="kicker">Our approach</p>
+    <h2 id="approachTitle">Branding isn't guesswork. It's a process<span class="red-dot">.</span></h2>
+    <p class="lede">I approach every brand identity project through a series of considered steps. Each has its own purpose, but they all work together to create a strong, cohesive brand.</p>
+    <ol class="stages">
+      <li><b>01</b><span>Discovery</span></li>
+      <li><b>02</b><span>Creative Direction</span></li>
+      <li><b>03</b><span>Logo Design</span></li>
+      <li><b>04</b><span>Brand Mockups</span></li>
+      <li><b>05</b><span>Brand Guidelines</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SERVICE 02 -->
+<section class="offer side" aria-labelledby="redesignTitle">
+  <div class="narrow">
+    <p class="kicker">02 &mdash; Logo Redesign</p>
+    <h2 id="redesignTitle">A fresh look for your existing logo<span class="red-dot">.</span></h2>
+    <p class="body">Your business may have changed since your logo was first created. A redesign gives it a fresh direction while keeping what makes your business recognisable.</p>
+    <p class="small">The scope depends on your existing logo and what needs to be improved.</p>
+    <a class="cta-center" href="../index.html?type=Logo%20redesign#work">Enquire about a logo redesign</a>
+  </div>
+</section>
+
+<!-- SERVICE 03 -->
+<section class="offer side other" aria-labelledby="otherTitle">
+  <div class="narrow">
+    <p class="kicker">03 &mdash; Other Design Projects</p>
+    <h2 id="otherTitle">Something else in mind?</h2>
+    <p class="body">Beyond brand identity, I also take on selected graphic design and visual projects. Have something different in mind? Feel free to share your idea and we can discuss the possibilities.</p>
+    <ul class="examples">
+      <li>Social media graphics</li>
+      <li>Posters</li>
+      <li>Illustration</li>
+      <li>Other visual design projects</li>
+    </ul>
+    <figure>
+      <img src="../assets/migrate/work24.jpg" width="820" height="1158" alt="Saving the Unemployed: a lifebuoy forms the letter O of WORK while the other letters sink into dark water" loading="lazy">
+      <figcaption>Saving the Unemployed, a passion project</figcaption>
+    </figure>
+    <p class="small">These are project-based rather than fixed packages. Suitability and availability depend on the project requirements.</p>
+    <a class="cta-center" href="../index.html?type=Something%20else#work">Discuss your project</a>
+  </div>
+</section>
+</div>
 
 <!-- EDIT: your About me text. -->
 <section class="aboutpage" id="about" aria-labelledby="aboutTitle">
