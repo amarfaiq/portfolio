@@ -82,7 +82,7 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 .incl li{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:clamp(17px,1.6vw,20px);line-height:1.3}
 @media (min-width:800px){.included{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;text-align:left}.included .sub{padding-top:14px}}
 .price{margin:clamp(40px,5vw,56px) 0 6px;font-size:calc(clamp(28px,3vw,36px) - 5px);letter-spacing:-.02em;font-weight:600}
-.note{max-width:34em;margin:0 auto 28px;font-size:15px;line-height:1.5;color:#AEB4C2}
+.note{max-width:34em;margin:0 auto 28px;font-size:13px;line-height:1.5;color:#AEB4C2}
 .approach{padding-top:0}
 .approach .wrap{border-top:1px solid rgba(255,255,255,.16);padding-top:clamp(56px,8vw,112px)}
 .approach h2{max-width:14em;font-size:clamp(36px,5.6vw,76px)}
@@ -122,6 +122,10 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 @media (min-width:800px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;text-align:left;margin-top:16px}
 .other .cols p.body{margin:0;padding-top:13px}.cols .examples{margin:0}}
 .cta-center.smaller{padding:11px 22px;font-size:15px;min-height:44px;box-sizing:border-box}
+/* Redesign text: two lines on wide screens */
+.side p.body.two-lines{max-width:34em}
+.two-lines span{display:inline}
+@media (min-width:1140px){.side p.body.two-lines{width:1100px;max-width:1100px;margin-left:50%;transform:translateX(-50%)}.two-lines span{display:block}}
 </style>
 </head>
 <body>
@@ -142,7 +146,6 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 <section class="offer dark main" aria-labelledby="identityTitle">
   <h1 id="servicesTitle">Services<span class="red-dot">.</span></h1>
   <div class="wrap">
-    <p class="kicker">01 &mdash; Complete Brand Identity</p>
     <h2 id="identityTitle"><span class="line">More than just a logo.</span> <span class="line">An identity of your own<span class="red-dot">.</span></span></h2>
     <div class="lede two"><p>A complete visual identity designed around your business, your audience and what makes you different.</p><p>From the logo to the supporting visual elements, everything works together to give your business a recognisable and consistent look.</p></div>
     <figure class="show">
@@ -194,7 +197,7 @@ footer{padding:24px 16px;text-align:center;font-size:14px;background:#0A0B0F;col
 <section class="offer side" aria-labelledby="redesignTitle">
   <div class="narrow">
     <h2 id="redesignTitle">A fresh look for your existing logo<span class="red-dot">.</span></h2>
-    <p class="body">Your business may have changed since your logo was first created. Maybe you've added new services, or you have a new mission and vision. Whatever it is, a redesign gives it a fresh direction while keeping what makes your business recognisable.</p>
+    <p class="body two-lines"><span>Your business may have changed since your logo was first created. Maybe you've added new services, or you have a new mission and vision.</span> <span>Whatever it is, a redesign gives it a fresh direction while keeping what makes your business recognisable.</span></p>
     <a class="cta-center" href="../index.html?type=Logo%20redesign#work">Let's talk!</a>
   </div>
 </section>
