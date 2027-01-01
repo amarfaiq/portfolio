@@ -1083,3 +1083,7 @@ html body #faq h2{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;let
 /* Hero: smaller buttons (text 5px smaller; still 44px tall to tap) */
 html body .firstscreen #heroStart{font-size:15px;width:198px;height:44px;padding:0;gap:8px;justify-content:center;align-items:center;white-space:nowrap}
 html body .firstscreen #seeWork{font-size:14px;min-height:44px;align-items:center}
+/* "Curated works": centred over the card, 1px smaller */
+html body .workintro{justify-content:center;text-align:center}
+html body .workintro h2{font-size:21px}
+@media (min-width:1000px){html body .firstscreen .workintro h2{font-size:calc(clamp(24px,2.4vw,36px) - 1px)}}
