@@ -48,6 +48,15 @@ html body .page .pp h2{font-size:clamp(28px,3.4vw,44px);font-weight:700 !importa
 html body .pp-open{display:inline-block;margin-top:20px;padding:10px 0;background:none;border:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .pp-open:hover{color:var(--red)}
 .pp-open:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* "All" tab: artwork-only showcase gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+@media (min-width:1000px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html body .gallery button{position:relative;display:block;width:100%;aspect-ratio:4/5;margin:0;padding:0;border:0;background:#fff;overflow:hidden;cursor:pointer}
+html body .gallery button img{position:absolute;inset:0;margin:auto;width:76%;height:76%;object-fit:contain;transition:transform .35s ease}
+html body .gallery button.photo img{width:88%;height:90%}
+.gallery button:hover img,.gallery button:focus-visible img{transform:scale(1.04)}
+html body .gallery button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html body .gallery button img{transition:none}}
 /* Black Work page */
 html,html body{background:#0A0B0F}
 html body .page{color:#D5D8E0}
@@ -102,6 +111,7 @@ html body .page .portfolio-filters{justify-content:center}
     <button type="button" class="filter-tab" data-cat="concepts" aria-pressed="false">Passion projects</button>
     </div>
   <div id="track" hidden></div>
+  <div class="gallery" id="gallery" hidden></div>
   <div class="list" id="list"></div>
   <p class="empty" id="empty" hidden>Coming soon.</p>
 
@@ -176,7 +186,7 @@ html body .page .portfolio-filters{justify-content:center}
 (function(){
   var data=(window.SITE_CONTENT||{}).projects||[];
   var tiles=[].slice.call(document.querySelectorAll('#track .tile')), tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
-  var list=document.getElementById('list'), passion=document.getElementById('passion');
+  var list=document.getElementById('list'), passion=document.getElementById('passion'), gallery=document.getElementById('gallery');
   // Each tile holds one project's case study. Match it to its details by name.
   var items=tiles.map(function(t){
     var title=t.getAttribute('aria-label').split('View case study: ')[1];
@@ -212,17 +222,27 @@ html body .page .portfolio-filters{justify-content:center}
     text.appendChild(el('h2','',x.name));
     a.appendChild(art); a.appendChild(text); return a;
   }
+  // "All" shows every finished artwork, with no text. Clicking one opens its case study.
+  items.forEach(function(x){
+    var img=x.tile.querySelector('.stage img, .stage svg');
+    if(!img) return;
+    var b=el('button',x.p.stage==='bleed'?'photo':''), art=img.cloneNode(true);
+    b.type='button'; b.setAttribute('aria-label','View case study: '+x.p.title);
+    if(art.tagName==='IMG') art.alt='';
+    b.appendChild(art); b.onclick=function(){ openCase(x.tile); };
+    gallery.appendChild(b);
+  });
   function show(cat){
-    // On "All", a project already shown under passion projects is not listed twice.
-    var shown=cat==='concepts'?[]:items.filter(function(x){ return cat==='all' ? featured.indexOf(x.p.title)<0 : x.p.category===cat; });
-    var waiting=soon.filter(function(x){ return cat==='all'||x.category===cat; });
+    var shown=cat==='all'||cat==='concepts'?[]:items.filter(function(x){ return x.p.category===cat; });
+    var waiting=soon.filter(function(x){ return x.category===cat; });
+    gallery.hidden=cat!=='all';
     list.textContent='';
     shown.forEach(function(x,i){ list.appendChild(row(x,i+1)); });
     waiting.forEach(function(x,i){ list.appendChild(soonRow(x,shown.length+i+1)); });
     tabs.forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',on); });
-    passion.hidden=!(cat==='all'||cat==='concepts');
+    passion.hidden=cat!=='concepts';
     passion.classList.toggle('solo',cat==='concepts');
-    document.getElementById('empty').hidden=list.children.length>0||cat==='concepts';
+    document.getElementById('empty').hidden=cat==='all'||cat==='concepts'||list.children.length>0;
   }
   tabs.forEach(function(b){ b.onclick=function(){ show(b.getAttribute('data-cat')); }; });
   show('all');
